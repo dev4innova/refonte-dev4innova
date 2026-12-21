@@ -206,17 +206,169 @@ body:has([data-contact-panel]) [data-slot="footer-routes"] {
   display: none;
 }
 
-/* Reveal on scroll (src/components/studio/reveal.tsx): opacity and transform only, no layout
- * shift. The hidden state is set after hydration, so content never depends on JavaScript. */
-[data-reveal] {
+/* Reveal on scroll (src/components/studio/reveal.tsx): opacity, transform and clip-path only,
+ * no layout shift. The hidden state is set after hydration, so content never depends on
+ * JavaScript. Easings: expo out for arrivals, expo in-out for wipes. */
+/* Transitions run only towards the shown state: hiding after hydration is instant, so a block
+ * never fades out before it fades in. */
+[data-reveal-variant="rise"][data-reveal="shown"] {
   transition:
-    opacity var(--motion-duration-slow) var(--motion-ease-out),
-    transform var(--motion-duration-slow) var(--motion-ease-out);
+    opacity 0.9s var(--ease-expo-out),
+    transform 1.1s var(--ease-expo-out);
 }
 
-[data-reveal="hidden"] {
+[data-reveal-variant="rise"][data-reveal="hidden"] {
   opacity: 0;
-  transform: translateY(0.75rem);
+  transform: translate3d(0, 3rem, 0) scale(0.96);
+}
+
+[data-reveal-variant="clip"][data-reveal="shown"] {
+  transition: clip-path 1.3s var(--ease-expo-in-out);
+}
+
+[data-reveal-variant="clip"][data-reveal="hidden"] {
+  clip-path: inset(100% 0 0 0);
+}
+
+/* Titles word by word (src/components/motion/split-words.tsx). Each word rises out of its
+ * mask, slightly tilted; the mask keeps room for descenders and italic overhangs. */
+.split-mask {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.08em;
+  padding-block-end: 0.12em;
+  margin-block-end: -0.12em;
+  vertical-align: top;
+}
+
+.split-word {
+  display: inline-block;
+  transform-origin: 0 100%;
+}
+
+[data-reveal-variant="words"][data-reveal="shown"] .split-word {
+  transition: transform 1.2s var(--ease-expo-out) calc(var(--i, 0) * 40ms);
+}
+
+[data-reveal-variant="words"][data-reveal="hidden"] .split-word {
+  transform: translate3d(0, 115%, 0) rotate(4deg);
+}
+
+.split-load .split-word {
+  animation: word-rise 1.1s var(--ease-expo-out) both;
+  animation-delay: calc(var(--i, 0) * 45ms + var(--split-delay, 0ms));
+}
+
+@keyframes word-rise {
+  from {
+    transform: translate3d(0, 115%, 0) rotate(5deg);
+  }
+}
+
+/* Blocks that grow as they enter the viewport (src/components/motion/scrub.tsx): --scrub goes
+ * from 0 to 1; without it (no JavaScript, reduced motion) the block is at its final size. */
+.scrub-grow {
+  transform: scale(calc(0.92 + 0.08 * var(--scrub, 1)));
+  transform-origin: 50% 0;
+}
+
+/* Footer revealed like a curtain: its content catches up with the scroll. */
+.footer-curtain {
+  transform: translate3d(0, calc((1 - var(--scrub, 1)) * -14%), 0);
+}
+
+/* Magnetic buttons (src/components/motion/magnetic.tsx): spring back on leave. */
+[data-slot="magnetic"] {
+  display: inline-flex;
+  transition: transform 0.6s var(--ease-expo-out);
+}
+
+/* Header that hides while scrolling down (src/components/motion/smooth-scroll.tsx). */
+[data-slot="site-header"] {
+  transition: transform 0.6s var(--ease-expo-out);
+}
+
+:root[data-header-hidden] [data-slot="site-header"]:not(:focus-within) {
+  transform: translate3d(0, -100%, 0);
+}
+
+/* Reading progress along the bottom edge of the header, where scroll-driven animations exist. */
+.scroll-progress {
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: scroll-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+@keyframes scroll-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Lenis smooth scrolling (src/components/motion/smooth-scroll.tsx). */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Animated film grain of the dark footer: the texture jumps between positions, film-like. */
+.grain-animated::after {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1.2s steps(6) infinite;
+}
+
+@keyframes grain {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  20% {
+    transform: translate3d(-4%, 3%, 0);
+  }
+  40% {
+    transform: translate3d(3%, -5%, 0);
+  }
+  60% {
+    transform: translate3d(-2%, 6%, 0);
+  }
+  80% {
+    transform: translate3d(5%, -2%, 0);
+  }
+}
+
+/* Footer wordmark: letters rise one after the other when the footer comes into view. */
+.wordmark-char {
+  display: inline-block;
+}
+
+[data-reveal-variant="words"][data-reveal="shown"] .wordmark-char {
+  transition: transform 1.2s var(--ease-expo-out) calc(var(--i, 0) * 40ms);
+}
+
+[data-reveal-variant="words"][data-reveal="hidden"] .wordmark-char {
+  transform: translate3d(0, 110%, 0);
 }
 
 /* Illustrations (src/components/illustrations): the hero filament is drawn once, then the
@@ -362,8 +514,15 @@ body:has([data-contact-panel]) [data-slot="footer-routes"] {
 @media (prefers-reduced-motion: reduce) {
   .marquee-track,
   .rise,
-  .carousel-progress {
+  .carousel-progress,
+  .split-load .split-word,
+  .grain-animated::after,
+  .scroll-progress {
     animation: none;
+  }
+
+  .scroll-progress {
+    display: none;
   }
 
   .carousel-progress {

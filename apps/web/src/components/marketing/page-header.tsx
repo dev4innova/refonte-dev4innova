@@ -1,7 +1,7 @@
 import type * as React from "react";
 
 import { Section } from "@/components/layout/section";
-import { AccentText } from "@/components/studio/accent-text";
+import { SplitWords, accentSegments } from "@/components/motion/split-words";
 import { Eyebrow } from "@/components/studio/eyebrow";
 import { cn } from "@/lib/utils";
 
@@ -52,8 +52,8 @@ export function PageHeader({
         <div className="flex max-w-3xl flex-col gap-6">
           {before}
           {eyebrow ? <Eyebrow className="rise">{eyebrow}</Eyebrow> : null}
-          <h1 className="rise text-display-lg font-bold tracking-tight sm:text-display-xl [animation-delay:80ms]">
-            <AccentText text={title} accent={accent} />
+          <h1 className="text-display-lg font-bold tracking-tight sm:text-display-xl">
+            <SplitWords play="load" delay={80} segments={accentSegments(title, accent)} />
           </h1>
           {lead ? (
             <p className="rise max-w-2xl text-body-lg text-muted-foreground [animation-delay:160ms]">{lead}</p>

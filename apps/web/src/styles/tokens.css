@@ -115,6 +115,8 @@
   --motion-stagger: 60ms;
   --motion-ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-expo-in-out: cubic-bezier(0.87, 0, 0.13, 1);
 
   /* ---- Illustrations (SVG drawn with currentColor and these variables) --- */
   /* Decorative only (aria-hidden): text inside the SVGs is not subject to contrast rules. */

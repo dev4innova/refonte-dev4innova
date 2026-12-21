@@ -12,6 +12,9 @@ import { AcademyPath } from "@/components/illustrations/worlds";
 import { Section } from "@/components/layout/section";
 import { Eyebrow } from "@/components/studio/eyebrow";
 import { MethodLoop, MethodTimeline } from "@/components/studio/method-timeline";
+import { RevealTitle } from "@/components/motion/reveal-title";
+import { Scrub } from "@/components/motion/scrub";
+import { SplitWords } from "@/components/motion/split-words";
 import { PillLink } from "@/components/studio/pill-link";
 import { ProductCarousel } from "@/components/studio/product-carousel";
 import { Reveal } from "@/components/studio/reveal";
@@ -103,15 +106,16 @@ export default async function Home({ params }: Props) {
         <div className="relative grid items-center gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16">
           <div className="flex flex-col gap-8">
             <h1 id="home-title" className="text-display-xl font-bold tracking-tight lg:text-[clamp(3rem,1.4rem+3.6vw,5.25rem)]">
-              <span className="rise block">
-                {t("headline.before")}
-                <span className="accent-serif">{t("headline.accent1")}</span>
-              </span>
-              <span className="rise block [animation-delay:120ms]">
-                {t("headline.middle")}
-                <span className="accent-serif">{t("headline.accent2")}</span>
-                {t("headline.after")}
-              </span>
+              <SplitWords
+                play="load"
+                segments={[
+                  { text: t("headline.before") },
+                  { text: t("headline.accent1"), accent: true },
+                  { text: t("headline.middle") },
+                  { text: t("headline.accent2"), accent: true },
+                  { text: t("headline.after") },
+                ]}
+              />
             </h1>
             <p className="rise max-w-xl text-body-lg text-muted-foreground [animation-delay:240ms]">{t("lead")}</p>
             <ul aria-label={t("studio.pillars.eyebrow")} className="rise flex list-none flex-wrap gap-2 p-0 [animation-delay:320ms]">
@@ -167,7 +171,7 @@ export default async function Home({ params }: Props) {
 
       {/* 3. Three pillars: the offer, in a large red block. */}
       <Section spacing="tight" aria-labelledby="home-pillars">
-        <div data-variant="inverse" className="relative overflow-hidden rounded-[clamp(1.75rem,3vw,3rem)] bg-primary-ink px-6 py-12 text-primary-foreground sm:px-10 sm:py-16 lg:px-14">
+        <Scrub data-variant="inverse" className="scrub-grow relative overflow-hidden rounded-[clamp(1.75rem,3vw,3rem)] bg-primary-ink px-6 py-12 text-primary-foreground sm:px-10 sm:py-16 lg:px-14">
           <div aria-hidden="true" className="pointer-events-none absolute -right-24 -bottom-32 size-[28rem] rounded-full bg-black/20 blur-3xl" />
           <div className="relative mb-12 grid gap-6 lg:grid-cols-[5fr_7fr] lg:items-end">
             <div className="flex flex-col gap-4">
@@ -175,10 +179,11 @@ export default async function Home({ params }: Props) {
                 <span aria-hidden="true" className="mr-2">01</span>
                 {t("studio.pillars.eyebrow")}
               </p>
-              <h2 id="home-pillars" className="text-display-md font-bold sm:text-display-lg">
-                {t("studio.pillars.before")}
-                <span className="font-serif font-normal italic">{t("studio.pillars.accent")}</span>
-              </h2>
+              <RevealTitle
+                id="home-pillars"
+                className="text-display-md font-bold sm:text-display-lg [&_.accent-serif]:text-primary-foreground"
+                segments={[{ text: t("studio.pillars.before") }, { text: t("studio.pillars.accent"), accent: true }]}
+              />
             </div>
             <p className="max-w-xl text-body-lg text-primary-foreground lg:justify-self-end">{t("studio.pillars.lead")}</p>
           </div>
@@ -220,21 +225,23 @@ export default async function Home({ params }: Props) {
               </li>
             ))}
           </ul>
-        </div>
+        </Scrub>
       </Section>
 
       {/* 4. AI diagnostic preview: the only public interactive experience. */}
       <Section spacing="tight" className="pt-0!" aria-labelledby="home-diagnostic">
-        <Reveal>
+        <Reveal variant="clip">
           <div
             data-variant="inverse"
             className="theme-inverse grid items-center gap-10 rounded-frame bg-inverse p-6 text-inverse-foreground sm:p-10 lg:grid-cols-[7fr_5fr] lg:p-14"
           >
             <div className="flex flex-col items-start gap-5">
               <Eyebrow index="02">{t("diagnostic.eyebrow")}</Eyebrow>
-              <h2 id="home-diagnostic" className="text-display-md font-semibold sm:text-display-lg">
-                {t("diagnostic.title")}
-              </h2>
+              <RevealTitle
+                id="home-diagnostic"
+                className="text-display-md font-semibold sm:text-display-lg"
+                segments={[{ text: t("diagnostic.title") }]}
+              />
               <p className="text-body-lg text-inverse-muted-foreground">{t("diagnostic.text")}</p>
               <ul aria-label={t("diagnostic.axesLabel")} className="flex list-none flex-wrap gap-2 p-0">
                 {AXES.map((axis) => (
@@ -274,9 +281,11 @@ export default async function Home({ params }: Props) {
         <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-16">
           <div className="flex flex-col gap-5">
             <Eyebrow index="03">{t("approach.eyebrow")}</Eyebrow>
-            <h2 id="home-method" className="text-display-md font-semibold sm:text-display-lg">
-              {t("approach.title")}
-            </h2>
+            <RevealTitle
+              id="home-method"
+              className="text-display-md font-semibold sm:text-display-lg"
+              segments={[{ text: t("approach.title") }]}
+            />
             <p className="text-body-lg text-muted-foreground">{t("approach.lead")}</p>
             <MethodLoop className="mt-2 hidden sm:block" />
           </div>
@@ -314,11 +323,15 @@ export default async function Home({ params }: Props) {
         <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
           <div className="flex flex-col items-start gap-6">
             <Eyebrow index="05">{t("studio.academy.eyebrow")}</Eyebrow>
-            <h2 id="home-academy" className="text-display-md font-bold sm:text-display-lg">
-              {t("studio.academy.before")}
-              <span className="accent-serif">{t("studio.academy.accent")}</span>
-              {t("studio.academy.after")}
-            </h2>
+            <RevealTitle
+              id="home-academy"
+              className="text-display-md font-bold sm:text-display-lg"
+              segments={[
+                { text: t("studio.academy.before") },
+                { text: t("studio.academy.accent"), accent: true },
+                { text: t("studio.academy.after") },
+              ]}
+            />
             <p className="max-w-xl text-body-lg text-muted-foreground">{t("studio.academy.text")}</p>
             <ul className="flex w-full list-none flex-col gap-3 p-0">
               {solutionsOf("academy").map((solution) => (
@@ -346,7 +359,7 @@ export default async function Home({ params }: Props) {
               </span>
             </Link>
           </div>
-          <Reveal>
+          <Reveal variant="clip">
             <div data-variant="inverse" className="relative rounded-[clamp(1.75rem,3vw,3rem)] bg-inverse p-6 sm:p-10">
               <AcademyPath labels={illu.academy} />
             </div>
@@ -363,9 +376,11 @@ export default async function Home({ params }: Props) {
         <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-16">
           <div className="flex flex-col gap-5">
             <Eyebrow index="06">{t("contact.eyebrow")}</Eyebrow>
-            <h2 id="home-contact" className="text-display-md font-semibold sm:text-display-lg">
-              {t("contact.title")}
-            </h2>
+            <RevealTitle
+              id="home-contact"
+              className="text-display-md font-semibold sm:text-display-lg"
+              segments={[{ text: t("contact.title") }]}
+            />
             <p className="text-body-lg text-inverse-muted-foreground">{t("contact.text")}</p>
           </div>
           <div className="flex flex-col gap-5">

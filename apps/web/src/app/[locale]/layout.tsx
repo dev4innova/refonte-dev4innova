@@ -7,6 +7,7 @@ import { Suspense } from "react";
 import "../globals.css";
 
 import { LocaleSwitcher, LocaleSwitcherView } from "@/components/layout/locale-switcher";
+import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { ctaNavigation, footerNavigation, legalNavigation, mainNavigation } from "@/config/navigation";
@@ -112,7 +113,19 @@ export default async function LocaleLayout({ children, params }: Props) {
               text: tFooter(`routes.${key}.text`),
               action: tFooter(`routes.${key}.action`),
             }))}
+            start={{ href: "/contact", label: tFooter("start") }}
+            shortcutsLabel={tFooter("shortcuts")}
+            shortcuts={[
+              { href: "/contact", label: tNav("contact"), icon: "contact" },
+              { href: "/diagnostic", label: tNav("diagnostic"), icon: "diagnostic" },
+              { href: "/quote", label: tNav("quote"), icon: "quote" },
+            ]}
+            backToTop={tFooter("backToTop")}
+            colophon={tFooter("colophon")}
           />
+          <Suspense fallback={null}>
+            <SmoothScroll />
+          </Suspense>
         </NextIntlClientProvider>
       </body>
     </html>

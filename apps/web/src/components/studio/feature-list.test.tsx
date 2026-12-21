@@ -3,28 +3,30 @@ import { Bot } from "lucide-react";
 import { describe, expect, it } from "vitest";
 
 import { Steps } from "@/components/marketing/steps";
+import { SplitWords, accentSegments } from "@/components/motion/split-words";
 import { axeViolations } from "@/test/axe";
 
-import { AccentText } from "./accent-text";
 import { FeatureList } from "./feature-list";
 
-describe("AccentText", () => {
-  it("sets the accent segment in its own span, keeping the text intact", () => {
+describe("SplitWords", () => {
+  it("splits a title into masked words, the accent set apart, with a plain accessible name", () => {
     render(
       <h1>
-        <AccentText text="Parlons de votre projet" accent="votre projet" />
+        <SplitWords segments={accentSegments("Parlons de votre projet", "votre projet")} play="load" />
       </h1>,
     );
     const heading = screen.getByRole("heading", { level: 1, name: "Parlons de votre projet" });
-    expect(heading.querySelector("[data-slot=accent]")).toHaveTextContent("votre projet");
+    const words = heading.querySelectorAll(".split-word");
+    expect([...words].map((word) => word.textContent)).toEqual(["Parlons", "de", "votre", "projet"]);
+    expect(heading.querySelectorAll(".accent-serif")).toHaveLength(2);
+    expect(heading.querySelector(".split-load")).not.toBeNull();
   });
 
-  it("renders the plain title when the accent is missing or not found", () => {
-    const { container, rerender } = render(<AccentText text="Nos réalisations" />);
-    expect(container.querySelector("[data-slot=accent]")).toBeNull();
-    rerender(<AccentText text="Nos réalisations" accent="introuvable" />);
-    expect(container).toHaveTextContent("Nos réalisations");
-    expect(container.querySelector("[data-slot=accent]")).toBeNull();
+  it("keeps a non-breaking space inside its word and ignores a missing accent", () => {
+    expect(accentSegments("Nos réalisations", "introuvable")).toEqual([{ text: "Nos réalisations" }]);
+    render(<p>{<SplitWords segments={[{ text: "Une idée à tester\u00a0?" }]} />}</p>);
+    const words = [...document.querySelectorAll(".split-word")].map((word) => word.textContent);
+    expect(words.at(-1)).toBe("tester\u00a0?");
   });
 });
 
