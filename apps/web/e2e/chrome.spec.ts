@@ -116,3 +116,50 @@ test("keyboard focus is never hidden under the sticky header (WCAG 2.4.11)", asy
   }
   expect(checked).toBeGreaterThan(20);
 });
+
+test("smooth scrolling: the header hides on the way down and comes back on the way up", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/fr/a-propos");
+  await expect(page.locator("html")).toHaveClass(/\blenis\b/);
+  const header = page.getByRole("banner");
+  const html = page.locator("html");
+  // Lenis eases towards its target: wait until the page stops moving before changing direction.
+  const settle = async () => {
+    let previous = -1;
+    await expect
+      .poll(async () => {
+        const y = await page.evaluate(() => window.scrollY);
+        const still = y === previous;
+        previous = y;
+        return still;
+      }, { intervals: [150] })
+      .toBe(true);
+  };
+
+  for (let i = 0; i < 6; i++) await page.mouse.wheel(0, 300);
+  await settle();
+  await expect(html).toHaveAttribute("data-header-hidden", "");
+  await expect.poll(async () => (await header.boundingBox())!.y).toBeLessThan(-10);
+
+  await page.mouse.wheel(0, -300);
+  await expect(html).not.toHaveAttribute("data-header-hidden", "");
+  await settle();
+
+  // Keyboard focus in the header always shows it.
+  for (let i = 0; i < 6; i++) await page.mouse.wheel(0, 300);
+  await settle();
+  await expect(html).toHaveAttribute("data-header-hidden", "");
+  await header.getByRole("link").first().focus();
+  await expect.poll(async () => (await header.boundingBox())!.y).toBeGreaterThanOrEqual(-1);
+});
+
+test("the footer offers round shortcuts, a back-to-top link and the colophon", async ({ page }) => {
+  await page.goto("/fr/contact");
+  const footer = page.getByRole("contentinfo");
+  const shortcuts = footer.getByRole("list", { name: "Accès rapides" });
+  await expect(shortcuts.getByRole("link", { name: "Diagnostic IA" })).toHaveAttribute("href", "/fr/diagnostic-ia");
+  await expect(shortcuts.getByRole("link", { name: "Demander un devis" })).toHaveAttribute("href", "/fr/devis");
+  await expect(footer.getByRole("link", { name: "Démarrer un projet" })).toHaveAttribute("href", "/fr/contact");
+  await expect(footer.getByRole("link", { name: "Revenir en haut de la page" })).toHaveAttribute("href", "#main-content");
+  await expect(footer.getByText("Next.js, FastAPI et PostgreSQL")).toBeVisible();
+});

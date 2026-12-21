@@ -8,6 +8,11 @@ type RevealState = "static" | "hidden" | "shown";
 export type RevealProps = React.ComponentProps<"div"> & {
   /** Position in a cascade: delays the transition by `--motion-stagger` steps. */
   step?: number;
+  /**
+   * "rise" (default): the block rises and fades in. "words": the SplitWords inside rise word
+   * by word, the block itself does not move. "clip": the block is uncovered from the bottom.
+   */
+  variant?: "rise" | "words" | "clip";
 };
 
 /**
@@ -15,7 +20,7 @@ export type RevealProps = React.ComponentProps<"div"> & {
  * Content is visible without JavaScript and when it is already on screen; nothing moves when
  * the user prefers reduced motion. The observer disconnects after the first reveal.
  */
-export function Reveal({ step = 0, style, ...props }: RevealProps) {
+export function Reveal({ step = 0, variant = "rise", style, ...props }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [state, setState] = useState<RevealState>("static");
 
@@ -45,6 +50,7 @@ export function Reveal({ step = 0, style, ...props }: RevealProps) {
       ref={ref}
       data-slot="reveal"
       data-reveal={state}
+      data-reveal-variant={variant}
       style={step ? { ...style, transitionDelay: `calc(var(--motion-stagger) * ${step})` } : style}
       {...props}
     />

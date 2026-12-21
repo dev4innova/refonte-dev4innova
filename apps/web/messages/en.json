@@ -51,7 +51,11 @@
         "text": "A few minutes to assess your organization's AI maturity, with no commitment.",
         "action": "Take the diagnostic"
       }
-    }
+    },
+    "start": "Start a project",
+    "shortcuts": "Shortcuts",
+    "backToTop": "Back to top",
+    "colophon": "Designed and built by our team with Next.js, FastAPI and PostgreSQL."
   },
   "LocaleSwitcher": {
     "label": "Language",

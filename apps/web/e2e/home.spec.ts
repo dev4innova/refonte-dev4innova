@@ -77,10 +77,22 @@ test.describe("reduced motion", () => {
     await page.goto("/fr");
     await page.mouse.wheel(0, 4000);
     await expect(page.locator('[data-reveal="hidden"]')).toHaveCount(0);
-    for (const selector of [".marquee-track", ".rise"]) {
+    for (const selector of [".marquee-track", ".rise", ".split-load .split-word"]) {
       expect(await page.locator(selector).first().evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
     }
+    // No smooth scrolling, no header hiding, no scroll-linked scale.
+    expect(await page.evaluate(() => document.documentElement.classList.contains("lenis"))).toBe(false);
+    expect(await page.evaluate(() => document.documentElement.hasAttribute("data-header-hidden"))).toBe(false);
+    expect(await page.locator("[data-scrub]").first().evaluate((el) => el.style.getPropertyValue("--scrub"))).toBe("");
   });
+});
+
+test("the headline rises word by word and keeps a plain accessible name", async ({ page }) => {
+  await page.goto("/fr");
+  const h1 = page.getByRole("heading", { level: 1 });
+  await expect(h1).toHaveAccessibleName("L'intégrateur de solutions IA qui propulse votre croissance.");
+  expect(await h1.locator(".split-word").count()).toBeGreaterThan(5);
+  expect(await h1.locator(".split-word").first().evaluate((el) => getComputedStyle(el).animationName)).toBe("word-rise");
 });
 
 test("stays within the performance budget (LCP and CLS)", async ({ page }, testInfo) => {

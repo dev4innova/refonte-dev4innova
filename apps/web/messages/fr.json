@@ -51,7 +51,11 @@
         "text": "Quelques minutes pour situer la maturité IA de votre organisation, sans engagement.",
         "action": "Faire le diagnostic"
       }
-    }
+    },
+    "start": "Démarrer un projet",
+    "shortcuts": "Accès rapides",
+    "backToTop": "Revenir en haut de la page",
+    "colophon": "Conçu et développé par nos équipes avec Next.js, FastAPI et PostgreSQL."
   },
   "LocaleSwitcher": {
     "label": "Langue",

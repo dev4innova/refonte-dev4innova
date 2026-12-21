@@ -1,6 +1,8 @@
 import type * as React from "react";
 
 import { Section } from "@/components/layout/section";
+import { RevealTitle } from "@/components/motion/reveal-title";
+import { Scrub } from "@/components/motion/scrub";
 import { PillLink } from "@/components/studio/pill-link";
 import { Link } from "@/i18n/navigation";
 
@@ -24,9 +26,9 @@ export type CtaBandProps = {
 export function CtaBand({ title, text, actionLabel, href = "/contact", secondary }: CtaBandProps) {
   return (
     <Section data-contact-panel="" spacing="tight">
-      <div
+      <Scrub
         data-variant="inverse"
-        className="relative isolate overflow-hidden rounded-[clamp(1.5rem,3vw,2.75rem)] bg-inverse px-6 py-12 text-inverse-foreground sm:px-12 sm:py-16 lg:px-16"
+        className="scrub-grow relative isolate overflow-hidden rounded-[clamp(1.5rem,3vw,2.75rem)] bg-inverse px-6 py-12 text-inverse-foreground sm:px-12 sm:py-16 lg:px-16"
       >
         <div aria-hidden="true" className="pattern-blueprint absolute inset-0 -z-10 opacity-40" />
         <div
@@ -36,7 +38,7 @@ export function CtaBand({ title, text, actionLabel, href = "/contact", secondary
         <div className="flex flex-col items-start gap-10 lg:flex-row lg:items-end lg:justify-between">
           <div className="flex max-w-2xl flex-col gap-4">
             <span aria-hidden="true" className="h-px w-12 bg-primary-on-inverse" />
-            <h2 className="text-display-md font-semibold tracking-tight sm:text-display-lg">{title}</h2>
+            <RevealTitle className="text-display-md font-semibold tracking-tight sm:text-display-lg" segments={[{ text: title }]} />
             {text ? <p className="text-body-lg text-inverse-muted-foreground">{text}</p> : null}
           </div>
           <div className="flex shrink-0 flex-col gap-3 sm:flex-row sm:items-center">
@@ -53,7 +55,7 @@ export function CtaBand({ title, text, actionLabel, href = "/contact", secondary
             ) : null}
           </div>
         </div>
-      </div>
+      </Scrub>
     </Section>
   );
 }

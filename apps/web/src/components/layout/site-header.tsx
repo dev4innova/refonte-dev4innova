@@ -65,6 +65,7 @@ export function SiteHeader({ items, labels, cta, localeSwitcher, account }: Site
           <MobileNav items={items} labels={labels} cta={cta} account={account} />
         </div>
       </Container>
+      <span aria-hidden="true" className="scroll-progress absolute inset-x-0 -bottom-px h-0.5 bg-primary" />
     </header>
   );
 }

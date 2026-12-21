@@ -62,16 +62,41 @@ du CMS dans un panneau blanc centré.
 ![Innovation Lab, 1440 px](captures/studio/lab-1440.webp)
 ![Contact, 375 px](captures/studio/contact-375.webp)
 
-## 5. Mouvement
+## 5. Footer
+
+Fond quasi noir au grain animé, révélé comme un rideau : son contenu rattrape le défilement.
+- **Bande de contact** : grand titre qui monte mot par mot, les deux parcours (contact et
+  diagnostic) et un grand bouton rond magnétique « Démarrer un projet ». Elle est masquée quand la
+  page se termine déjà par un appel à l'action.
+- **Raccourcis ronds** (contact, diagnostic, devis), qui se remplissent de rouge au survol, et un
+  lien « Revenir en haut de la page ».
+- **Colonnes de liens**, puis le logotype géant (ampoule et « Dev4Innova ») dont les lettres
+  montent une à une.
+- **Barre légale** en mono, avec un colophon : le site est conçu et développé par l'équipe avec
+  Next.js, FastAPI et PostgreSQL, un fait vérifiable qui montre le métier.
+
+![Footer, 1440 px](captures/studio/footer-1440.webp)
+
+## 6. Mouvement
+
+Système décrit dans l'ADR-0020 : Lenis pour l'inertie de la molette, primitives maison dans
+`src/components/motion`.
 
 | Élément | Comportement | Mouvement réduit |
 |---|---|---|
-| Hero et en-têtes | apparition ligne par ligne (`rise`) | immédiat |
-| Carrousel de produits | pile de fenêtres, transitions de 700 ms, avance seul toutes les 6 s, s'arrête au survol et au focus ; flèches, clavier (← →) et glissement | pas d'avance automatique |
-| Bandeau de la stack | défilement continu, ralentit au survol | figé |
-| Piliers et cartes | révélation au défilement, élévation et flèche au survol | immédiat |
-| Étapes et cartes des pages secondaires | apparition en cascade, filet rouge et rotation de l'icône au survol | immédiat |
-| Appel à l'action de fin de page | halo rouge qui respire en boucle | figé |
+| Défilement | inertie de la molette (Lenis) ; tactile et clavier natifs ; suspendu sous une boîte de dialogue | natif |
+| Header | se masque à la descente après 480 px, revient à la remontée, jamais quand il a le focus ; barre de progression de lecture rouge | toujours visible, pas de barre |
+| Titres h1 | mots qui montent de leur masque, légèrement inclinés, en cascade (au chargement) | immédiat |
+| Titres de section et d'appel à l'action | même effet à l'entrée dans l'écran | immédiat |
+| Blocs rouge et noirs (piliers, appel à l'action) | grandissent de 92 % à 100 % pendant le défilement | taille finale |
+| Diagnostic et Academy (accueil) | dévoilés par un balayage vertical | immédiat |
+| Cartes et étapes | montent et apparaissent en cascade ; filet rouge et icône au survol | immédiat |
+| Boutons capsule | attraction magnétique, libellé qui roule, flèche qui tourne | pas d'attraction |
+| Carrousel de produits | pile de fenêtres, avance seul toutes les 6 s, s'arrête au survol et au focus | pas d'avance automatique |
+| Bandeau de la stack | défilement continu | figé |
+| Footer | rideau, lettres du logotype en cascade, grain animé | immédiat, grain fixe |
 
-Uniquement `transform` et `opacity` : aucun décalage de mise en page. Le carrousel n'annonce
-la diapositive courante aux lecteurs d'écran que lorsque le visiteur le pilote.
+Les entrées utilisent une courbe « expo out » (`--ease-expo-out`) et les balayages une courbe
+« expo in-out ». Seules l'opacité, les transformations et `clip-path` sont animées : aucun
+décalage de mise en page. Le masquage initial est instantané : un bloc ne s'efface jamais avant
+d'apparaître. Les titres découpés gardent leur nom accessible exact.
