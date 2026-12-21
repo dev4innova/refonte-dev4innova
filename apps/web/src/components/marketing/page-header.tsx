@@ -1,30 +1,34 @@
 import type * as React from "react";
 
 import { Section } from "@/components/layout/section";
+import { AccentText } from "@/components/studio/accent-text";
 import { Eyebrow } from "@/components/studio/eyebrow";
 import { cn } from "@/lib/utils";
 
 export type PageHeaderProps = {
   eyebrow?: string;
   title: string;
+  /** Segment of the title set in the italic serif accent (its own message). */
+  accent?: string;
   lead?: string;
   /** Rendered above the eyebrow (breadcrumb). */
   before?: React.ReactNode;
   /** Actions or extra content below the lead. */
   children?: React.ReactNode;
-  /** Decorative illustration shown on the right from 1024 px (aria-hidden SVG). */
+  /** Decorative illustration shown on the right from 1024 px, in a black block. */
   illustration?: React.ReactNode;
   className?: string;
 };
 
 /**
- * Graphite page header with the single <h1> of the page (Creative Tech Studio): technical
- * grid, eyebrow, display title and lead, optional illustration. The site header turns
- * graphite over it (data-header-overlay).
+ * Header of every public page with its single <h1> (developer-studio direction): paper
+ * background, mono eyebrow, display title, lead and an optional illustration in a black
+ * rounded block. Entrance line by line (opacity and transform, still under reduced motion).
  */
 export function PageHeader({
   eyebrow,
   title,
+  accent,
   lead,
   before,
   children,
@@ -32,26 +36,36 @@ export function PageHeader({
   className,
 }: PageHeaderProps) {
   return (
-    <Section
-      variant="inverse"
-      data-header-overlay=""
-      className={cn("pattern-blueprint relative overflow-hidden", className)}
-    >
+    <Section className={cn("relative overflow-hidden pt-12 pb-6 sm:pt-16 sm:pb-8", className)}>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black_40%,transparent)]"
+      >
+        <div className="absolute -top-48 right-[-15%] size-[36rem] rounded-full bg-primary/10 blur-3xl" />
+      </div>
       <div
         className={cn(
-          "grid items-center gap-10",
+          "relative grid items-center gap-10",
           illustration ? "lg:grid-cols-[7fr_5fr] lg:gap-12" : undefined,
         )}
       >
-        <div className="flex max-w-3xl animate-slide-up flex-col gap-6">
+        <div className="flex max-w-3xl flex-col gap-6">
           {before}
-          {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
-          <h1 className="text-display-lg font-bold sm:text-display-xl">{title}</h1>
-          {lead ? <p className="max-w-2xl text-body-lg text-inverse-muted-foreground">{lead}</p> : null}
+          {eyebrow ? <Eyebrow className="rise">{eyebrow}</Eyebrow> : null}
+          <h1 className="rise text-display-lg font-bold tracking-tight sm:text-display-xl [animation-delay:80ms]">
+            <AccentText text={title} accent={accent} />
+          </h1>
+          {lead ? (
+            <p className="rise max-w-2xl text-body-lg text-muted-foreground [animation-delay:160ms]">{lead}</p>
+          ) : null}
           {children}
         </div>
         {illustration ? (
-          <div data-slot="page-header-illustration" className="hidden w-full max-w-md justify-self-end lg:block">
+          <div
+            data-slot="page-header-illustration"
+            data-variant="inverse"
+            className="rise hidden w-full max-w-md justify-self-end rounded-[clamp(1.5rem,2.5vw,2.5rem)] bg-inverse p-6 lg:block [animation-delay:200ms]"
+          >
             {illustration}
           </div>
         ) : null}

@@ -6,8 +6,8 @@ import { CtaBand } from "@/components/marketing/cta-band";
 import { illustrationLabels } from "@/components/illustrations/labels";
 import { SignalToSystemCompact } from "@/components/illustrations/signal-to-system";
 import { PageHeader } from "@/components/marketing/page-header";
-import { solutionItems } from "@/components/marketing/solution-items";
-import { SolutionsBento } from "@/components/marketing/solutions-bento";
+import { PillarOffer } from "@/components/marketing/pillar-offer";
+import { PILLARS, solutionsOf } from "@/config/offer";
 import { pageMetadata } from "@/i18n/metadata";
 import type { Locale } from "@/i18n/routing";
 
@@ -34,21 +34,35 @@ export default async function SolutionsPage({ params }: Props) {
     getTranslations("Illustrations"),
   ]);
 
+  const labels = illustrationLabels(tIllu).solutions;
   return (
     <>
       <PageHeader
         eyebrow={t("eyebrow")}
-        title={t("title")}
+        title={t("title")} accent={t("titleAccent")}
         lead={t("lead")}
         illustration={<SignalToSystemCompact />}
       />
-      <Section variant="tint" aria-label={t("title")}>
-        <SolutionsBento
-          items={solutionItems(t)}
-          labels={illustrationLabels(tIllu).solutions}
-          linkLabel={tCommon("learnMore")}
-          headingLevel="h2"
-        />
+      <Section aria-label={t("title")}>
+        <div className="flex flex-col gap-20">
+          {PILLARS.map((pillar) => (
+            <PillarOffer
+              key={pillar.key}
+              pillar={pillar.key}
+              title={t(`pillars.${pillar.key}.title`)}
+              summary={t(`pillars.${pillar.key}.summary`)}
+              statusLabel={t("inDevelopment")}
+              items={Object.fromEntries(
+                solutionsOf(pillar.key).map(({ slug }) => [
+                  slug,
+                  { title: t(`items.${slug}.title`), summary: t(`items.${slug}.summary`) },
+                ]),
+              )}
+              labels={labels}
+              linkLabel={tCommon("learnMore")}
+            />
+          ))}
+        </div>
       </Section>
       <CtaBand title={t("ctaTitle")} text={t("ctaText")} actionLabel={tCommon("contactUs")} />
     </>

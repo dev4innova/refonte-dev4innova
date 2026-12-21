@@ -71,13 +71,13 @@ describe.each(ILLUSTRATIONS)("illustration %s", (_, element, budgetKb) => {
 describe("illustration labels", () => {
   it("come from the translations", () => {
     const markup = renderToStaticMarkup(
-      <SolutionIllustration slug="ai-assistants" labels={solutionLabels} />,
+      <SolutionIllustration slug="customer-service" labels={solutionLabels} />,
     );
     expect(markup).toContain("Ticket créé dans le CRM");
   });
 
   it("render the six integration tools around the hub", () => {
-    const { container } = render(<SolutionIllustration slug="ai-integration" labels={solutionLabels} />);
+    const { container } = render(<SolutionIllustration slug="business-process-automation" labels={solutionLabels} />);
     expect([...container.querySelectorAll("text")].map((t) => t.textContent)).toEqual([
       "IA",
       "CRM",

@@ -1,4 +1,4 @@
-import type { SolutionSlug } from "@/config/offer";
+import { SOLUTIONS, type SolutionSlug } from "@/config/offer";
 
 import { IllustrationSvg, LABEL, TEXT, type IllustrationProps } from "./illustration";
 
@@ -170,30 +170,104 @@ export function IntegrationIllustration({
   );
 }
 
+/** Retail management (SaaS): today's sales, a low-stock alert and a reorder suggestion. */
+export function RetailIllustration({
+  labels,
+  className,
+}: IllustrationProps & { labels: { sales: string; stock: string; reorder: string } }) {
+  const bars = [52, 74, 60, 92, 70, 104, 84];
+  return (
+    <IllustrationSvg viewBox="0 0 400 225" name="retail-management" className={className}>
+      <rect x="32" y="26" width="214" height="172" rx="12" fill="var(--illu-fill)" stroke="var(--illu-stroke-soft)" />
+      <text x="50" y="52" {...LABEL}>
+        {labels.sales}
+      </text>
+      {bars.map((height, index) => (
+        <rect
+          key={index}
+          x={52 + index * 26}
+          y={176 - height}
+          width="16"
+          height={height}
+          rx="4"
+          fill={index === 5 ? "var(--illu-signal)" : "var(--illu-stroke-soft)"}
+        />
+      ))}
+      <path d="M50 180h178" stroke="var(--illu-stroke)" />
+      <rect x="262" y="40" width="112" height="56" rx="10" fill="var(--illu-fill)" stroke="var(--illu-signal)" />
+      <circle cx="282" cy="68" r="6" fill="var(--illu-signal)" />
+      <text x="296" y="72" {...TEXT}>
+        {labels.stock}
+      </text>
+      <rect x="262" y="112" width="112" height="56" rx="10" fill="var(--illu-solid)" />
+      <path d="M282 140l6 6 12-13" stroke="var(--illu-on-solid)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <text x="308" y="144" {...TEXT} fill="var(--illu-on-solid)">
+        {labels.reorder}
+      </text>
+    </IllustrationSvg>
+  );
+}
+
+/** AI for executives: a roadmap of initiatives, ranked, leading to a decision. */
+export function ExecutivesIllustration({
+  labels,
+  className,
+}: IllustrationProps & { labels: { roadmap: string; priority: string; decision: string } }) {
+  return (
+    <IllustrationSvg viewBox="0 0 400 225" name="ai-for-executives" className={className}>
+      <text x="40" y="44" {...LABEL}>
+        {labels.roadmap}
+      </text>
+      <path d="M40 120h320" stroke="var(--illu-stroke)" strokeWidth="1.5" strokeDasharray="4 4" />
+      {[80, 160, 240].map((x, index) => (
+        <g key={x}>
+          <circle cx={x} cy="120" r="9" fill={index < 2 ? "var(--illu-solid)" : "var(--illu-fill)"} stroke="var(--illu-ink)" strokeWidth="1.5" />
+          <rect x={x - 34} y={index % 2 ? 140 : 64} width="68" height="34" rx="8" fill="var(--illu-fill)" stroke="var(--illu-stroke-soft)" />
+          <path d={`M${x - 22} ${index % 2 ? 157 : 81}h44`} stroke="var(--illu-stroke-soft)" strokeWidth="5" strokeLinecap="round" />
+        </g>
+      ))}
+      <rect x="282" y="96" width="92" height="48" rx="12" fill="var(--illu-signal)" />
+      <text x="328" y="125" textAnchor="middle" {...TEXT} fill="var(--illu-on-solid)">
+        {labels.decision}
+      </text>
+      <text x="80" y="176" textAnchor="middle" {...TEXT} fontSize={10} fill="var(--illu-label)">
+        {labels.priority} 1
+      </text>
+    </IllustrationSvg>
+  );
+}
+
 export type SolutionIllustrationLabels = {
   "ai-assistants": { action: string };
   "document-automation": { invoice: string; amount: string };
   "data-intelligence": { forecast: string };
   "generative-content": { validate: string; tone: string; formal: string; direct: string; languages: string };
   "ai-integration": { hub: string; tools: [string, string, string, string, string, string] };
+  retail: { sales: string; stock: string; reorder: string };
+  executives: { roadmap: string; priority: string; decision: string };
 };
 
-/** The illustration of a solution, by slug (Solutions bento, solution pages). */
+/** The illustration of an offering, by slug (offer pages, solution pages). */
 export function SolutionIllustration({
   slug,
   labels,
   className,
 }: IllustrationProps & { slug: SolutionSlug; labels: SolutionIllustrationLabels }) {
-  switch (slug) {
+  const key = SOLUTIONS.find((s) => s.slug === slug)!.illustration;
+  switch (key) {
     case "ai-assistants":
-      return <AssistantsIllustration labels={labels[slug]} className={className} />;
+      return <AssistantsIllustration labels={labels[key]} className={className} />;
     case "document-automation":
-      return <DocumentsIllustration labels={labels[slug]} className={className} />;
+      return <DocumentsIllustration labels={labels[key]} className={className} />;
     case "data-intelligence":
-      return <ForecastIllustration labels={labels[slug]} className={className} />;
+      return <ForecastIllustration labels={labels[key]} className={className} />;
     case "generative-content":
-      return <ContentIllustration labels={labels[slug]} className={className} />;
+      return <ContentIllustration labels={labels[key]} className={className} />;
     case "ai-integration":
-      return <IntegrationIllustration labels={labels[slug]} className={className} />;
+      return <IntegrationIllustration labels={labels[key]} className={className} />;
+    case "retail":
+      return <RetailIllustration labels={labels[key]} className={className} />;
+    case "executives":
+      return <ExecutivesIllustration labels={labels[key]} className={className} />;
   }
 }

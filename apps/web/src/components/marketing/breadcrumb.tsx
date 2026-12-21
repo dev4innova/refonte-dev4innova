@@ -12,7 +12,7 @@ export type BreadcrumbItem = {
 export function Breadcrumb({ label, items }: { label: string; items: BreadcrumbItem[] }) {
   return (
     <nav aria-label={label}>
-      <ol className="flex flex-wrap items-center gap-1.5 text-sm text-inverse-muted-foreground">
+      <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
         {items.map((item, index) => {
           const last = index === items.length - 1;
           return (
@@ -20,12 +20,12 @@ export function Breadcrumb({ label, items }: { label: string; items: BreadcrumbI
               {item.href && !last ? (
                 <Link
                   href={item.href}
-                  className="rounded-sm hover:text-inverse-foreground focus-visible:outline-2 focus-visible:outline-primary-on-inverse"
+                  className="rounded-sm hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
                 >
                   {item.label}
                 </Link>
               ) : (
-                <span aria-current={last ? "page" : undefined} className="text-inverse-foreground">
+                <span aria-current={last ? "page" : undefined} className="text-foreground">
                   {item.label}
                 </span>
               )}

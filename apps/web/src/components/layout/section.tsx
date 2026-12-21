@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 const sectionVariants = cva("", {
   variants: {
     variant: {
-      default: "bg-background text-foreground",
+      default: "bg-background paper-grain text-foreground",
       card: "bg-card text-card-foreground",
       muted: "bg-muted text-foreground",
       tint: "bg-tint text-tint-foreground",

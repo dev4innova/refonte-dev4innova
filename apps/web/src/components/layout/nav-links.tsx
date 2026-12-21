@@ -36,7 +36,9 @@ export function NavLinksList({
   return (
     <ul
       className={cn(
-        orientation === "horizontal" ? "flex items-center gap-1" : "flex flex-col gap-1",
+        orientation === "horizontal"
+          ? "flex items-center gap-0.5 rounded-full border border-border bg-card/80 p-1 shadow-card backdrop-blur"
+          : "flex flex-col gap-1",
         className,
       )}
     >
@@ -55,10 +57,9 @@ export function NavLinksList({
                 "aria-[current=page]:text-foreground",
                 orientation === "horizontal"
                   ? [
-                      "h-10 px-3 text-sm",
-                      "after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0",
-                      "after:bg-primary after:transition-transform after:duration-base after:ease-out-soft",
-                      "hover:after:scale-x-100 aria-[current=page]:after:scale-x-100",
+                      "h-9 rounded-full px-3.5 text-sm",
+                      "transition-[background-color,color] duration-base ease-out-soft hover:bg-muted",
+                      "aria-[current=page]:bg-foreground aria-[current=page]:text-background",
                     ]
                   : "min-h-12 w-full px-3 text-lg hover:bg-muted aria-[current=page]:bg-accent aria-[current=page]:text-accent-foreground",
               )}

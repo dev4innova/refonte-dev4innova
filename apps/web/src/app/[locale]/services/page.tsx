@@ -34,8 +34,8 @@ export default async function ServicesPage({ params }: Props) {
 
   return (
     <>
-      <PageHeader eyebrow={t("eyebrow")} title={t("title")} lead={t("lead")} />
-      <Section variant="card" aria-label={t("title")}>
+      <PageHeader eyebrow={t("eyebrow")} title={t("title")} accent={t("titleAccent")} lead={t("lead")} />
+      <Section spacing="tight" aria-label={t("title")}>
         <Suspense fallback={<ServicesListSkeleton />}>
           <ServicesList
             locale={locale}

@@ -7,7 +7,7 @@ import { expect, test } from "@playwright/test";
 const PAGES: { fr: string; en: string }[] = [
   { fr: "/fr", en: "/en" },
   { fr: "/fr/solutions", en: "/en/solutions" },
-  { fr: "/fr/solutions/ai-assistants", en: "/en/solutions/ai-assistants" },
+  { fr: "/fr/solutions/customer-service", en: "/en/solutions/customer-service" },
   { fr: "/fr/services", en: "/en/services" },
   { fr: "/fr/services/ai-strategy", en: "/en/services/ai-strategy" },
   { fr: "/fr/a-propos", en: "/en/about" },
@@ -62,12 +62,12 @@ test("unknown solution and service slugs show the not-found page, never indexed"
 
 test("cards lead to the detail pages", async ({ page }) => {
   await page.goto("/fr/solutions");
-  await page.getByRole("link", { name: "Automatisation documentaire" }).click();
-  await expect(page).toHaveURL(/\/fr\/solutions\/document-automation$/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Automatisation documentaire");
+  await page.getByRole("link", { name: "Gestion documentaire (Document Management)" }).click();
+  await expect(page).toHaveURL(/\/fr\/solutions\/document-management$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Gestion documentaire (Document Management)");
   await page
     .getByRole("navigation", { name: "Fil d'Ariane" })
-    .getByRole("link", { name: "Solutions" })
+    .getByRole("link", { name: "Notre offre" })
     .click();
   await expect(page).toHaveURL(/\/fr\/solutions$/);
 });

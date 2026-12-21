@@ -3,6 +3,8 @@ import path from "node:path";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
+import { LEGACY_SOLUTION_REDIRECTS } from "./src/config/legacy-redirects";
+
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 /*
@@ -28,6 +30,15 @@ const nextConfig: NextConfig = {
   // Workspace packages are shipped as TypeScript sources.
   transpilePackages: ["@dev4innova/api-client"],
   poweredByHeader: false,
+  // The five former solutions became offerings of the three pillars (20/12/2026): keep their
+  // links and search ranking with permanent redirects.
+  async redirects() {
+    return Object.entries(LEGACY_SOLUTION_REDIRECTS).map(([from, to]) => ({
+      source: `/:locale(fr|en)/solutions/${from}`,
+      destination: `/:locale/solutions/${to}`,
+      permanent: true,
+    }));
+  },
   async headers() {
     return [{ source: "/:path*", headers: SECURITY_HEADERS }];
   },

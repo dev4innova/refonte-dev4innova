@@ -87,6 +87,8 @@
   /* --font-inter and --font-space-grotesk are injected by next/font (src/lib/fonts.ts). */
   --font-family-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-family-heading: var(--font-space-grotesk), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-family-serif: var(--font-instrument-serif), Georgia, ui-serif, serif;
+  --font-family-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* ---- Layout spacing (fluid) ------------------------------------------- */
   --layout-gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);

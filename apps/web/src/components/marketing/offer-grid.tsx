@@ -30,7 +30,7 @@ export function OfferGrid({ items, linkLabel }: { items: OfferItem[]; linkLabel:
         <li key={key} className="flex">
           <Card variant="frame" className="w-full">
             <CardHeader>
-              <span className="grid size-12 place-items-center rounded-lg bg-tint text-tint-foreground">
+              <span className="grid size-12 place-items-center rounded-xl bg-inverse text-primary-on-inverse">
                 <Icon aria-hidden="true" className="size-6" />
               </span>
               <CardTitle>

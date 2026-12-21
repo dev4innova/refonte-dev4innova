@@ -373,7 +373,7 @@ export default async function DesignSystemPage({ params }: Props) {
             </figure>
             <figure className="flex flex-col gap-3">
               <IllustrationPanel>
-                <SolutionIllustration slug="ai-integration" labels={solutionLabels} />
+                <SolutionIllustration slug="business-process-automation" labels={solutionLabels} />
               </IllustrationPanel>
               <figcaption className="text-sm text-inverse-muted-foreground">
                 {t("illustrations.inverse")}

@@ -37,11 +37,11 @@ test.describe("default locale", () => {
 test.describe("translated pages", () => {
   test("French and English pages show their own copy", async ({ page }) => {
     await page.goto("/fr");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("L'intégrateur de solutions IA");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("L'intégrateur de solutions IA qui propulse votre croissance.");
     await expect(page).toHaveTitle("DEV4INNOVA — L'intégrateur de solutions IA");
 
     await page.goto("/en");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("The AI solutions integrator");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("The AI solutions integrator that drives your growth.");
     await expect(page).toHaveTitle("DEV4INNOVA — The AI solutions integrator");
     await expect(page.getByRole("link", { name: "Skip to main content" })).toBeAttached();
   });

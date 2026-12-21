@@ -46,6 +46,8 @@
 
   --font-sans: var(--font-family-body);
   --font-heading: var(--font-family-heading);
+  --font-serif: var(--font-family-serif);
+  --font-mono: var(--font-family-mono);
 
   /* Fluid type scale: text-display-2xl (hero only) … text-heading-sm, text-body-lg. */
   --text-display-2xl: clamp(2.75rem, 1.2rem + 6.4vw, 6rem);
@@ -135,6 +137,21 @@
     linear-gradient(var(--hairline-color) 1px, transparent 1px),
     linear-gradient(90deg, var(--hairline-color) 1px, transparent 1px);
   background-size: 4rem 4rem;
+}
+
+/* Paper grain: a faint noise over ivory surfaces (developer-studio direction). Pure CSS, an
+ * inline SVG turbulence, no request. */
+@utility paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Accent word of a display title: italic serif, signature red. */
+@utility accent-serif {
+  font-family: var(--font-family-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--primary-ink);
 }
 
 /* Hairline border in the brand steel, for grids and separators. */
@@ -299,6 +316,58 @@ body:has([data-contact-panel]) [data-slot="footer-routes"] {
   .illu-breathe,
   .illu-flow {
     animation: none;
+  }
+}
+
+/* Hero carousel: time left before the next slide. */
+.carousel-progress {
+  width: 0;
+  animation: carousel-progress linear forwards;
+}
+
+@keyframes carousel-progress {
+  to {
+    width: 100%;
+  }
+}
+
+/* Endless band (technology stack): two identical runs side by side, shifted by one run.
+ * Slows down on hover; still under reduced motion. */
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-duration: 90s;
+}
+
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Entrance of the hero, line by line (opacity and transform only). */
+.rise {
+  animation: rise 900ms var(--motion-ease-out) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.6em, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .rise,
+  .carousel-progress {
+    animation: none;
+  }
+
+  .carousel-progress {
+    width: 100%;
   }
 }
 

@@ -9,7 +9,8 @@ import { illustrationLabels } from "@/components/illustrations/labels";
 import { LabBoard } from "@/components/illustrations/worlds";
 import { PageHeader } from "@/components/marketing/page-header";
 import { Steps } from "@/components/marketing/steps";
-import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { FeatureList } from "@/components/studio/feature-list";
+import { SectionHeading } from "@/components/studio/section-heading";
 import { pageMetadata } from "@/i18n/metadata";
 import type { Locale } from "@/i18n/routing";
 
@@ -46,7 +47,7 @@ export default async function InnovationLabPage({ params }: Props) {
     <>
       <PageHeader
         eyebrow={t("eyebrow")}
-        title={t("title")}
+        title={t("title")} accent={t("titleAccent")}
         lead={t("lead")}
         illustration={
           <IllustrationPanel>
@@ -55,32 +56,20 @@ export default async function InnovationLabPage({ params }: Props) {
         }
       />
 
-      <Section variant="card" aria-labelledby="lab-explore">
-        <h2 id="lab-explore" className="mb-10 text-display-md font-semibold">
-          {t("explore.title")}
-        </h2>
-        <ul className="grid gap-6 md:grid-cols-3">
-          {TOPICS.map(({ key, icon: Icon }) => (
-            <li key={key} className="flex">
-              <Card className="w-full">
-                <CardHeader>
-                  <Icon aria-hidden="true" className="size-8 text-primary-ink" />
-                  <CardTitle>{t(`explore.${key}.title`)}</CardTitle>
-                  <CardDescription>{t(`explore.${key}.text`)}</CardDescription>
-                </CardHeader>
-              </Card>
-            </li>
-          ))}
-        </ul>
+      <Section aria-labelledby="lab-explore">
+        <SectionHeading id="lab-explore" title={t("explore.title")} />
+        <FeatureList
+          items={TOPICS.map(({ key, icon }) => ({
+            key,
+            icon,
+            title: t(`explore.${key}.title`),
+            text: t(`explore.${key}.text`),
+          }))}
+        />
       </Section>
 
-      <Section aria-labelledby="lab-program">
-        <div className="mb-10 flex max-w-2xl flex-col gap-4">
-          <h2 id="lab-program" className="text-display-md font-semibold">
-            {t("program.title")}
-          </h2>
-          <p className="text-lg text-muted-foreground">{t("program.lead")}</p>
-        </div>
+      <Section aria-labelledby="lab-program" rule>
+        <SectionHeading id="lab-program" title={t("program.title")} lead={t("program.lead")} />
         <Steps
           steps={PROGRAM.map((step) => ({
             key: step,

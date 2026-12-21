@@ -50,7 +50,7 @@ test("the header turns graphite over a dark hero, ivory otherwise", async ({ pag
 });
 
 test("the active section is marked in the navigation", async ({ page }) => {
-  await page.goto("/fr/solutions/ai-assistants");
+  await page.goto("/fr/solutions/customer-service");
   const link = page
     .getByRole("banner")
     .getByRole("navigation", { name: "Navigation principale" })
@@ -58,8 +58,8 @@ test("the active section is marked in the navigation", async ({ page }) => {
   await expect(link).toHaveAttribute("aria-current", "page");
 });
 
-for (const path of ["/fr", "/fr/solutions", "/en/about", "/fr/contact", "/fr/mentions-legales", "/fr/connexion"]) {
-  test(`${path}: the dark page header turns the site header graphite`, async ({ page }) => {
+for (const path of ["/fr/connexion", "/fr/inscription", "/en/sign-in"]) {
+  test(`${path}: the dark sign-in panel turns the site header graphite`, async ({ page }) => {
     await page.goto(path);
     await expect(page.locator("main [data-header-overlay]")).toHaveCount(1);
     const background = await page

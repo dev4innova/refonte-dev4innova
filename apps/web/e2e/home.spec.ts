@@ -1,49 +1,68 @@
 import { expect, test } from "@playwright/test";
 
-/* Homepage of the Creative Tech Studio redesign (doc 04): structure, links, motion and
- * performance budget (doc 08: LCP ≤ 1 s and CLS ≤ 0.02 locally). */
+/* Homepage and offer of the developer-studio redesign (three pillars, 20/12/2026):
+ * structure, links, carousel, motion and performance budget (LCP ≤ 1 s, CLS ≤ 0.02 locally). */
 
 const SECTIONS_FR = [
-  "Une seule équipe, de l'idée à la production",
+  "Un studio. Trois piliers.",
   "Évaluez votre maturité IA en 5 minutes",
-  "Des briques éprouvées, adaptées à votre métier",
-  "Ce que nous avons construit",
-  "Un accompagnement de bout en bout",
   "Une méthode itérative qui livre de la valeur rapidement",
   "Nos engagements",
-  "Tester avant d'investir",
-  "Former vos équipes à l'IA",
+  "Faites monter vos équipes en compétences IA.",
 ];
 
-test("sections follow the reading order of doc 04, under a single h1", async ({ page }) => {
+test("sections follow the reading order, under a single h1", async ({ page }) => {
   await page.goto("/fr");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("L'intégrateur de solutions IA");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "L'intégrateur de solutions IA qui propulse votre croissance.",
+  );
   const headings = page.getByRole("main").getByRole("heading", { level: 2 });
-  // Accessible names (the decorative section index is hidden). Optional CMS sections
-  // (articles) may sit before the contact panel.
+  // Optional CMS sections (articles) may sit before the contact panel.
   for (const [index, title] of SECTIONS_FR.entries()) {
     await expect(headings.nth(index)).toHaveAccessibleName(title);
   }
   await expect(headings.last()).toHaveAccessibleName("Un projet d'intelligence artificielle ?");
 });
 
-test("the hero leads to the contact form and to the diagnostic", async ({ page }) => {
+test("the hero leads to a project request and to the diagnostic", async ({ page }) => {
   await page.goto("/fr");
-  const hero = page.getByRole("region", { name: "L'intégrateur de solutions IA" });
-  await expect(hero.getByRole("link", { name: "Parler de votre projet" })).toHaveAttribute("href", "/fr/contact");
+  const hero = page.getByRole("region", { name: /L'intégrateur de solutions IA/ });
+  await expect(hero.getByRole("link", { name: "Démarrer un projet" })).toHaveAttribute("href", "/fr/contact");
   await expect(hero.getByRole("link", { name: "Faire le diagnostic IA" })).toHaveAttribute(
     "href",
     "/fr/diagnostic-ia",
   );
 });
 
-test("each solution of the bento grid leads to its page", async ({ page }) => {
+test("the three pillars list the seven offerings, each leading to its page", async ({ page }) => {
   await page.goto("/en");
-  const solutions = page.getByRole("region", { name: "Proven building blocks, fitted to your business" });
-  const links = solutions.getByRole("listitem").getByRole("link");
-  await expect(links).toHaveCount(5);
-  await links.first().click();
-  await expect(page).toHaveURL(/\/en\/solutions\/ai-assistants$/);
+  const pillars = page.getByRole("region", { name: "One studio. Three pillars." });
+  await expect(pillars.getByRole("heading", { level: 3 })).toHaveText([
+    "AI Solutions & Integration",
+    "SaaS Products",
+    "AI Academy & Training",
+  ]);
+  await expect(pillars.getByText("In development")).toBeVisible();
+  const offerings = pillars.getByRole("link");
+  await expect(offerings).toHaveCount(7);
+  await offerings.first().click();
+  await expect(page).toHaveURL(/\/en\/solutions\/business-process-automation$/);
+});
+
+test("the carousel shows the real product screenshots, one at a time", async ({ page }) => {
+  await page.goto("/fr");
+  const carousel = page.getByRole("region", { name: "Nos produits en démonstration" });
+  await expect(carousel).toHaveAttribute("aria-roledescription", "carousel");
+  const current = carousel.getByRole("group");
+  await expect(current).toHaveCount(1);
+  await expect(current).toHaveAccessibleName("Produit 1 sur 4");
+  await expect(current.getByText(/Interface réelle — données de démonstration/)).toBeVisible();
+  const image = current.getByRole("img");
+  await expect(image).toHaveAttribute("alt", /.{20,}/);
+  await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+
+  await carousel.getByRole("button", { name: "Produit suivant" }).click();
+  await expect(carousel.getByRole("group")).toHaveAccessibleName("Produit 2 sur 4");
 });
 
 test("the example radar is captioned as such, not as client data", async ({ page }) => {
@@ -51,22 +70,16 @@ test("the example radar is captioned as such, not as client data", async ({ page
   await expect(page.getByText("Exemple de résultat : valeurs d'illustration, pas une donnée client")).toBeVisible();
 });
 
-test("services come from the CMS as an editorial list", async ({ page }) => {
-  await page.goto("/fr");
-  const services = page.getByRole("region", { name: "Un accompagnement de bout en bout" });
-  const list = services.locator("[data-slot=services-list]");
-  await expect(list.getByRole("link").first()).toHaveAttribute("href", /^\/fr\/services\//);
-});
-
 test.describe("reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
 
-  test("nothing is hidden and the filament is drawn at once", async ({ page }) => {
+  test("nothing is hidden and nothing moves", async ({ page }) => {
     await page.goto("/fr");
     await page.mouse.wheel(0, 4000);
     await expect(page.locator('[data-reveal="hidden"]')).toHaveCount(0);
-    const draw = page.locator(".illu-draw").first();
-    expect(await draw.evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
+    for (const selector of [".marquee-track", ".rise"]) {
+      expect(await page.locator(selector).first().evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
+    }
   });
 });
 
@@ -94,24 +107,31 @@ test("stays within the performance budget (LCP and CLS)", async ({ page }, testI
   expect(cls).toBeLessThanOrEqual(0.02);
 });
 
-test("our work shows the real screenshots, each captioned as demonstration data", async ({ page }) => {
-  await page.goto("/fr");
-  const work = page.getByRole("region", { name: "Ce que nous avons construit" });
-  const figures = work.getByRole("figure");
-  await expect(figures).toHaveCount(4);
-  for (const figure of await figures.all()) {
-    await expect(figure.getByText("Interface réelle — données de démonstration")).toBeVisible();
-    const image = figure.getByRole("img");
-    await image.scrollIntoViewIfNeeded();
-    await expect(image).toHaveAttribute("alt", /.{20,}/);
-    await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+test("the offer page groups the offerings by pillar, with their illustrations", async ({ page }) => {
+  await page.goto("/fr/solutions");
+  const headings = page.getByRole("main").getByRole("heading", { level: 2 });
+  for (const [index, title] of ["Solutions IA & Intégration", "Produits SaaS", "AI Academy & Formation"].entries()) {
+    await expect(headings.nth(index)).toHaveText(title);
   }
+  const cells = page.locator("[data-slot=bento-cell]");
+  await expect(cells).toHaveCount(7);
+  await expect(cells.locator("[data-slot=illustration]")).toHaveCount(7);
 });
 
-test("the solutions page shows the five solutions with their illustrations", async ({ page }) => {
-  await page.goto("/fr/solutions");
-  const cells = page.locator("[data-slot=bento-cell]");
-  await expect(cells).toHaveCount(5);
-  await expect(cells.locator("[data-slot=illustration]")).toHaveCount(5);
-  await expect(page.getByRole("heading", { level: 2, name: "Assistants et agents IA" })).toBeVisible();
+test("a SaaS product in development invites to request a demo", async ({ page }) => {
+  await page.goto("/fr/solutions/retail-management");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Gestion commerciale (Retail Management)");
+  await expect(page.getByText("En développement").first()).toBeVisible();
+  await expect(page.getByRole("link", { name: /Demander une démo/ })).toHaveAttribute("href", "/fr/contact");
+});
+
+test("the former solution pages redirect permanently to the new offerings", async ({ request }) => {
+  for (const [from, to] of [
+    ["/fr/solutions/ai-assistants", "/fr/solutions/customer-service"],
+    ["/en/solutions/ai-integration", "/en/solutions/business-process-automation"],
+  ]) {
+    const response = await request.get(from!, { maxRedirects: 0 });
+    expect(response.status(), from).toBe(308);
+    expect(response.headers()["location"]).toBe(to);
+  }
 });

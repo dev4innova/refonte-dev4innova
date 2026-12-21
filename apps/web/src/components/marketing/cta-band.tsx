@@ -1,8 +1,7 @@
-import { ArrowRight } from "lucide-react";
 import type * as React from "react";
 
 import { Section } from "@/components/layout/section";
-import { Button } from "@/components/ui/button";
+import { PillLink } from "@/components/studio/pill-link";
 import { Link } from "@/i18n/navigation";
 
 type Href = React.ComponentProps<typeof Link>["href"];
@@ -18,44 +17,41 @@ export type CtaBandProps = {
 };
 
 /**
- * Closing call to action of a page, on graphite with the signature filament. The footer does
- * not repeat its contact routes on a page that has one (data-contact-panel).
+ * Closing call to action of a page (developer-studio direction): a black rounded block on the
+ * paper, with a blueprint grid, a slow red glow and the pill action. The footer does not
+ * repeat its contact routes on a page that has one (data-contact-panel).
  */
 export function CtaBand({ title, text, actionLabel, href = "/contact", secondary }: CtaBandProps) {
   return (
-    <Section variant="inverse" data-contact-panel="" className="relative overflow-hidden">
-      <svg
-        aria-hidden="true"
-        focusable="false"
-        viewBox="0 0 1200 40"
-        preserveAspectRatio="none"
-        fill="none"
-        className="pointer-events-none absolute inset-x-0 top-0 h-10 w-full"
+    <Section data-contact-panel="" spacing="tight">
+      <div
+        data-variant="inverse"
+        className="relative isolate overflow-hidden rounded-[clamp(1.5rem,3vw,2.75rem)] bg-inverse px-6 py-12 text-inverse-foreground sm:px-12 sm:py-16 lg:px-16"
       >
-        <path d="M0 20h520l20-14h300l20 14h340" stroke="var(--illu-signal)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
-      </svg>
-      <div className="flex flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">
-        <div className="flex max-w-2xl flex-col gap-3">
-          <h2 className="text-display-md font-semibold">{title}</h2>
-          {text ? <p className="text-body-lg text-inverse-muted-foreground">{text}</p> : null}
-        </div>
-        <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
-          <Button asChild size="lg">
-            <Link href={href}>
+        <div aria-hidden="true" className="pattern-blueprint absolute inset-0 -z-10 opacity-40" />
+        <div
+          aria-hidden="true"
+          className="illu-breathe absolute -right-24 -bottom-40 -z-10 size-[28rem] rounded-full bg-primary/35 blur-3xl"
+        />
+        <div className="flex flex-col items-start gap-10 lg:flex-row lg:items-end lg:justify-between">
+          <div className="flex max-w-2xl flex-col gap-4">
+            <span aria-hidden="true" className="h-px w-12 bg-primary-on-inverse" />
+            <h2 className="text-display-md font-semibold tracking-tight sm:text-display-lg">{title}</h2>
+            {text ? <p className="text-body-lg text-inverse-muted-foreground">{text}</p> : null}
+          </div>
+          <div className="flex shrink-0 flex-col gap-3 sm:flex-row sm:items-center">
+            <PillLink href={href} tone="paper">
               {actionLabel}
-              <ArrowRight aria-hidden="true" />
-            </Link>
-          </Button>
-          {secondary ? (
-            <Button
-              asChild
-              size="lg"
-              variant="outline"
-              className="border-inverse-muted-foreground text-inverse-foreground hover:border-inverse-foreground hover:text-inverse-foreground"
-            >
-              <Link href={secondary.href}>{secondary.label}</Link>
-            </Button>
-          ) : null}
+            </PillLink>
+            {secondary ? (
+              <Link
+                href={secondary.href}
+                className="inline-flex min-h-13 items-center rounded-full border border-inverse-border px-6 font-medium text-inverse-foreground transition-colors duration-base hover:border-inverse-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              >
+                {secondary.label}
+              </Link>
+            ) : null}
+          </div>
         </div>
       </div>
     </Section>
