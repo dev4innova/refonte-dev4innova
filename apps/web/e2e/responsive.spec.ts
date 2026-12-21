@@ -5,7 +5,7 @@ const PAGES = [
   "/en",
   "/fr/design-system",
   "/fr/solutions",
-  "/fr/solutions/ai-assistants",
+  "/fr/solutions/customer-service",
   "/fr/services",
   "/en/services/run-and-improve",
   "/fr/a-propos",
@@ -88,7 +88,7 @@ test.describe("responsive layout", () => {
     await page.goto("/fr");
     for (const target of [
       page.getByRole("button", { name: "Ouvrir le menu" }),
-      page.getByRole("main").getByRole("link", { name: "Parler de votre projet" }).first(),
+      page.getByRole("main").getByRole("link", { name: "Démarrer un projet" }).first(),
     ]) {
       const box = await target.boundingBox();
       expect(box!.height).toBeGreaterThanOrEqual(44);

@@ -1,4 +1,4 @@
-import { ArrowRight, GraduationCap, Lock, ScrollText, ShieldCheck } from "lucide-react";
+import { ArrowRight, ArrowUpRight, GraduationCap, Lock, ScrollText, ShieldCheck } from "lucide-react";
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
@@ -6,23 +6,19 @@ import type * as React from "react";
 import { Suspense } from "react";
 
 import { ContentGrid } from "@/components/cms/content-grid";
-import { ServicesList, ServicesListSkeleton } from "@/components/cms/services-list";
 import { RadarChart } from "@/components/diagnostic/radar-chart";
-import { IllustrationPanel } from "@/components/illustrations/illustration";
 import { illustrationLabels } from "@/components/illustrations/labels";
-import { ValueIcon } from "@/components/illustrations/value-icons";
-import { SignalToSystem } from "@/components/illustrations/signal-to-system";
-import { AcademyPath, LabBoard } from "@/components/illustrations/worlds";
+import { AcademyPath } from "@/components/illustrations/worlds";
 import { Section } from "@/components/layout/section";
-import { solutionItems } from "@/components/marketing/solution-items";
-import { SolutionsBento } from "@/components/marketing/solutions-bento";
 import { Eyebrow } from "@/components/studio/eyebrow";
 import { MethodLoop, MethodTimeline } from "@/components/studio/method-timeline";
-import { ProductFrame, type ProductFrameProps } from "@/components/studio/product-frame";
+import { ProductCarousel } from "@/components/studio/product-carousel";
 import { Reveal } from "@/components/studio/reveal";
-import { RouteCard } from "@/components/studio/route-card";
 import { SectionHeading } from "@/components/studio/section-heading";
+import { TechMarquee } from "@/components/studio/tech-marquee";
+import { RouteCard } from "@/components/studio/route-card";
 import { Button } from "@/components/ui/button";
+import { PILLARS, solutionsOf } from "@/config/offer";
 import { pageMetadata } from "@/i18n/metadata";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
@@ -31,7 +27,6 @@ import { getSiteUrl } from "@/lib/site-url";
 
 type Props = { params: Promise<{ locale: Locale }> };
 
-const VALUE = ["strategy", "build", "run"] as const;
 const AXES = ["strategy", "data", "technology", "skills", "governance"] as const;
 /* Illustrative values of the example radar (captioned as such, never client data). */
 const EXAMPLE_SCORES = [72, 48, 60, 41, 55];
@@ -44,10 +39,10 @@ const COMMITMENTS = [
 ] as const;
 /* Products built by DEV4INNOVA, with their real screenshots (scripts/capture-products.mjs). */
 const PRODUCTS = [
-  { key: "diagnostic", link: "/diagnostic" },
-  { key: "aiTools", link: "/contact" },
-  { key: "portal", link: "/contact" },
-  { key: "academy", link: "/academy" },
+  { key: "diagnostic", link: "/diagnostic", url: "dev4innova.com/diagnostic-ia", kicker: "ai-solutions" },
+  { key: "aiTools", link: "/solutions", url: "dev4innova.com/espace-client/ia", kicker: "ai-solutions" },
+  { key: "portal", link: "/contact", url: "dev4innova.com/espace-client/portail", kicker: "saas" },
+  { key: "academy", link: "/academy", url: "dev4innova.com/academy", kicker: "academy" },
 ] as const;
 const CAPTURES = { diagnostic: "diagnostic", aiTools: "ai-tools", portal: "portal", academy: "academy" } as const;
 
@@ -62,10 +57,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Home({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, tSolutions, tCommon, tMeta, tIllu] = await Promise.all([
+  const [t, tSolutions, tMeta, tIllu] = await Promise.all([
     getTranslations("Home"),
     getTranslations("Solutions"),
-    getTranslations("Common"),
     getTranslations("Metadata"),
     getTranslations("Illustrations"),
   ]);
@@ -90,11 +84,6 @@ export default async function Home({ params }: Props) {
     },
   ];
 
-  // The h1 text is unchanged; the word "IA" / "AI" takes the signature red.
-  const title = t("title");
-  const signal = t("titleSignal");
-  const signalAt = title.lastIndexOf(signal);
-
   return (
     <>
       <script
@@ -103,88 +92,145 @@ export default async function Home({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
       />
 
-      {/* 1. Hero: graphite, the header turns graphite over it (data-header-overlay). */}
-      <Section
-        variant="inverse"
-        data-header-overlay=""
-        aria-labelledby="home-title"
-        className="pattern-blueprint relative overflow-hidden"
-      >
-        <div className="grid items-center gap-12 lg:grid-cols-[7fr_5fr] lg:gap-8">
-          <div className="flex flex-col gap-7">
-            <Eyebrow>{t("hero.eyebrow")}</Eyebrow>
-            <h1 id="home-title" className="text-display-2xl font-bold">
-              {signalAt >= 0 ? (
-                <>
-                  {title.slice(0, signalAt)}
-                  <span className="text-primary">{signal}</span>
-                  {title.slice(signalAt + signal.length)}
-                </>
-              ) : (
-                title
-              )}
+      {/* 1. Hero (paper): headline with serif accents, two calls to action, the three pillars,
+          and a deck of real product screenshots. */}
+      <Section aria-labelledby="home-title" className="relative overflow-hidden pt-12 pb-16 sm:pt-16 lg:pt-20">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-40 right-[-12%] size-[42rem] rounded-full bg-primary/10 blur-3xl"
+        />
+        <div className="relative grid items-center gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16">
+          <div className="flex flex-col gap-8">
+            <h1 id="home-title" className="text-display-xl font-bold tracking-tight lg:text-[clamp(3rem,1.4rem+3.6vw,5.25rem)]">
+              <span className="rise block">
+                {t("headline.before")}
+                <span className="accent-serif">{t("headline.accent1")}</span>
+              </span>
+              <span className="rise block [animation-delay:120ms]">
+                {t("headline.middle")}
+                <span className="accent-serif">{t("headline.accent2")}</span>
+                {t("headline.after")}
+              </span>
             </h1>
-            <p className="max-w-2xl text-body-lg text-inverse-muted-foreground">{t("lead")}</p>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <Button asChild size="lg">
-                <Link href="/contact">
-                  {t("hero.primaryCta")}
-                  <ArrowRight aria-hidden="true" />
-                </Link>
-              </Button>
-              <Button
-                asChild
-                size="lg"
-                variant="outline"
-                className="border-inverse-muted-foreground text-inverse-foreground hover:border-inverse-foreground hover:text-inverse-foreground"
-              >
-                <Link href="/diagnostic">{t("hero.secondaryCta")}</Link>
-              </Button>
-            </div>
-            <ul
-              aria-label={t("hero.domainsLabel")}
-              className="flex list-none flex-wrap gap-x-5 gap-y-2 p-0 font-heading text-sm text-inverse-muted-foreground"
-            >
-              {(["consulting", "development", "integration", "training"] as const).map((domain) => (
-                <li key={domain} className="flex items-center gap-2">
-                  <span aria-hidden="true" className="size-1 rounded-full bg-primary-on-inverse" />
-                  {t(`hero.domains.${domain}`)}
+            <p className="rise max-w-xl text-body-lg text-muted-foreground [animation-delay:240ms]">{t("lead")}</p>
+            <ul aria-label={t("studio.pillars.eyebrow")} className="rise flex list-none flex-wrap gap-2 p-0 [animation-delay:320ms]">
+              {PILLARS.map((pillar) => (
+                <li key={pillar.key}>
+                  <Link
+                    href="/solutions"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-card px-4 text-sm font-medium shadow-card transition-[transform,border-color] duration-base ease-out-soft hover:-translate-y-0.5 hover:border-foreground/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                  >
+                    <span aria-hidden="true" className="font-mono text-xs text-primary-ink">{pillar.numeral}</span>
+                    {tSolutions(`pillars.${pillar.key}.title`)}
+                  </Link>
                 </li>
               ))}
             </ul>
+            <div className="rise flex flex-col gap-3 sm:flex-row sm:items-center [animation-delay:400ms]">
+              <Link
+                href="/contact"
+                className="group/cta inline-flex min-h-13 items-center justify-between gap-4 rounded-full bg-foreground py-2 pr-2 pl-6 font-medium text-background transition-transform duration-base ease-out-soft hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              >
+                {t("studio.primaryCta")}
+                <span className="grid size-9 place-items-center rounded-full bg-primary text-primary-foreground transition-transform duration-base ease-out-soft group-hover/cta:rotate-45">
+                  <ArrowUpRight aria-hidden="true" className="size-4" />
+                </span>
+              </Link>
+              <Button asChild size="lg" variant="outline" className="rounded-full">
+                <Link href="/diagnostic">{t("studio.secondaryCta")}</Link>
+              </Button>
+            </div>
           </div>
-          <SignalToSystem labels={illu.signalToSystem} loop className="mx-auto w-full max-w-lg" />
+          <div className="rise [animation-delay:200ms]">
+            <ProductCarousel
+              labels={{
+                region: t("studio.carousel.region"),
+                previous: t("studio.carousel.previous"),
+                next: t("studio.carousel.next"),
+                slide: t("studio.carousel.slide"),
+                demo: t("work.demo"),
+                open: t("studio.carousel.open"),
+              }}
+              slides={PRODUCTS.map(({ key, link, url, kicker }) => ({
+                key,
+                kicker: tSolutions(`pillars.${kicker}.title`),
+                title: t(`work.products.${key}.title`),
+                url,
+                href: link,
+                image: {
+                  src: `/captures/${CAPTURES[key]}-${locale}.webp`,
+                  alt: t(`work.products.${key}.alt`),
+                  width: 1600,
+                  height: 1000,
+                },
+              }))}
+            />
+          </div>
         </div>
       </Section>
 
-      {/* 2. Value proposition: three commitments (frame, build, run). */}
-      <Section aria-labelledby="home-value">
-        <SectionHeading
-          id="home-value"
-          index="01"
-          eyebrow={t("value.eyebrow")}
-          title={t("value.title")}
-          lead={t("value.lead")}
-        />
-        <Reveal>
-          <ul className="grid list-none gap-px overflow-hidden rounded-frame border border-border bg-border p-0 md:grid-cols-3">
-            {VALUE.map((key, index) => (
-              <li key={key} className="flex flex-col gap-4 bg-card p-6 sm:p-8">
-                <div className="flex items-center justify-between">
-                  <ValueIcon name={key} className="size-11 text-foreground" />
-                  <span aria-hidden="true" className="font-heading font-numeric text-sm text-muted-foreground">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                </div>
-                <h3 className="font-heading text-heading-lg font-semibold">{t(`value.${key}.title`)}</h3>
-                <p className="text-muted-foreground">{t(`value.${key}.text`)}</p>
+      {/* 2. Technology band: the stack we build with (from this platform's own code). */}
+      <TechMarquee label={t("studio.stack")} />
+
+      {/* 3. Three pillars: the offer, in a large red block. */}
+      <Section spacing="tight" aria-labelledby="home-pillars">
+        <div data-variant="inverse" className="relative overflow-hidden rounded-[clamp(1.75rem,3vw,3rem)] bg-primary-ink px-6 py-12 text-primary-foreground sm:px-10 sm:py-16 lg:px-14">
+          <div aria-hidden="true" className="pointer-events-none absolute -right-24 -bottom-32 size-[28rem] rounded-full bg-black/20 blur-3xl" />
+          <div className="relative mb-12 grid gap-6 lg:grid-cols-[5fr_7fr] lg:items-end">
+            <div className="flex flex-col gap-4">
+              <p className="font-mono text-xs tracking-[0.2em] uppercase">
+                <span aria-hidden="true" className="mr-2">01</span>
+                {t("studio.pillars.eyebrow")}
+              </p>
+              <h2 id="home-pillars" className="text-display-md font-bold sm:text-display-lg">
+                {t("studio.pillars.before")}
+                <span className="font-serif font-normal italic">{t("studio.pillars.accent")}</span>
+              </h2>
+            </div>
+            <p className="max-w-xl text-body-lg text-primary-foreground lg:justify-self-end">{t("studio.pillars.lead")}</p>
+          </div>
+          <ul className="relative grid list-none gap-4 p-0 lg:grid-cols-3">
+            {PILLARS.map((pillar, index) => (
+              <li key={pillar.key} className="flex">
+                <Reveal step={index} className="flex w-full">
+                  <article className="group/pillar flex w-full flex-col gap-5 rounded-frame border border-white/25 bg-black/15 p-6 transition-[transform,background-color] duration-base ease-out-soft hover:-translate-y-1 hover:bg-black/25 sm:p-7">
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono text-sm">{pillar.numeral}</span>
+                      <pillar.icon aria-hidden="true" className="size-6" strokeWidth={1.5} />
+                    </div>
+                    <div className="flex flex-col gap-2">
+                      <h3 className="font-heading text-heading-lg font-semibold">
+                        {tSolutions(`pillars.${pillar.key}.title`)}
+                      </h3>
+                      {pillar.status === "in-development" ? (
+                        <p className="w-fit rounded-full bg-white px-2.5 py-0.5 font-mono text-[11px] tracking-wide text-primary-ink uppercase">
+                          {tSolutions("inDevelopment")}
+                        </p>
+                      ) : null}
+                      <p className="text-primary-foreground">{tSolutions(`pillars.${pillar.key}.summary`)}</p>
+                    </div>
+                    <ul className="mt-auto flex list-none flex-col border-t border-white/25 p-0">
+                      {solutionsOf(pillar.key).map((solution) => (
+                        <li key={solution.slug} className="border-b border-white/25">
+                          <Link
+                            href={{ pathname: "/solutions/[slug]", params: { slug: solution.slug } }}
+                            className="group/item flex min-h-12 items-center justify-between gap-3 py-2 font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                          >
+                            {tSolutions(`items.${solution.slug}.title`)}
+                            <ArrowRight aria-hidden="true" className="size-4 shrink-0 transition-transform duration-base ease-out-soft group-hover/item:translate-x-1" />
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                </Reveal>
               </li>
             ))}
           </ul>
-        </Reveal>
+        </div>
       </Section>
 
-      {/* 3. AI diagnostic preview: the only public interactive experience. */}
+      {/* 4. AI diagnostic preview: the only public interactive experience. */}
       <Section spacing="tight" className="pt-0!" aria-labelledby="home-diagnostic">
         <Reveal>
           <div
@@ -230,103 +276,11 @@ export default async function Home({ params }: Props) {
         </Reveal>
       </Section>
 
-      {/* 4. Solutions: Bento grid, one illustration per solution. */}
-      <Section variant="tint" aria-labelledby="home-solutions">
-        <SectionHeading
-          id="home-solutions"
-          index="03"
-          eyebrow={t("solutions.eyebrow")}
-          title={t("solutions.title")}
-          lead={t("solutions.lead")}
-          actions={
-            <Button asChild variant="signal-link">
-              <Link href="/solutions">
-                {tCommon("allSolutions")}
-                <ArrowRight aria-hidden="true" />
-              </Link>
-            </Button>
-          }
-        />
-        <SolutionsBento
-          items={solutionItems(tSolutions)}
-          labels={illu.solutions}
-          linkLabel={tCommon("learnMore")}
-        />
-      </Section>
-
-      {/* 5. Our work: products built by DEV4INNOVA, then client projects if published. */}
-      <Section variant="inverse" aria-labelledby="home-work">
-        <SectionHeading
-          id="home-work"
-          index="04"
-          eyebrow={t("work.eyebrow")}
-          title={t("work.title")}
-          lead={t("work.lead")}
-        />
-        <ul className="grid list-none gap-bento p-0 md:grid-cols-2">
-          {PRODUCTS.map(({ key, link }) => (
-            <WorkItem
-              key={key}
-              title={t(`work.products.${key}.title`)}
-              text={t(`work.products.${key}.text`)}
-              link={
-                link === "/contact"
-                  ? { href: link, label: t("work.contact") }
-                  : { href: link, label: t(`work.products.${key as "diagnostic" | "academy"}.link`) }
-              }
-              frame={{
-                title: t(`work.products.${key}.title`),
-                demoLabel: t("work.demo"),
-                image: { src: `/captures/${CAPTURES[key]}-${locale}.webp`, alt: t(`work.products.${key}.alt`), width: 1600, height: 1000 },
-              }}
-            />
-          ))}
-        </ul>
-        <Suspense fallback={null}>
-          <ClientProjects locale={locale} title={t("work.projectsTitle")} />
-        </Suspense>
-      </Section>
-
-      {/* 6. Services: editorial list from the CMS. */}
-      <Section aria-labelledby="home-services">
-        <SectionHeading
-          id="home-services"
-          index="05"
-          eyebrow={t("services.eyebrow")}
-          title={t("services.title")}
-          lead={t("services.lead")}
-          actions={
-            <Button asChild variant="signal-link">
-              <Link href="/services">
-                {tCommon("allServices")}
-                <ArrowRight aria-hidden="true" />
-              </Link>
-            </Button>
-          }
-        />
-        <Suspense fallback={<ServicesListSkeleton />}>
-          <ServicesList
-            locale={locale}
-            empty={
-              <p className="flex flex-wrap items-center gap-x-4 gap-y-2 border-y border-border py-6 text-muted-foreground">
-                {t("services.empty")}
-                <Button asChild variant="signal-link">
-                  <Link href="/contact">
-                    {tCommon("contactUs")}
-                    <ArrowRight aria-hidden="true" />
-                  </Link>
-                </Button>
-              </p>
-            }
-          />
-        </Suspense>
-      </Section>
-
-      {/* 7. Method: four steps on a loop. */}
+      {/* 5. Method: four steps on a loop. */}
       <Section rule aria-labelledby="home-method">
         <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-16">
           <div className="flex flex-col gap-5">
-            <Eyebrow index="06">{t("approach.eyebrow")}</Eyebrow>
+            <Eyebrow index="03">{t("approach.eyebrow")}</Eyebrow>
             <h2 id="home-method" className="text-display-md font-semibold sm:text-display-lg">
               {t("approach.title")}
             </h2>
@@ -346,9 +300,9 @@ export default async function Home({ params }: Props) {
         </div>
       </Section>
 
-      {/* 8. Commitments: four short, verifiable facts. */}
+      {/* 6. Commitments: four short, verifiable facts. */}
       <Section spacing="tight" className="pt-0!" aria-labelledby="home-commitments">
-        <Eyebrow as="h2" id="home-commitments" index="07" className="mb-6">
+        <Eyebrow as="h2" id="home-commitments" index="04" className="mb-6">
           {t("commitments.title")}
         </Eyebrow>
         <ul className="grid list-none gap-px border-y border-border bg-border p-0 sm:grid-cols-2 lg:grid-cols-4">
@@ -362,30 +316,48 @@ export default async function Home({ params }: Props) {
         </ul>
       </Section>
 
-      {/* 9. Innovation Lab and Academy: two distinct worlds. */}
-      <Section spacing="tight" className="pt-0!" aria-labelledby="home-lab home-academy">
-        <div className="grid gap-bento lg:grid-cols-2">
-          <World
-            id="home-lab"
-            index="08"
-            href="/innovation-lab"
-            eyebrow={t("lab.eyebrow")}
-            title={t("lab.title")}
-            text={t("lab.text")}
-            dark
-          >
-            <LabBoard labels={illu.lab} />
-          </World>
-          <World
-            id="home-academy"
-            index="09"
-            href="/academy"
-            eyebrow={t("academy.eyebrow")}
-            title={t("academy.title")}
-            text={t("academy.text")}
-          >
-            <AcademyPath labels={illu.academy} />
-          </World>
+      {/* 7. AI Academy spotlight. */}
+      <Section aria-labelledby="home-academy">
+        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+          <div className="flex flex-col items-start gap-6">
+            <Eyebrow index="05">{t("studio.academy.eyebrow")}</Eyebrow>
+            <h2 id="home-academy" className="text-display-md font-bold sm:text-display-lg">
+              {t("studio.academy.before")}
+              <span className="accent-serif">{t("studio.academy.accent")}</span>
+              {t("studio.academy.after")}
+            </h2>
+            <p className="max-w-xl text-body-lg text-muted-foreground">{t("studio.academy.text")}</p>
+            <ul className="flex w-full list-none flex-col gap-3 p-0">
+              {solutionsOf("academy").map((solution) => (
+                <li key={solution.slug}>
+                  <Link
+                    href={{ pathname: "/solutions/[slug]", params: { slug: solution.slug } }}
+                    className="group/course flex items-center justify-between gap-4 rounded-frame border border-border bg-card p-5 shadow-card transition-[transform,border-color] duration-base ease-out-soft hover:-translate-y-0.5 hover:border-foreground/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                  >
+                    <span className="flex flex-col gap-1">
+                      <span className="font-heading text-heading-sm font-semibold">{tSolutions(`items.${solution.slug}.title`)}</span>
+                      <span className="text-sm text-muted-foreground">{tSolutions(`items.${solution.slug}.summary`)}</span>
+                    </span>
+                    <ArrowRight aria-hidden="true" className="size-5 shrink-0 text-primary-ink transition-transform duration-base ease-out-soft group-hover/course:translate-x-1" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Link
+              href="/academy"
+              className="group/cta inline-flex min-h-13 items-center gap-4 rounded-full bg-foreground py-2 pr-2 pl-6 font-medium text-background transition-transform duration-base ease-out-soft hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            >
+              {t("studio.academy.cta")}
+              <span className="grid size-9 place-items-center rounded-full bg-primary text-primary-foreground transition-transform duration-base ease-out-soft group-hover/cta:rotate-45">
+                <ArrowUpRight aria-hidden="true" className="size-4" />
+              </span>
+            </Link>
+          </div>
+          <Reveal>
+            <div data-variant="inverse" className="relative rounded-[clamp(1.75rem,3vw,3rem)] bg-inverse p-6 sm:p-10">
+              <AcademyPath labels={illu.academy} />
+            </div>
+          </Reveal>
         </div>
       </Section>
 
@@ -393,11 +365,11 @@ export default async function Home({ params }: Props) {
         <LatestInsights locale={locale} />
       </Suspense>
 
-      {/* 10. Contact: two routes (the footer does not repeat them on this page). */}
+      {/* 8. Contact: two routes (the footer does not repeat them on this page). */}
       <Section variant="inverse" data-contact-panel="" aria-labelledby="home-contact">
         <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-16">
           <div className="flex flex-col gap-5">
-            <Eyebrow index="10">{t("contact.eyebrow")}</Eyebrow>
+            <Eyebrow index="06">{t("contact.eyebrow")}</Eyebrow>
             <h2 id="home-contact" className="text-display-md font-semibold sm:text-display-lg">
               {t("contact.title")}
             </h2>
@@ -424,77 +396,6 @@ export default async function Home({ params }: Props) {
   );
 }
 
-/** A product built by DEV4INNOVA: real screenshot with its demo caption, text, link. */
-function WorkItem({
-  title,
-  text,
-  link,
-  frame,
-}: {
-  title: string;
-  text: string;
-  link: { href: "/diagnostic" | "/contact" | "/academy"; label: string };
-  frame: Pick<ProductFrameProps, "title" | "demoLabel" | "image">;
-}) {
-  return (
-    <li className="flex flex-col gap-4 rounded-frame border border-inverse-border bg-inverse-elevated p-5 sm:p-6">
-      <ProductFrame {...frame} sizes="(min-width: 768px) 45vw, 92vw" />
-      <h3 className="font-heading text-heading-lg font-semibold">{title}</h3>
-      <p className="text-inverse-muted-foreground">{text}</p>
-      <Button asChild variant="signal-link" className="mt-auto self-start">
-        <Link href={link.href}>
-          {link.label}
-          <ArrowRight aria-hidden="true" />
-        </Link>
-      </Button>
-    </li>
-  );
-}
-
-/** Innovation Lab or Academy card: the title is the link, the whole card is clickable. */
-function World({
-  id,
-  index,
-  href,
-  eyebrow,
-  title,
-  text,
-  dark = false,
-  children,
-}: {
-  id: string;
-  index: string;
-  href: "/innovation-lab" | "/academy";
-  eyebrow: string;
-  title: string;
-  text: string;
-  dark?: boolean;
-  children: React.ReactNode;
-}) {
-  return (
-    <article
-      data-variant={dark ? "inverse" : undefined}
-      className={
-        dark
-          ? "group/world relative flex flex-col gap-4 rounded-frame bg-inverse p-6 text-inverse-foreground sm:p-8 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-primary-on-inverse"
-          : "group/world relative flex flex-col gap-4 rounded-frame bg-tint p-6 text-tint-foreground sm:p-8 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-ring"
-      }
-    >
-      <Eyebrow index={index}>{eyebrow}</Eyebrow>
-      <h2 id={id} className="text-display-md font-semibold">
-        <Link
-          href={href}
-          className="after:absolute after:inset-0 after:rounded-frame focus-visible:outline-none"
-        >
-          {title}
-        </Link>
-      </h2>
-      <p className={dark ? "text-inverse-muted-foreground" : "text-muted-foreground"}>{text}</p>
-      <IllustrationPanel className={dark ? "max-sm:aspect-square" : "bg-card/60"}>{children}</IllustrationPanel>
-    </article>
-  );
-}
-
 async function ContactRoute({
   routeKey,
   href,
@@ -510,28 +411,6 @@ async function ContactRoute({
       text={t(`routes.${routeKey}.text`)}
       action={t(`routes.${routeKey}.action`)}
     />
-  );
-}
-
-/** Client projects published in the CMS, shown only when there are some. */
-async function ClientProjects({ locale, title }: { locale: Locale; title: string }) {
-  await connection();
-  const projects = (await getContentList("project", locale)).slice(0, 3);
-  if (projects.length === 0) return null;
-  return (
-    <div className="mt-14 flex flex-col gap-6">
-      <h3 className="font-heading text-heading-lg font-semibold">{title}</h3>
-      <ContentGrid
-        items={projects.map((item) => ({
-          key: item.id,
-          title: item.title,
-          summary: item.summary,
-          cover: item.cover,
-          meta: item.attributes.industry,
-          href: { pathname: "/portfolio/[slug]", params: { slug: item.slug } },
-        }))}
-      />
-    </div>
   );
 }
 

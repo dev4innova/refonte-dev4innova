@@ -6,7 +6,7 @@ import { IllustrationPanel } from "@/components/illustrations/illustration";
 import { illustrationLabels } from "@/components/illustrations/labels";
 import { SolutionIllustration } from "@/components/illustrations/solutions";
 import { OfferDetail } from "@/components/marketing/offer-detail";
-import { isSolutionSlug, SOLUTIONS } from "@/config/offer";
+import { isSolutionSlug, pillarOf, SOLUTIONS } from "@/config/offer";
 import { pageMetadata } from "@/i18n/metadata";
 import type { Locale } from "@/i18n/routing";
 
@@ -41,12 +41,26 @@ export default async function SolutionPage({ params }: Props) {
     getTranslations("Illustrations"),
   ]);
   const solution = SOLUTIONS.find((s) => s.slug === slug)!;
+  const pillar = pillarOf(slug);
+  const cta =
+    pillar.key === "saas"
+      ? { title: t("saasCtaTitle"), text: t("saasCtaText"), actionLabel: t("saasCtaAction") }
+      : pillar.key === "academy"
+        ? {
+            title: t("academyCtaTitle"),
+            text: t("academyCtaText"),
+            actionLabel: t("academyCtaAction"),
+            href: "/academy" as const,
+            secondary: { label: tCommon("contactUs"), href: "/contact" as const },
+          }
+        : { title: t("ctaTitle"), text: t("ctaText"), actionLabel: tCommon("contactUs") };
   const title = t(`items.${slug}.title`);
 
   return (
     <OfferDetail
       icon={solution.icon}
-      eyebrow={t("eyebrow")}
+      eyebrow={`${pillar.numeral} · ${t(`pillars.${pillar.key}.title`)}`}
+      badge={pillar.status === "in-development" ? t("inDevelopment") : undefined}
       title={title}
       summary={t(`items.${slug}.summary`)}
       description={t(`items.${slug}.description`)}
@@ -65,7 +79,7 @@ export default async function SolutionPage({ params }: Props) {
       related={{
         title: tCommon("allSolutions"),
         linkLabel: tCommon("learnMore"),
-        items: SOLUTIONS.filter((s) => s.slug !== slug).map(({ slug: other, icon }) => ({
+        items: SOLUTIONS.filter((s) => s.slug !== slug && s.pillar === pillar.key).map(({ slug: other, icon }) => ({
           key: other,
           icon,
           title: t(`items.${other}.title`),
@@ -73,7 +87,7 @@ export default async function SolutionPage({ params }: Props) {
           href: { pathname: "/solutions/[slug]", params: { slug: other } },
         })),
       }}
-      cta={{ title: t("ctaTitle"), text: t("ctaText"), actionLabel: tCommon("contactUs") }}
+      cta={cta}
       illustration={
         <IllustrationPanel>
           <SolutionIllustration slug={slug} labels={illustrationLabels(tIllu).solutions} />

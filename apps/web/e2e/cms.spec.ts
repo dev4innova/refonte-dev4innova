@@ -16,10 +16,9 @@ const SERVICES = [
   "run-and-improve",
 ];
 
-test("the services come from the CMS, in order, on the services page and the homepage", async ({
-  page,
-}) => {
-  for (const path of ["/fr/services", "/fr"]) {
+test("the services come from the CMS, in order, on the services page", async ({ page }) => {
+  // The homepage presents the three pillars since 20/12/2026; the services stay on their page.
+  for (const path of ["/fr/services"]) {
     await page.goto(path);
     const links = page.locator('main a[href*="/fr/services/"]');
     // The list streams in (Suspense): wait for it before reading every link.

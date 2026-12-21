@@ -215,6 +215,40 @@
       "text": "Let's talk about your challenges. We help you identify what AI can really bring to your organization.",
       "quote": "Need an estimate?",
       "quoteLink": "Request a quote"
+    },
+    "headline": {
+      "before": "The ",
+      "accent1": "AI solutions",
+      "middle": " integrator that drives your ",
+      "accent2": "growth",
+      "after": "."
+    },
+    "studio": {
+      "primaryCta": "Start a project",
+      "secondaryCta": "Take the AI diagnostic",
+      "carousel": {
+        "region": "Our products in demo",
+        "previous": "Previous product",
+        "next": "Next product",
+        "slide": "Product [current] of [total]",
+        "open": "Discover"
+      },
+      "stack": "Built with our stack",
+      "pillars": {
+        "eyebrow": "Our pillars",
+        "before": "One studio. ",
+        "accent": "Three pillars.",
+        "lead": "From tailor-made automation to ready-to-use software and the training of your teams: one team for your whole AI transformation.",
+        "explore": "Explore"
+      },
+      "academy": {
+        "eyebrow": "AI Academy",
+        "before": "Grow your teams' ",
+        "accent": "AI",
+        "after": " skills.",
+        "text": "Practical programmes for executives and for every team, and a learning platform with quizzes and verifiable certificates.",
+        "cta": "Discover the Academy"
+      }
     }
   },
   "NotFound": {
@@ -392,89 +426,140 @@
     "home": "Home"
   },
   "Solutions": {
-    "metaTitle": "AI solutions",
-    "metaDescription": "AI assistants, document automation, data analytics, generative AI and integration with your tools: DEV4INNOVA solutions.",
-    "eyebrow": "Solutions",
-    "title": "AI solutions that serve your business",
-    "lead": "Each solution adapts to your processes, your data and your security requirements.",
+    "metaTitle": "AI solutions, SaaS products and Academy",
+    "metaDescription": "Three pillars: AI solutions and integration, SaaS products and AI training. The DEV4INNOVA offer.",
+    "eyebrow": "Our offer",
+    "title": "One studio, three pillars",
+    "lead": "AI solutions built into your processes, SaaS products designed for your business and training so that your teams make AI their own.",
     "benefits": "What you gain",
-    "useCases": "Example use cases",
-    "ctaTitle": "Does this solution meet your needs?",
+    "useCases": "Use cases",
+    "ctaTitle": "Is this offer right for you?",
     "ctaText": "Let's discuss your context to define the best approach.",
+    "inDevelopment": "In development",
+    "saasCtaTitle": "Interested in this product?",
+    "saasCtaText": "It is under development. Request a demo or join the first users: we will get back to you as soon as it is ready.",
+    "saasCtaAction": "Request a demo",
+    "academyCtaTitle": "Train your teams?",
+    "academyCtaText": "We tailor the programme to your organization, on site or remotely.",
+    "academyCtaAction": "See the Academy",
+    "pillars": {
+      "ai-solutions": {
+        "title": "AI Solutions & Integration",
+        "summary": "Automate your processes, transform your customer service and frame your AI projects with solutions plugged into your tools."
+      },
+      "saas": {
+        "title": "SaaS Products",
+        "summary": "Ready-to-use software designed for retail management and document management, with AI at the core."
+      },
+      "academy": {
+        "title": "AI Academy & Training",
+        "summary": "Practical training for executives and teams: understand, use and steer AI with confidence."
+      }
+    },
     "items": {
-      "ai-assistants": {
-        "title": "AI assistants and agents",
-        "summary": "Conversational assistants that draw on your internal knowledge and act in your tools.",
-        "description": "We design assistants that answer from your documents, guide your customers or employees, and chain actions in your applications, with the right safeguards.",
+      "business-process-automation": {
+        "title": "Business Process Automation",
+        "summary": "Processes that run on their own: data entry, checks, routing and reminders, orchestrated by AI in your tools.",
+        "description": "We identify the repetitive tasks that slow your teams down, then automate them end to end by connecting AI to your applications (CRM, ERP, messaging, documents), with human approval where it matters.",
         "benefits": {
-          "a": "Reliable answers, sourced from your own content",
-          "b": "Support available at any time",
-          "c": "Fewer repetitive tasks for your teams"
+          "a": "Less data entry and fewer repetitive tasks",
+          "b": "Shorter, more predictable processing times",
+          "c": "Traceable, controllable and measurable processes"
         },
         "useCases": {
-          "a": "Customer support assistant",
-          "b": "Searchable internal knowledge base",
-          "c": "Agent that prepares files or quotes"
+          "a": "Automatic processing of requests and orders",
+          "b": "Data extraction and checks on incoming documents",
+          "c": "Reminders and follow-ups triggered by business rules"
         }
       },
-      "document-automation": {
-        "title": "Document automation",
-        "summary": "Automatically extract, classify and check information from your documents.",
-        "description": "Invoices, contracts, forms, mail: we automate how your documents are read and processed, with human validation where it matters.",
+      "customer-service": {
+        "title": "AI-Powered Customer Service",
+        "summary": "Assistants that answer from your content, qualify requests and hand over to your agents.",
+        "description": "We design conversational assistants for your website, messaging channels and support teams: answers sourced from your knowledge base, request qualification, ticket creation and a smooth hand-over to an agent.",
         "benefits": {
-          "a": "Faster processing",
-          "b": "Fewer data entry errors",
-          "c": "Full traceability of decisions"
+          "a": "Instant answers, around the clock",
+          "b": "Agents focused on high-value requests",
+          "c": "Consistent, sourced answers"
         },
         "useCases": {
-          "a": "Supplier invoice processing",
-          "b": "Contract analysis",
-          "c": "Sorting and routing incoming mail"
+          "a": "Support assistant on the website and messaging apps",
+          "b": "Automatic ticket triage and qualification",
+          "c": "Answer drafting for support agents"
         }
       },
-      "data-intelligence": {
-        "title": "Analytics and forecasting",
-        "summary": "Make the most of your data to anticipate, prioritize and decide.",
-        "description": "We build analysis and forecasting models from your data and make them available in dashboards everyone can understand.",
+      "ai-consulting": {
+        "title": "AI Consulting",
+        "summary": "Identify the use cases that matter, assess their feasibility and build a realistic roadmap.",
+        "description": "We help your decision-makers and teams frame AI in your organization: workshops, use-case mapping, analysis of the available data, technology choices, governance and a costed roadmap.",
         "benefits": {
-          "a": "Data-driven decisions",
-          "b": "Trends detected earlier",
-          "c": "Indicators shared across the organization"
+          "a": "Clear, value-driven priorities",
+          "b": "Risks and costs anticipated",
+          "c": "A roadmap your teams can carry"
         },
         "useCases": {
-          "a": "Demand forecasting",
-          "b": "Anomaly detection",
-          "c": "Prioritizing sales opportunities"
+          "a": "Framing workshop and use-case mapping",
+          "b": "Maturity and data assessment",
+          "c": "Choice of models, hosting and governance"
         }
       },
-      "generative-content": {
-        "title": "Generative AI for your content",
-        "summary": "Produce and adapt your content faster, in your voice and under your control.",
-        "description": "Writing, summarizing, translating, multichannel adaptation: we set up supervised generation tools that follow your guidelines and review rules.",
+      "retail-management": {
+        "title": "Retail Management",
+        "summary": "Management software for retail: sales, stock and customers in one place, with AI recommendations.",
+        "description": "Our retail management product brings the till, stock, customers and sales reporting together in one application, with AI to anticipate stock-outs and track performance. It is under development.",
         "benefits": {
-          "a": "Time saved on production",
-          "b": "Consistent editorial quality",
-          "c": "Human review built into the process"
+          "a": "Sales, stock and customers in one tool",
+          "b": "Alerts and forecasts to avoid stock-outs",
+          "c": "Clear, real-time business reporting"
         },
         "useCases": {
-          "a": "Product sheets and descriptions",
-          "b": "Meeting and report summaries",
-          "c": "Content translation and adaptation"
+          "a": "Shops and store networks",
+          "b": "Stock and replenishment tracking",
+          "c": "Sales dashboards"
         }
       },
-      "ai-integration": {
-        "title": "AI in your existing tools",
-        "summary": "Bring AI where your teams already work: CRM, ERP, messaging, intranet.",
-        "description": "We connect AI models to your existing applications securely, so that AI fits naturally into your processes.",
+      "document-management": {
+        "title": "Document Management",
+        "summary": "File, find and use your documents: smart search, extraction and approval workflows.",
+        "description": "Our document management product centralizes your documents, files them automatically, extracts key information and lets you find them in natural language, with approval workflows and access rights. It is under development.",
         "benefits": {
-          "a": "No new tool to learn",
-          "b": "Data that stays under control",
-          "c": "A scalable architecture, not tied to a single vendor"
+          "a": "Documents found in seconds",
+          "b": "Information extracted without re-keying",
+          "c": "Controlled access and approvals"
         },
         "useCases": {
-          "a": "Automatic CRM enrichment",
-          "b": "Support ticket summaries",
-          "c": "Smart intranet search"
+          "a": "Automatic archiving and filing",
+          "b": "Natural-language search in your documents",
+          "c": "Approval workflows for contracts and invoices"
+        }
+      },
+      "ai-for-executives": {
+        "title": "AI for Executives",
+        "summary": "Understand what AI changes for your organization and decide where to invest, without jargon.",
+        "description": "A programme designed for executive committees and managers: what AI can and cannot do, use cases by function, risks and regulation, and the method to steer an AI project.",
+        "benefits": {
+          "a": "A clear view of opportunities and limits",
+          "b": "Better-informed investment decisions",
+          "c": "A shared vocabulary with your technical teams"
+        },
+        "useCases": {
+          "a": "Seminar for an executive committee",
+          "b": "Use-case prioritization workshop",
+          "c": "Risk and governance awareness"
+        }
+      },
+      "generative-ai-productivity": {
+        "title": "Generative AI & Workplace Productivity",
+        "summary": "Use AI assistants every day: write, analyse and summarize, safely.",
+        "description": "Hands-on training for every team: writing good prompts, checking answers, saving time on writing, analysis and summaries, and following the organization's confidentiality rules.",
+        "benefits": {
+          "a": "Time saved on writing and analysis",
+          "b": "Safe uses that follow your rules",
+          "c": "Autonomous, confident teams"
+        },
+        "useCases": {
+          "a": "Writing emails, minutes and reports",
+          "b": "Summarizing and analysing documents",
+          "c": "Good practices and data confidentiality"
         }
       }
     }
@@ -2439,6 +2524,16 @@
           "dms": "DMS",
           "calendar": "Calendar"
         }
+      },
+      "retail": {
+        "sales": "TODAY'S SALES",
+        "stock": "Low stock",
+        "reorder": "Reorder"
+      },
+      "executives": {
+        "roadmap": "ROADMAP",
+        "priority": "Priority",
+        "decision": "Decision"
       }
     },
     "lab": {

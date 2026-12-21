@@ -215,6 +215,40 @@
       "text": "Parlons de vos enjeux. Nous vous aidons à identifier ce que l'IA peut réellement apporter à votre organisation.",
       "quote": "Besoin d'un chiffrage ?",
       "quoteLink": "Demander un devis"
+    },
+    "headline": {
+      "before": "L'intégrateur de ",
+      "accent1": "solutions IA",
+      "middle": " qui propulse votre ",
+      "accent2": "croissance",
+      "after": "."
+    },
+    "studio": {
+      "primaryCta": "Démarrer un projet",
+      "secondaryCta": "Faire le diagnostic IA",
+      "carousel": {
+        "region": "Nos produits en démonstration",
+        "previous": "Produit précédent",
+        "next": "Produit suivant",
+        "slide": "Produit [current] sur [total]",
+        "open": "Découvrir"
+      },
+      "stack": "Construit avec notre stack",
+      "pillars": {
+        "eyebrow": "Nos piliers",
+        "before": "Un studio. ",
+        "accent": "Trois piliers.",
+        "lead": "De l'automatisation sur mesure aux logiciels prêts à l'emploi, jusqu'à la formation de vos équipes : une seule équipe pour toute votre transformation IA.",
+        "explore": "Explorer"
+      },
+      "academy": {
+        "eyebrow": "AI Academy",
+        "before": "Faites monter vos équipes en compétences ",
+        "accent": "IA",
+        "after": ".",
+        "text": "Des programmes concrets pour les dirigeants et pour toutes les équipes, et une plateforme de formation avec quiz et certificats vérifiables.",
+        "cta": "Découvrir l'Academy"
+      }
     }
   },
   "NotFound": {
@@ -392,89 +426,140 @@
     "home": "Accueil"
   },
   "Solutions": {
-    "metaTitle": "Solutions IA",
-    "metaDescription": "Assistants IA, automatisation documentaire, analyse de données, IA générative et intégration à vos outils : les solutions DEV4INNOVA.",
-    "eyebrow": "Solutions",
-    "title": "Des solutions IA au service de vos métiers",
-    "lead": "Chaque solution s'adapte à vos processus, à vos données et à vos exigences de sécurité.",
+    "metaTitle": "Solutions IA, produits SaaS et Academy",
+    "metaDescription": "Trois piliers : solutions IA et intégration, produits SaaS et formations à l'IA. L'offre DEV4INNOVA.",
+    "eyebrow": "Notre offre",
+    "title": "Un studio, trois piliers",
+    "lead": "Des solutions IA intégrées à vos processus, des produits SaaS conçus pour vos métiers et des formations pour que vos équipes s'approprient l'IA.",
     "benefits": "Ce que vous y gagnez",
     "useCases": "Exemples d'usages",
-    "ctaTitle": "Cette solution répond à votre besoin ?",
+    "ctaTitle": "Cette offre répond à votre besoin ?",
     "ctaText": "Échangeons sur votre contexte pour définir la meilleure approche.",
+    "inDevelopment": "En développement",
+    "saasCtaTitle": "Ce produit vous intéresse ?",
+    "saasCtaText": "Il est en cours de développement. Demandez une démonstration ou rejoignez les premiers utilisateurs : nous vous recontactons dès qu'il est prêt.",
+    "saasCtaAction": "Demander une démo",
+    "academyCtaTitle": "Former vos équipes ?",
+    "academyCtaText": "Nous adaptons le programme à votre organisation, en présentiel ou à distance.",
+    "academyCtaAction": "Voir l'Academy",
+    "pillars": {
+      "ai-solutions": {
+        "title": "Solutions IA & Intégration",
+        "summary": "Automatiser vos processus, transformer votre service client et cadrer vos projets IA avec des solutions branchées sur vos outils."
+      },
+      "saas": {
+        "title": "Produits SaaS",
+        "summary": "Des logiciels prêts à l'emploi, conçus pour la gestion commerciale et la gestion documentaire, avec l'IA au cœur."
+      },
+      "academy": {
+        "title": "AI Academy & Formation",
+        "summary": "Des formations concrètes pour les dirigeants et les équipes : comprendre, utiliser et piloter l'IA en confiance."
+      }
+    },
     "items": {
-      "ai-assistants": {
-        "title": "Assistants et agents IA",
-        "summary": "Des assistants conversationnels qui s'appuient sur vos connaissances internes et agissent dans vos outils.",
-        "description": "Nous concevons des assistants capables de répondre à partir de vos documents, de guider vos clients ou vos collaborateurs, et d'enchaîner des actions dans vos applications, avec des garde-fous adaptés.",
+      "business-process-automation": {
+        "title": "Automatisation des processus métier",
+        "summary": "Des processus qui tournent seuls : saisie, contrôle, routage et relances, orchestrés par l'IA dans vos outils.",
+        "description": "Nous identifions les tâches répétitives qui ralentissent vos équipes, puis nous les automatisons de bout en bout en connectant l'IA à vos applications (CRM, ERP, messagerie, documents), avec une validation humaine là où elle compte.",
         "benefits": {
-          "a": "Des réponses fiables, sourcées dans vos propres contenus",
-          "b": "Un support disponible à tout moment",
-          "c": "Moins de tâches répétitives pour vos équipes"
+          "a": "Moins de saisie et de tâches répétitives",
+          "b": "Des délais de traitement réduits et plus prévisibles",
+          "c": "Des processus tracés, contrôlables et mesurables"
         },
         "useCases": {
-          "a": "Assistant de support client",
-          "b": "Base de connaissances interne interrogeable",
-          "c": "Agent qui prépare des dossiers ou des devis"
+          "a": "Traitement automatique des demandes et des commandes",
+          "b": "Extraction et contrôle de données dans les documents entrants",
+          "c": "Relances et suivis déclenchés par des règles métier"
         }
       },
-      "document-automation": {
-        "title": "Automatisation documentaire",
-        "summary": "Extraire, classer et vérifier automatiquement les informations de vos documents.",
-        "description": "Factures, contrats, formulaires, courriers : nous automatisons la lecture et le traitement de vos documents, avec validation humaine là où elle est nécessaire.",
+      "customer-service": {
+        "title": "Service client augmenté par l'IA",
+        "summary": "Des assistants qui répondent à partir de vos contenus, qualifient les demandes et passent la main à vos conseillers.",
+        "description": "Nous concevons des assistants conversationnels pour votre site, vos messageries et vos équipes support : réponses sourcées dans votre base de connaissances, qualification des demandes, création de tickets et transfert fluide vers un conseiller.",
         "benefits": {
-          "a": "Des traitements plus rapides",
-          "b": "Moins d'erreurs de saisie",
-          "c": "Une traçabilité complète des décisions"
+          "a": "Des réponses immédiates, à toute heure",
+          "b": "Des conseillers recentrés sur les demandes à valeur",
+          "c": "Une qualité de réponse homogène et sourcée"
         },
         "useCases": {
-          "a": "Traitement des factures fournisseurs",
-          "b": "Analyse de contrats",
-          "c": "Tri et routage du courrier entrant"
+          "a": "Assistant de support sur le site et les messageries",
+          "b": "Tri et qualification automatique des tickets",
+          "c": "Aide à la rédaction des réponses pour les conseillers"
         }
       },
-      "data-intelligence": {
-        "title": "Analyse et prédiction",
-        "summary": "Valoriser vos données pour anticiper, prioriser et décider.",
-        "description": "Nous construisons des modèles d'analyse et de prévision à partir de vos données, et les rendons accessibles dans des tableaux de bord compréhensibles par tous.",
+      "ai-consulting": {
+        "title": "Conseil en IA",
+        "summary": "Identifier les cas d'usage qui comptent, évaluer leur faisabilité et bâtir une feuille de route réaliste.",
+        "description": "Nous accompagnons vos décideurs et vos équipes pour cadrer l'IA dans votre organisation : ateliers, cartographie des cas d'usage, analyse des données disponibles, choix technologiques, gouvernance et feuille de route chiffrée.",
         "benefits": {
-          "a": "Des décisions fondées sur les données",
-          "b": "Des tendances détectées plus tôt",
-          "c": "Des indicateurs partagés par toute l'organisation"
+          "a": "Des priorités claires, fondées sur la valeur",
+          "b": "Des risques et des coûts anticipés",
+          "c": "Une feuille de route que vos équipes peuvent porter"
         },
         "useCases": {
-          "a": "Prévision de la demande",
-          "b": "Détection d'anomalies",
-          "c": "Priorisation des opportunités commerciales"
+          "a": "Atelier de cadrage et cartographie des cas d'usage",
+          "b": "Diagnostic de maturité et des données",
+          "c": "Choix des modèles, de l'hébergement et de la gouvernance"
         }
       },
-      "generative-content": {
-        "title": "IA générative pour vos contenus",
-        "summary": "Produire et adapter vos contenus plus vite, dans votre ton et sous votre contrôle.",
-        "description": "Rédaction, synthèse, traduction, déclinaison multicanale : nous mettons en place des outils de génération encadrés, qui respectent votre charte et vos règles de validation.",
+      "retail-management": {
+        "title": "Gestion commerciale (Retail Management)",
+        "summary": "Un logiciel de gestion pour le commerce : ventes, stocks et clients au même endroit, avec des recommandations par l'IA.",
+        "description": "Notre produit de gestion commerciale réunit la caisse, les stocks, les clients et le pilotage des ventes dans une seule application, avec l'IA pour anticiper les ruptures et suivre la performance. Il est en cours de développement.",
         "benefits": {
-          "a": "Un gain de temps sur la production",
-          "b": "Une cohérence éditoriale préservée",
-          "c": "Une relecture humaine intégrée au processus"
+          "a": "Ventes, stocks et clients dans un seul outil",
+          "b": "Des alertes et des prévisions pour éviter les ruptures",
+          "c": "Un pilotage clair de l'activité, en temps réel"
         },
         "useCases": {
-          "a": "Fiches produits et descriptifs",
-          "b": "Synthèses de réunions ou de rapports",
-          "c": "Traduction et adaptation de contenus"
+          "a": "Boutiques et réseaux de points de vente",
+          "b": "Suivi des stocks et des réapprovisionnements",
+          "c": "Tableaux de bord des ventes"
         }
       },
-      "ai-integration": {
-        "title": "Intégration IA dans vos outils",
-        "summary": "Ajouter l'IA là où vos équipes travaillent déjà : CRM, ERP, messagerie, intranet.",
-        "description": "Nous connectons les modèles d'IA à vos applications existantes, de façon sécurisée, pour que l'IA s'intègre naturellement dans vos processus.",
+      "document-management": {
+        "title": "Gestion documentaire (Document Management)",
+        "summary": "Classer, retrouver et exploiter vos documents : recherche intelligente, extraction et circuits de validation.",
+        "description": "Notre produit de gestion documentaire centralise vos documents, les classe automatiquement, en extrait les informations clés et permet de les retrouver en langage naturel, avec des circuits de validation et des droits d'accès. Il est en cours de développement.",
         "benefits": {
-          "a": "Aucun nouvel outil à apprendre",
-          "b": "Des données qui restent maîtrisées",
-          "c": "Une architecture évolutive et indépendante d'un seul fournisseur"
+          "a": "Des documents retrouvés en quelques secondes",
+          "b": "Des informations extraites sans ressaisie",
+          "c": "Des accès et des validations maîtrisés"
         },
         "useCases": {
-          "a": "Enrichissement automatique du CRM",
-          "b": "Résumés de tickets de support",
-          "c": "Recherche intelligente dans l'intranet"
+          "a": "Archivage et classement automatique",
+          "b": "Recherche en langage naturel dans vos documents",
+          "c": "Circuits de validation des contrats et factures"
+        }
+      },
+      "ai-for-executives": {
+        "title": "L'IA pour les dirigeants",
+        "summary": "Comprendre ce que l'IA change pour votre organisation et décider où investir, sans jargon.",
+        "description": "Un programme pensé pour les comités de direction et les managers : ce que l'IA sait faire et ne sait pas faire, les cas d'usage par fonction, les risques et la réglementation, et la méthode pour piloter un projet IA.",
+        "benefits": {
+          "a": "Une vision claire des opportunités et des limites",
+          "b": "Des décisions d'investissement mieux éclairées",
+          "c": "Un vocabulaire commun avec vos équipes techniques"
+        },
+        "useCases": {
+          "a": "Séminaire pour un comité de direction",
+          "b": "Atelier de priorisation des cas d'usage",
+          "c": "Sensibilisation aux risques et à la gouvernance"
+        }
+      },
+      "generative-ai-productivity": {
+        "title": "IA générative et productivité au travail",
+        "summary": "Utiliser les assistants IA au quotidien : rédiger, analyser, synthétiser, en toute sécurité.",
+        "description": "Une formation pratique pour toutes les équipes : bien rédiger ses demandes, vérifier les réponses, gagner du temps sur la rédaction, l'analyse et la synthèse, et respecter les règles de confidentialité de l'organisation.",
+        "benefits": {
+          "a": "Du temps gagné sur les tâches de rédaction et d'analyse",
+          "b": "Des usages sûrs et conformes à vos règles",
+          "c": "Des équipes autonomes et confiantes"
+        },
+        "useCases": {
+          "a": "Rédaction de courriels, comptes rendus et rapports",
+          "b": "Synthèse et analyse de documents",
+          "c": "Bonnes pratiques et confidentialité des données"
         }
       }
     }
@@ -2439,6 +2524,16 @@
           "dms": "GED",
           "calendar": "Agenda"
         }
+      },
+      "retail": {
+        "sales": "VENTES DU JOUR",
+        "stock": "Stock bas",
+        "reorder": "Réassort"
+      },
+      "executives": {
+        "roadmap": "FEUILLE DE ROUTE",
+        "priority": "Priorité",
+        "decision": "Décision"
       }
     },
     "lab": {

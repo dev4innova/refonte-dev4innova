@@ -16,7 +16,7 @@ export function Eyebrow({ index, as: Tag = "p", className, children, ...props }:
     <Tag
       data-slot="eyebrow"
       className={cn(
-        "inline-flex items-center gap-2.5 font-heading text-eyebrow font-medium uppercase",
+        "inline-flex items-center gap-2.5 font-mono text-eyebrow font-medium uppercase",
         "text-primary-ink in-data-[variant=inverse]:text-primary-on-inverse",
         className,
       )}

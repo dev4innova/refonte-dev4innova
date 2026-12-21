@@ -3,7 +3,7 @@ import type * as React from "react";
 
 import { Section } from "@/components/layout/section";
 import { Breadcrumb, type BreadcrumbItem } from "@/components/marketing/breadcrumb";
-import { CtaBand } from "@/components/marketing/cta-band";
+import { CtaBand, type CtaBandProps } from "@/components/marketing/cta-band";
 import { OfferGrid, type OfferItem } from "@/components/marketing/offer-grid";
 import { PageHeader } from "@/components/marketing/page-header";
 
@@ -18,7 +18,9 @@ export type OfferDetailProps = {
   /** Free text block (e.g. "Who is it for?"). */
   aside?: { title: string; text: string };
   related: { title: string; linkLabel: string; items: OfferItem[] };
-  cta: { title: string; text: string; actionLabel: string };
+  cta: CtaBandProps;
+  /** Status shown under the title (e.g. "In development" for a SaaS product). */
+  badge?: string;
   /** Decorative illustration of the page header. */
   illustration?: React.ReactNode;
 };
@@ -34,7 +36,13 @@ export function OfferDetail(props: OfferDetailProps) {
         lead={props.summary}
         before={<Breadcrumb label={props.breadcrumb.label} items={props.breadcrumb.items} />}
         illustration={props.illustration}
-      />
+      >
+        {props.badge ? (
+          <p className="w-fit rounded-full bg-accent px-3 py-1 font-mono text-xs tracking-wide text-accent-foreground uppercase">
+            {props.badge}
+          </p>
+        ) : null}
+      </PageHeader>
 
       <Section variant="card">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
@@ -67,7 +75,7 @@ export function OfferDetail(props: OfferDetailProps) {
         </Section>
       ) : null}
 
-      <CtaBand title={props.cta.title} text={props.cta.text} actionLabel={props.cta.actionLabel} />
+      <CtaBand {...props.cta} />
     </>
   );
 }

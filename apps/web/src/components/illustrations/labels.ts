@@ -49,6 +49,16 @@ export function illustrationLabels(t: IllustrationsTranslator): IllustrationLabe
           t("solutions.ai-integration.tools.calendar"),
         ],
       },
+      retail: {
+        sales: t("solutions.retail.sales"),
+        stock: t("solutions.retail.stock"),
+        reorder: t("solutions.retail.reorder"),
+      },
+      executives: {
+        roadmap: t("solutions.executives.roadmap"),
+        priority: t("solutions.executives.priority"),
+        decision: t("solutions.executives.decision"),
+      },
     },
     lab: { idea: t("lab.idea"), prototype: t("lab.prototype"), module: t("lab.module") },
     academy: {
