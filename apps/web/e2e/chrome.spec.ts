@@ -122,14 +122,33 @@ test("smooth scrolling: the header hides on the way down and comes back on the w
   await page.goto("/fr/a-propos");
   await expect(page.locator("html")).toHaveClass(/\blenis\b/);
   const header = page.getByRole("banner");
+  const html = page.locator("html");
+  // Lenis eases towards its target: wait until the page stops moving before changing direction.
+  const settle = async () => {
+    let previous = -1;
+    await expect
+      .poll(async () => {
+        const y = await page.evaluate(() => window.scrollY);
+        const still = y === previous;
+        previous = y;
+        return still;
+      }, { intervals: [150] })
+      .toBe(true);
+  };
+
   for (let i = 0; i < 6; i++) await page.mouse.wheel(0, 300);
-  await expect(page.locator("html")).toHaveAttribute("data-header-hidden", "");
+  await settle();
+  await expect(html).toHaveAttribute("data-header-hidden", "");
   await expect.poll(async () => (await header.boundingBox())!.y).toBeLessThan(-10);
+
   await page.mouse.wheel(0, -300);
-  await expect(page.locator("html")).not.toHaveAttribute("data-header-hidden", "");
+  await expect(html).not.toHaveAttribute("data-header-hidden", "");
+  await settle();
+
   // Keyboard focus in the header always shows it.
   for (let i = 0; i < 6; i++) await page.mouse.wheel(0, 300);
-  await expect(page.locator("html")).toHaveAttribute("data-header-hidden", "");
+  await settle();
+  await expect(html).toHaveAttribute("data-header-hidden", "");
   await header.getByRole("link").first().focus();
   await expect.poll(async () => (await header.boundingBox())!.y).toBeGreaterThanOrEqual(-1);
 });
