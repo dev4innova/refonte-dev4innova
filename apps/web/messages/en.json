@@ -430,6 +430,7 @@
     "metaDescription": "Three pillars: AI solutions and integration, SaaS products and AI training. The DEV4INNOVA offer.",
     "eyebrow": "Our offer",
     "title": "One studio, three pillars",
+    "titleAccent": "three pillars",
     "lead": "AI solutions built into your processes, SaaS products designed for your business and training so that your teams make AI their own.",
     "benefits": "What you gain",
     "useCases": "Use cases",
@@ -569,6 +570,7 @@
     "metaDescription": "AI strategy consulting, custom development, integration, training and continuous improvement: DEV4INNOVA services.",
     "eyebrow": "Services",
     "title": "Support at every stage",
+    "titleAccent": "every stage",
     "lead": "From strategic framing to continuous improvement, we step in where you need us.",
     "ctaTitle": "Let's talk about your project",
     "ctaText": "Together we design the support that fits your goals."
@@ -578,6 +580,7 @@
     "metaDescription": "DEV4INNOVA, artificial intelligence solutions integrator: our mission, approach and values.",
     "eyebrow": "About",
     "title": "Making artificial intelligence useful, concrete and under control",
+    "titleAccent": "under control",
     "lead": "DEV4INNOVA helps organizations adopt artificial intelligence, from strategy to production.",
     "mission": {
       "title": "Our mission",
@@ -614,6 +617,7 @@
     "metaDescription": "The DEV4INNOVA Innovation Lab explores emerging AI technologies and turns them into concrete prototypes.",
     "eyebrow": "Innovation Lab",
     "title": "Exploring tomorrow's AI today",
+    "titleAccent": "tomorrow's AI",
     "lead": "Our lab tests emerging technologies against real use cases, so you can innovate without taking unnecessary risks.",
     "explore": {
       "title": "What we explore",
@@ -658,6 +662,7 @@
     "metaDescription": "DEV4INNOVA Academy training to understand, use and steer artificial intelligence.",
     "eyebrow": "Academy",
     "title": "Train your teams in artificial intelligence",
+    "titleAccent": "artificial intelligence",
     "lead": "Practical training so everyone can understand, use and steer AI with confidence.",
     "themes": {
       "title": "Topics",
@@ -701,6 +706,7 @@
     "metaDescription": "Artificial intelligence projects delivered by DEV4INNOVA.",
     "eyebrow": "Portfolio",
     "title": "Our work",
+    "titleAccent": "work",
     "lead": "Concrete projects, measured results.",
     "emptyTitle": "Our case studies are coming soon",
     "emptyText": "We are preparing the presentation of our projects, with our clients' approval. In the meantime, let's talk about yours.",
@@ -712,6 +718,7 @@
     "metaDescription": "Analysis, lessons learned and good practices on artificial intelligence by DEV4INNOVA.",
     "eyebrow": "Insights",
     "title": "Analysis and lessons learned",
+    "titleAccent": "lessons learned",
     "lead": "Our thoughts on artificial intelligence, its uses and its challenges.",
     "emptyTitle": "First articles in preparation",
     "emptyText": "Our first publications are coming very soon. Come back later or contact us to talk.",
@@ -723,6 +730,7 @@
     "metaDescription": "Contact DEV4INNOVA to talk about your artificial intelligence project.",
     "eyebrow": "Contact",
     "title": "Let's talk about your project",
+    "titleAccent": "your project",
     "lead": "Tell us what you need: a member of our team will get back to you.",
     "asideTitle": "What happens next?",
     "asideSteps": {
@@ -1636,6 +1644,7 @@
     "metaDescription": "Describe your artificial intelligence project: DEV4INNOVA will send you a costed proposal.",
     "eyebrow": "Quote",
     "title": "Request a quote",
+    "titleAccent": "quote",
     "lead": "A few details about your project are all we need to prepare a first proposal.",
     "asideTitle": "After your request",
     "asideSteps": {
@@ -1831,6 +1840,7 @@
     "metaDescription": "Assess your organization's AI maturity across 5 dimensions in 5 minutes and get personalized recommendations.",
     "eyebrow": "AI assessment",
     "title": "Where does your organization stand with AI?",
+    "titleAccent": "with AI",
     "lead": "20 questions, 5 minutes: get your maturity score across 5 dimensions and your priorities.",
     "asideTitle": "How it works",
     "asidePoints": {

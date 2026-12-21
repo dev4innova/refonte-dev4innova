@@ -113,7 +113,8 @@ export async function CmsDetail({ type, pathname, params, sectionLabel, cta, chi
           />
         }
       />
-      <Section variant="card">
+      <Section spacing="tight">
+        <article className="mx-auto max-w-4xl rounded-[clamp(1.25rem,2vw,2rem)] border border-border bg-card p-6 shadow-card sm:p-12">
         {content.cover ? (
           <Image
             src={content.cover.url}
@@ -123,10 +124,11 @@ export async function CmsDetail({ type, pathname, params, sectionLabel, cta, chi
             // Served by the object storage CDN, already re-encoded at upload.
             unoptimized
             priority
-            className="mb-10 h-auto w-full max-w-3xl rounded-xl"
+            className="mb-10 h-auto w-full rounded-xl"
           />
         ) : null}
         <Prose html={content.body_html} />
+        </article>
       </Section>
       {children?.(content)}
       <CtaBand
@@ -143,14 +145,14 @@ export async function CmsDetail({ type, pathname, params, sectionLabel, cta, chi
 export function CmsDetailSkeleton() {
   return (
     <>
-      <Section variant="inverse">
+      <Section>
         <div aria-hidden="true" className="flex max-w-3xl flex-col gap-6">
-          <div className="h-4 w-40 rounded bg-inverse-border" />
-          <div className="h-14 w-full rounded bg-inverse-border" />
-          <div className="h-6 w-2/3 rounded bg-inverse-border" />
+          <div className="h-4 w-40 rounded bg-muted" />
+          <div className="h-14 w-full rounded bg-muted" />
+          <div className="h-6 w-2/3 rounded bg-muted" />
         </div>
       </Section>
-      <Section variant="card">
+      <Section spacing="tight">
         <div aria-hidden="true" className="flex max-w-3xl flex-col gap-4">
           {Array.from({ length: 6 }, (_, index) => (
             <div key={index} className="h-5 animate-pulse rounded bg-muted" />

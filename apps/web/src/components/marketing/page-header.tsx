@@ -1,12 +1,15 @@
 import type * as React from "react";
 
 import { Section } from "@/components/layout/section";
+import { AccentText } from "@/components/studio/accent-text";
 import { Eyebrow } from "@/components/studio/eyebrow";
 import { cn } from "@/lib/utils";
 
 export type PageHeaderProps = {
   eyebrow?: string;
   title: string;
+  /** Segment of the title set in the italic serif accent (its own message). */
+  accent?: string;
   lead?: string;
   /** Rendered above the eyebrow (breadcrumb). */
   before?: React.ReactNode;
@@ -25,6 +28,7 @@ export type PageHeaderProps = {
 export function PageHeader({
   eyebrow,
   title,
+  accent,
   lead,
   before,
   children,
@@ -32,11 +36,13 @@ export function PageHeader({
   className,
 }: PageHeaderProps) {
   return (
-    <Section className={cn("relative overflow-hidden pt-12 sm:pt-16", className)}>
+    <Section className={cn("relative overflow-hidden pt-12 pb-6 sm:pt-16 sm:pb-8", className)}>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-48 right-[-15%] size-[36rem] rounded-full bg-primary/10 blur-3xl"
-      />
+        className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black_40%,transparent)]"
+      >
+        <div className="absolute -top-48 right-[-15%] size-[36rem] rounded-full bg-primary/10 blur-3xl" />
+      </div>
       <div
         className={cn(
           "relative grid items-center gap-10",
@@ -47,7 +53,7 @@ export function PageHeader({
           {before}
           {eyebrow ? <Eyebrow className="rise">{eyebrow}</Eyebrow> : null}
           <h1 className="rise text-display-lg font-bold tracking-tight sm:text-display-xl [animation-delay:80ms]">
-            {title}
+            <AccentText text={title} accent={accent} />
           </h1>
           {lead ? (
             <p className="rise max-w-2xl text-body-lg text-muted-foreground [animation-delay:160ms]">{lead}</p>

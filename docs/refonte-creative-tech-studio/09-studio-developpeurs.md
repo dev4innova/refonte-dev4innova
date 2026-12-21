@@ -39,7 +39,30 @@ Hero (titre à accents, piliers, deux appels à l'action, carrousel des vraies c
 bandeau de la stack technique · trois piliers · diagnostic IA · méthode · engagements ·
 AI Academy · derniers articles (s'il y en a) · contact.
 
-## 4. Mouvement
+## 4. Pages secondaires
+
+Toutes les pages publiques suivent la même grammaire, portée par des composants partagés :
+
+| Composant | Rôle |
+|---|---|
+| `PageHeader` (+ `accent`) | titre à accent serif : le segment vient d'un message `titleAccent` (FR/EN) distinct du titre, qui reste du texte simple (métadonnées, `aria-label`) ; halo rouge fondu |
+| `SectionHeading` | ouverture de section asymétrique (titre, chapô) |
+| `FeatureList` | cartes papier numérotées (index mono, icône en tuile noire), élévation et filet rouge au survol, apparition en cascade |
+| `Steps` | processus numéroté : grandes tuiles mono reliées par un rail pointillé à partir de 1024 px, côte à côte sur mobile |
+| `FormLayout`, `FormPanel`, `AsidePanel`, `AsideSteps` | pages à formulaire (contact, devis, diagnostic) : formulaire dans un panneau blanc, encadré noir qui reste visible pendant la saisie |
+| `CtaBand` | appel à l'action de fin de page : bloc noir arrondi, grille blueprint, halo rouge qui respire, capsule `PillLink` |
+| `PillLink` | capsule à flèche ronde rouge (aussi dans le hero de l'accueil) |
+
+Les bandes blanches successives disparaissent : le papier est continu et les sections sont
+séparées par l'espace et un filet. Fiches d'offre : description dans un panneau blanc, bénéfices
+et cas d'usage dans un bloc noir. Articles, réalisations, services et pages légales : contenu
+du CMS dans un panneau blanc centré.
+
+![À propos, 1440 px](captures/studio/a-propos-1440.webp)
+![Innovation Lab, 1440 px](captures/studio/lab-1440.webp)
+![Contact, 375 px](captures/studio/contact-375.webp)
+
+## 5. Mouvement
 
 | Élément | Comportement | Mouvement réduit |
 |---|---|---|
@@ -47,6 +70,8 @@ AI Academy · derniers articles (s'il y en a) · contact.
 | Carrousel de produits | pile de fenêtres, transitions de 700 ms, avance seul toutes les 6 s, s'arrête au survol et au focus ; flèches, clavier (← →) et glissement | pas d'avance automatique |
 | Bandeau de la stack | défilement continu, ralentit au survol | figé |
 | Piliers et cartes | révélation au défilement, élévation et flèche au survol | immédiat |
+| Étapes et cartes des pages secondaires | apparition en cascade, filet rouge et rotation de l'icône au survol | immédiat |
+| Appel à l'action de fin de page | halo rouge qui respire en boucle | figé |
 
 Uniquement `transform` et `opacity` : aucun décalage de mise en page. Le carrousel n'annonce
 la diapositive courante aux lecteurs d'écran que lorsque le visiteur le pilote.

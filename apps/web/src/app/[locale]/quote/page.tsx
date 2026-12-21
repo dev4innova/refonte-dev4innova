@@ -3,6 +3,12 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 
 import { Section } from "@/components/layout/section";
+import {
+  AsidePanel,
+  AsideSteps,
+  FormLayout,
+  FormPanel,
+} from "@/components/marketing/form-layout";
 import { PageHeader } from "@/components/marketing/page-header";
 import { QuoteForm, type QuoteFormLabels } from "@/components/quote/quote-form";
 import { Link } from "@/i18n/navigation";
@@ -20,7 +26,9 @@ type Props = {
 
 const STEPS = ["a", "b", "c"] as const;
 
-export async function generateMetadata({ params }: Pick<Props, "params">): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: Pick<Props, "params">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Quote" });
   return pageMetadata({
@@ -39,37 +47,37 @@ export default async function QuotePage({ params, searchParams }: Props) {
 
   return (
     <>
-      <PageHeader eyebrow={t("eyebrow")} title={t("title")} lead={t("lead")} />
-      <Section variant="card">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-          <Suspense fallback={<div className="min-h-[40rem]" />}>
-            <QuoteFormSection locale={locale} searchParams={searchParams} />
-          </Suspense>
-          <aside aria-labelledby="quote-next" className="flex flex-col gap-6">
-            <h2 id="quote-next" className="text-heading-lg font-semibold">
-              {t("asideTitle")}
-            </h2>
-            <ol className="flex flex-col gap-5">
-              {STEPS.map((step, index) => (
-                <li key={step} className="flex items-start gap-4">
-                  <span
-                    aria-hidden="true"
-                    className="grid size-8 shrink-0 place-items-center rounded-full bg-secondary text-sm font-semibold text-secondary-foreground"
-                  >
-                    {index + 1}
-                  </span>
-                  <span className="pt-1">{t(`asideSteps.${step}`)}</span>
-                </li>
-              ))}
-            </ol>
-            <p className="text-muted-foreground">
+      <PageHeader
+        eyebrow={t("eyebrow")}
+        title={t("title")}
+        accent={t("titleAccent")}
+        lead={t("lead")}
+      />
+      <Section spacing="tight">
+        <FormLayout>
+          <FormPanel>
+            <Suspense fallback={<div className="min-h-[40rem]" />}>
+              <QuoteFormSection locale={locale} searchParams={searchParams} />
+            </Suspense>
+          </FormPanel>
+          <AsidePanel id="quote-next" title={t("asideTitle")}>
+            <AsideSteps
+              steps={STEPS.map((step) => ({
+                key: step,
+                text: t(`asideSteps.${step}`),
+              }))}
+            />
+            <p className="text-inverse-muted-foreground">
               {t("asideContact")}{" "}
-              <Link href="/contact" className="font-medium text-primary-ink underline underline-offset-4">
+              <Link
+                href="/contact"
+                className="font-medium text-primary-on-inverse underline underline-offset-4"
+              >
                 {t("asideContactLink")}
               </Link>
             </p>
-          </aside>
-        </div>
+          </AsidePanel>
+        </FormLayout>
       </Section>
     </>
   );
@@ -109,7 +117,9 @@ async function QuoteFormSection({
     submit: t("form.submit"),
     sending: t("form.sending"),
     honeypot: t("form.honeypot"),
-    budgets: Object.fromEntries(QUOTE_BUDGETS.map((b) => [b, t(`budgets.${b}`)])) as QuoteFormLabels["budgets"],
+    budgets: Object.fromEntries(
+      QUOTE_BUDGETS.map((b) => [b, t(`budgets.${b}`)]),
+    ) as QuoteFormLabels["budgets"],
     timelines: Object.fromEntries(
       QUOTE_TIMELINES.map((v) => [v, t(`timelines.${v}`)]),
     ) as QuoteFormLabels["timelines"],

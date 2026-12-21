@@ -12,6 +12,7 @@ import { AcademyPath } from "@/components/illustrations/worlds";
 import { Section } from "@/components/layout/section";
 import { Eyebrow } from "@/components/studio/eyebrow";
 import { MethodLoop, MethodTimeline } from "@/components/studio/method-timeline";
+import { PillLink } from "@/components/studio/pill-link";
 import { ProductCarousel } from "@/components/studio/product-carousel";
 import { Reveal } from "@/components/studio/reveal";
 import { SectionHeading } from "@/components/studio/section-heading";
@@ -127,15 +128,7 @@ export default async function Home({ params }: Props) {
               ))}
             </ul>
             <div className="rise flex flex-col gap-3 sm:flex-row sm:items-center [animation-delay:400ms]">
-              <Link
-                href="/contact"
-                className="group/cta inline-flex min-h-13 items-center justify-between gap-4 rounded-full bg-foreground py-2 pr-2 pl-6 font-medium text-background transition-transform duration-base ease-out-soft hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-              >
-                {t("studio.primaryCta")}
-                <span className="grid size-9 place-items-center rounded-full bg-primary text-primary-foreground transition-transform duration-base ease-out-soft group-hover/cta:rotate-45">
-                  <ArrowUpRight aria-hidden="true" className="size-4" />
-                </span>
-              </Link>
+              <PillLink href="/contact">{t("studio.primaryCta")}</PillLink>
               <Button asChild size="lg" variant="outline" className="rounded-full">
                 <Link href="/diagnostic">{t("studio.secondaryCta")}</Link>
               </Button>
@@ -424,7 +417,7 @@ async function LatestInsights({ locale }: { locale: Locale }) {
     getFormatter({ locale }),
   ]);
   return (
-    <Section variant="card" aria-labelledby="home-insights">
+    <Section aria-labelledby="home-insights" rule>
       <SectionHeading
         id="home-insights"
         eyebrow={t("insights.eyebrow")}

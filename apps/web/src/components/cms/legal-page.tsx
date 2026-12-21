@@ -61,7 +61,7 @@ async function LegalContent({ pathname, locale }: { pathname: LegalPathname; loc
     return (
       <>
         <PageHeader title={t(`${key}.title`)} />
-        <Section variant="card">
+        <Section spacing="tight">
           <EmptyState icon={FileText} title={t("pendingTitle")} text={t("pendingText")} />
         </Section>
       </>
@@ -71,8 +71,10 @@ async function LegalContent({ pathname, locale }: { pathname: LegalPathname; loc
   return (
     <>
       <PageHeader title={content.title} lead={content.summary || undefined} />
-      <Section variant="card">
-        <Prose html={content.body_html} />
+      <Section spacing="tight">
+        <article className="mx-auto max-w-4xl rounded-[clamp(1.25rem,2vw,2rem)] border border-border bg-card p-6 shadow-card sm:p-12">
+          <Prose html={content.body_html} />
+        </article>
       </Section>
     </>
   );

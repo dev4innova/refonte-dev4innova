@@ -35,8 +35,8 @@ export default async function Page({ params }: Props) {
 
   return (
     <>
-      <PageHeader eyebrow={t("eyebrow")} title={t("title")} lead={t("lead")} />
-      <Section variant="card">
+      <PageHeader eyebrow={t("eyebrow")} title={t("title")} accent={t("titleAccent")} lead={t("lead")} />
+      <Section spacing="tight">
         <Suspense fallback={<ContentGridSkeleton />}>
           <Items locale={locale} />
         </Suspense>

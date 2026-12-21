@@ -430,6 +430,7 @@
     "metaDescription": "Trois piliers : solutions IA et intégration, produits SaaS et formations à l'IA. L'offre DEV4INNOVA.",
     "eyebrow": "Notre offre",
     "title": "Un studio, trois piliers",
+    "titleAccent": "trois piliers",
     "lead": "Des solutions IA intégrées à vos processus, des produits SaaS conçus pour vos métiers et des formations pour que vos équipes s'approprient l'IA.",
     "benefits": "Ce que vous y gagnez",
     "useCases": "Exemples d'usages",
@@ -569,6 +570,7 @@
     "metaDescription": "Conseil en stratégie IA, développement sur mesure, intégration, formation et amélioration continue : les services DEV4INNOVA.",
     "eyebrow": "Services",
     "title": "Un accompagnement à chaque étape",
+    "titleAccent": "à chaque étape",
     "lead": "Du cadrage stratégique à l'amélioration continue, nous intervenons là où vous en avez besoin.",
     "ctaTitle": "Parlons de votre projet",
     "ctaText": "Nous construisons avec vous l'accompagnement adapté à vos objectifs."
@@ -578,6 +580,7 @@
     "metaDescription": "DEV4INNOVA, intégrateur de solutions d'intelligence artificielle : notre mission, notre démarche et nos valeurs.",
     "eyebrow": "À propos",
     "title": "Rendre l'intelligence artificielle utile, concrète et maîtrisée",
+    "titleAccent": "concrète et maîtrisée",
     "lead": "DEV4INNOVA accompagne les organisations dans l'adoption de l'intelligence artificielle, de la stratégie à la mise en production.",
     "mission": {
       "title": "Notre mission",
@@ -614,6 +617,7 @@
     "metaDescription": "L'Innovation Lab DEV4INNOVA explore les technologies d'IA émergentes et les transforme en prototypes concrets.",
     "eyebrow": "Innovation Lab",
     "title": "Explorer aujourd'hui l'IA de demain",
+    "titleAccent": "l'IA de demain",
     "lead": "Notre laboratoire teste les technologies émergentes et les confronte à des cas d'usage réels, pour vous permettre d'innover sans prendre de risques inutiles.",
     "explore": {
       "title": "Ce que nous explorons",
@@ -658,6 +662,7 @@
     "metaDescription": "Les formations DEV4INNOVA Academy pour comprendre, utiliser et piloter l'intelligence artificielle.",
     "eyebrow": "Academy",
     "title": "Former vos équipes à l'intelligence artificielle",
+    "titleAccent": "l'intelligence artificielle",
     "lead": "Des formations concrètes pour que chacun comprenne, utilise et pilote l'IA en confiance.",
     "themes": {
       "title": "Thématiques",
@@ -701,6 +706,7 @@
     "metaDescription": "Les projets d'intelligence artificielle réalisés par DEV4INNOVA.",
     "eyebrow": "Portfolio",
     "title": "Nos réalisations",
+    "titleAccent": "réalisations",
     "lead": "Des projets concrets, des résultats mesurés.",
     "emptyTitle": "Nos études de cas arrivent bientôt",
     "emptyText": "Nous préparons la présentation de nos projets, avec l'accord de nos clients. En attendant, parlons du vôtre.",
@@ -712,6 +718,7 @@
     "metaDescription": "Analyses, retours d'expérience et bonnes pratiques sur l'intelligence artificielle par DEV4INNOVA.",
     "eyebrow": "Insights",
     "title": "Analyses et retours d'expérience",
+    "titleAccent": "retours d'expérience",
     "lead": "Nos réflexions sur l'intelligence artificielle, ses usages et ses enjeux.",
     "emptyTitle": "Premiers articles en préparation",
     "emptyText": "Nos premières publications arrivent très bientôt. Revenez nous voir ou contactez-nous pour échanger.",
@@ -723,6 +730,7 @@
     "metaDescription": "Contactez DEV4INNOVA pour parler de votre projet d'intelligence artificielle.",
     "eyebrow": "Contact",
     "title": "Parlons de votre projet",
+    "titleAccent": "votre projet",
     "lead": "Décrivez-nous votre besoin : un membre de l'équipe vous répondra.",
     "asideTitle": "Comment ça se passe ?",
     "asideSteps": {
@@ -1636,6 +1644,7 @@
     "metaDescription": "Décrivez votre projet d'intelligence artificielle : DEV4INNOVA vous adresse une proposition chiffrée.",
     "eyebrow": "Devis",
     "title": "Demander un devis",
+    "titleAccent": "devis",
     "lead": "Quelques informations sur votre projet nous suffisent pour préparer une première proposition.",
     "asideTitle": "Après votre demande",
     "asideSteps": {
@@ -1831,6 +1840,7 @@
     "metaDescription": "Évaluez en 5 minutes la maturité IA de votre organisation sur 5 axes et recevez des recommandations personnalisées.",
     "eyebrow": "Diagnostic IA",
     "title": "Où en est votre organisation avec l'IA ?",
+    "titleAccent": "avec l'IA",
     "lead": "20 questions, 5 minutes : obtenez votre score de maturité sur 5 axes et vos priorités.",
     "asideTitle": "Comment ça marche",
     "asidePoints": {

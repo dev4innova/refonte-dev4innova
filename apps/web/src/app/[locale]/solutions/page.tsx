@@ -39,7 +39,7 @@ export default async function SolutionsPage({ params }: Props) {
     <>
       <PageHeader
         eyebrow={t("eyebrow")}
-        title={t("title")}
+        title={t("title")} accent={t("titleAccent")}
         lead={t("lead")}
         illustration={<SignalToSystemCompact />}
       />
