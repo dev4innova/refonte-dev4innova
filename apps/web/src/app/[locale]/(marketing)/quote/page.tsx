@@ -67,11 +67,11 @@ export default async function QuotePage({ params, searchParams }: Props) {
                 text: t(`asideSteps.${step}`),
               }))}
             />
-            <p className="text-inverse-muted-foreground">
+            <p className="text-muted-foreground">
               {t("asideContact")}{" "}
               <Link
                 href="/contact"
-                className="font-medium text-primary-on-inverse underline underline-offset-4"
+                className="font-medium text-primary-ink underline underline-offset-4"
               >
                 {t("asideContactLink")}
               </Link>

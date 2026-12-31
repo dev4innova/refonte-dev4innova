@@ -38,11 +38,11 @@ describe("SiteFooter", () => {
     expect(screen.getByText(props.copyright)).toBeInTheDocument();
   });
 
-  it("uses the dark inverse surface", () => {
+  it("follows the page theme (quiet surface, no forced dark variant)", () => {
     render(<SiteFooter {...props} />);
     const footer = screen.getByRole("contentinfo");
-    expect(footer).toHaveClass("bg-inverse-deep");
-    expect(footer).toHaveAttribute("data-variant", "inverse");
+    expect(footer).toHaveClass("bg-muted");
+    expect(footer).not.toHaveAttribute("data-variant");
   });
 
   it("recalls the two ways to get in touch, each card being a single link", () => {

@@ -21,8 +21,8 @@ function block(selector: RegExp): Map<string, string> {
 /* Light theme (:root) and the dark scope (.theme-inverse, header over a dark hero). */
 const light = block(/:root\s*\{/);
 const dark = new Map([...light, ...block(/\.theme-inverse,[^{]*\{/)]);
-/* Night pages (public site): the dark scope, then .theme-night on top. */
-const night = new Map([...dark, ...block(/\.theme-night\s*\{/)]);
+/* Dark theme of the public site: the dark scope, then .theme-site on top. */
+const night = new Map([...dark, ...block(/\.theme-site\s*\{/)]);
 let declarations = light;
 
 function resolve(token: string): string {
@@ -57,9 +57,9 @@ describe("design tokens", () => {
     expect(resolve("--primary")).toBe("#e11927");
     expect(resolve("--primary-ink")).toBe("#c8101e");
     expect(resolve("--foreground")).toBe("#141417");
-    expect(resolve("--background")).toBe("#f7f7f5");
+    expect(resolve("--background")).toBe("#ffffff");
     expect(resolve("--inverse")).toBe("#141417");
-    expect(resolve("--tint")).toBe("#dce5f4");
+    expect(resolve("--tint")).toBe("#eef2fa");
   });
 
   it.each([
@@ -107,9 +107,10 @@ describe("design tokens", () => {
     expect(contrast(fg, bg)).toBeGreaterThanOrEqual(UI);
   });
 
-  it("documents that the signature red is not small text on light surfaces", () => {
-    // #e11927 on ivory is 4.48:1: small red text uses --primary-ink.
-    expect(contrast("--primary", "--background")).toBeLessThan(TEXT);
+  it("documents where the signature red may be small text", () => {
+    // #e11927 passes on the white background (4.81:1) but not on graphite: red text on dark
+    // surfaces uses --primary-on-inverse, and --primary-ink stays the default for red text.
+    expect(contrast("--primary", "--background")).toBeGreaterThanOrEqual(TEXT);
     expect(contrast("--primary", "--inverse")).toBeLessThan(TEXT);
   });
 
@@ -143,7 +144,7 @@ describe("design tokens", () => {
     });
   });
 
-  describe("night scope (.theme-night, public site)", () => {
+  describe("dark theme of the public site (.theme-site)", () => {
     beforeAll(() => {
       declarations = night;
     });

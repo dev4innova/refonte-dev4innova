@@ -1,5 +1,8 @@
 # 10 — Direction « studio de nuit » de la page d'accueil
 
+> **Remplacée par le [doc 11](11-studio-clair.md)** (31/12/2026) : le site est désormais clair par
+> défaut, le sombre devient un choix du visiteur (ADR-0022).
+
 Version du 31/12/2026, après la mise en ligne du lot studio (doc 09) et le retour du responsable
 du projet :
 - la page « ne fait pas plateforme premium de développeurs experts » ;

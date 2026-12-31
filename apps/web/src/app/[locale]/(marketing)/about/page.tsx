@@ -46,16 +46,12 @@ export default async function AboutPage({ params }: Props) {
           {(["mission", "approach"] as const).map((block, index) => (
             <Reveal key={block} step={index} className="flex">
               <div
-                data-variant={index === 0 ? "inverse" : undefined}
                 className={
                   index === 0
-                    ? "relative isolate flex w-full flex-col gap-5 overflow-hidden rounded-[clamp(1.5rem,2.5vw,2.5rem)] bg-inverse p-8 text-inverse-foreground sm:p-10"
+                    ? "stage-backdrop flex w-full flex-col gap-5 p-8 shadow-card sm:p-10"
                     : "flex w-full flex-col gap-5 rounded-[clamp(1.5rem,2.5vw,2.5rem)] border border-border bg-card p-8 shadow-card sm:p-10"
                 }
               >
-                {index === 0 ? (
-                  <div aria-hidden="true" className="pattern-blueprint absolute inset-0 -z-10 opacity-30" />
-                ) : null}
                 <span
                   aria-hidden="true"
                   className="font-mono text-xs text-muted-foreground in-data-[variant=inverse]:text-inverse-muted-foreground"

@@ -6,14 +6,16 @@ type FooterMessages = (typeof en)["Footer"];
 /** Footer labels only (not the nested contact routes). */
 type FooterKey = { [K in keyof FooterMessages]: FooterMessages[K] extends string ? K : never }[keyof FooterMessages];
 
-/** Site structure: internal pathnames and the message key of each label. */
+/**
+ * Site structure (doc 11): the offer around the three pillars, the Academy, the AI diagnostic
+ * and the company. Services, Portfolio and Insights stay reachable for CMS content but are not
+ * in the navigation; the Innovation Lab was removed.
+ */
 export const mainNavigation: { href: StaticPathname; labelKey: NavigationKey }[] = [
   { href: "/solutions", labelKey: "solutions" },
-  { href: "/services", labelKey: "services" },
-  { href: "/portfolio", labelKey: "portfolio" },
-  { href: "/innovation-lab", labelKey: "innovationLab" },
   { href: "/academy", labelKey: "academy" },
-  { href: "/insights", labelKey: "insights" },
+  { href: "/diagnostic", labelKey: "diagnostic" },
+  { href: "/about", labelKey: "about" },
 ];
 
 export const ctaNavigation = { href: "/contact", labelKey: "cta" } as const satisfies {
@@ -29,17 +31,8 @@ export const footerNavigation: {
     titleKey: "offer",
     links: [
       { href: "/solutions", labelKey: "solutions" },
-      { href: "/services", labelKey: "services" },
-      { href: "/portfolio", labelKey: "portfolio" },
-      { href: "/diagnostic", labelKey: "diagnostic" },
-    ],
-  },
-  {
-    titleKey: "innovation",
-    links: [
-      { href: "/innovation-lab", labelKey: "innovationLab" },
       { href: "/academy", labelKey: "academy" },
-      { href: "/insights", labelKey: "insights" },
+      { href: "/diagnostic", labelKey: "diagnostic" },
     ],
   },
   {

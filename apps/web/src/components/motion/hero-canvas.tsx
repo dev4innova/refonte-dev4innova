@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 
 import { cn } from "@/lib/utils";
 
-import type { CoreHandle } from "./hero-core";
+import type { CoreHandle, CoreMode } from "./hero-core";
 import { onScroll, prefersReducedMotion } from "./scroll-engine";
 
 export type HeroCanvasProps = { className?: string };
@@ -20,6 +20,20 @@ function webglAvailable(): boolean {
 
 function token(name: string): string {
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+
+/** Current page theme (set on <html> by the theme script, see ThemeScript). */
+export function pageMode(): CoreMode {
+  return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+}
+
+/** Point colors for a theme: ivory light on graphite, graphite ink on white. */
+function paletteOf(mode: CoreMode) {
+  return {
+    signal: token("--d4i-red-500"),
+    light: token(mode === "dark" ? "--d4i-ivory" : "--d4i-graphite-900"),
+    steel: token(mode === "dark" ? "--d4i-steel-500" : "--d4i-steel-300"),
+  };
 }
 
 /**
@@ -58,8 +72,17 @@ export function HeroCanvas({ className }: HeroCanvasProps) {
       core = createCore({
         canvas,
         quality: small || (navigator.hardwareConcurrency ?? 8) <= 4 ? "low" : "high",
-        colors: { signal: token("--d4i-red-500"), light: token("--d4i-ivory"), steel: token("--d4i-steel-500") },
+        mode: pageMode(),
+        colors: paletteOf(pageMode()),
       });
+
+      // Follow the theme switch without rebuilding the scene.
+      const themeObserver = new MutationObserver(() => {
+        core?.theme(pageMode(), paletteOf(pageMode()));
+        if (still) core?.render(12);
+      });
+      themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+      cleanups.push(() => themeObserver.disconnect());
 
       const resize = () => {
         const { width, height } = canvas.getBoundingClientRect();

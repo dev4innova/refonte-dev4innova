@@ -17,7 +17,6 @@ export const routing = defineRouting({
     "/services/[slug]": "/services/[slug]",
     "/portfolio": "/portfolio",
     "/portfolio/[slug]": "/portfolio/[slug]",
-    "/innovation-lab": "/innovation-lab",
     "/academy": "/academy",
     "/academy/[slug]": "/academy/[slug]",
     "/academy/certificate/[code]": { fr: "/academy/certificat/[code]", en: "/academy/certificate/[code]" },

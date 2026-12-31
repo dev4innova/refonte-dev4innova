@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 
-import { NightPage } from "@/components/layout/night-page";
+import { SitePage } from "@/components/layout/site-page";
 import { Section } from "@/components/layout/section";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
@@ -10,7 +10,7 @@ export default function NotFound() {
   const t = useTranslations("NotFound");
 
   return (
-    <NightPage>
+    <SitePage>
       <Section>
         <div className="flex max-w-2xl flex-col gap-6">
           <p className="font-heading text-display-xl font-bold text-primary-ink" aria-hidden="true">
@@ -25,6 +25,6 @@ export default function NotFound() {
           </div>
         </div>
       </Section>
-    </NightPage>
+    </SitePage>
   );
 }

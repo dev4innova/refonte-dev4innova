@@ -91,11 +91,11 @@ export default async function ContactPage({ params }: Props) {
                 text: t(`asideSteps.${step}`),
               }))}
             />
-            <p className="text-inverse-muted-foreground">
+            <p className="text-muted-foreground">
               {t("asideQuote")}{" "}
               <Link
                 href="/quote"
-                className="font-medium text-primary-on-inverse underline underline-offset-4"
+                className="font-medium text-primary-ink underline underline-offset-4"
               >
                 {t("asideQuoteLink")}
               </Link>

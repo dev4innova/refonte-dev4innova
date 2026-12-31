@@ -21,9 +21,9 @@ export type PageHeaderProps = {
 };
 
 /**
- * Header of every public page with its single <h1> (night studio direction, doc 10): engineering
- * grid and red glow, mono eyebrow with a live dot, display title, lead and an optional
- * illustration in a dark rounded block. Entrance line by line (opacity and transform, still under reduced motion).
+ * Header of every public page with its single <h1> (light studio direction, doc 11): engineering
+ * grid and a slow aurora, pill eyebrow, display title, lead and an optional illustration on a
+ * gradient stage. Entrance line by line (opacity and transform, still under reduced motion).
  */
 export function PageHeader({
   eyebrow,
@@ -36,13 +36,25 @@ export function PageHeader({
   className,
 }: PageHeaderProps) {
   return (
-    <Section className={cn("relative overflow-hidden pt-12 pb-6 sm:pt-16 sm:pb-8", className)}>
+    <Section
+      className={cn(
+        "relative overflow-hidden pt-12 pb-6 sm:pt-16 sm:pb-8",
+        className,
+      )}
+    >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black_40%,transparent)]"
       >
         <div className="hero-grid absolute inset-0" />
-        <div className="absolute -top-48 right-[-15%] size-[40rem] rounded-full bg-primary/15 blur-3xl" />
+        <div
+          data-tone="cool"
+          className="hero-aurora top-[-30%] left-[-10%] size-[30rem]"
+        />
+        <div
+          data-tone="signal"
+          className="hero-aurora top-[-20%] right-[-5%] size-[28rem]"
+        />
       </div>
       <div
         className={cn(
@@ -52,28 +64,25 @@ export function PageHeader({
       >
         <div className="flex max-w-3xl flex-col gap-6">
           {before}
-          {eyebrow ? (
-            <Eyebrow className="rise">
-              <span aria-hidden="true" className="relative flex size-2">
-                <span className="absolute inset-0 animate-ping rounded-full bg-primary/70 motion-reduce:animate-none" />
-                <span className="relative size-2 rounded-full bg-primary" />
-              </span>
-              {eyebrow}
-            </Eyebrow>
-          ) : null}
-          <h1 className="text-display-lg font-bold tracking-tight sm:text-display-xl">
-            <SplitWords play="load" delay={80} segments={accentSegments(title, accent)} />
+          {eyebrow ? <Eyebrow className="rise">{eyebrow}</Eyebrow> : null}
+          <h1 className="text-display-lg font-semibold sm:text-display-xl">
+            <SplitWords
+              play="load"
+              delay={80}
+              segments={accentSegments(title, accent)}
+            />
           </h1>
           {lead ? (
-            <p className="rise max-w-2xl text-body-lg text-muted-foreground [animation-delay:160ms]">{lead}</p>
+            <p className="rise max-w-2xl text-body-lg text-muted-foreground [animation-delay:160ms]">
+              {lead}
+            </p>
           ) : null}
           {children}
         </div>
         {illustration ? (
           <div
             data-slot="page-header-illustration"
-            data-variant="inverse"
-            className="rise hidden w-full max-w-md justify-self-end rounded-[clamp(1.5rem,2.5vw,2.5rem)] border border-white/10 bg-inverse p-6 lg:block [animation-delay:200ms]"
+            className="rise stage-backdrop hidden w-full max-w-md justify-self-end p-6 shadow-frame lg:block [animation-delay:200ms]"
           >
             {illustration}
           </div>
