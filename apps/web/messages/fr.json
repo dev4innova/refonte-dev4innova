@@ -1,15 +1,15 @@
 {
   "Metadata": {
     "siteName": "DEV4INNOVA",
-    "title": "DEV4INNOVA — L'intégrateur de solutions IA",
-    "description": "Nous concevons, intégrons et faisons vivre des solutions d'intelligence artificielle au service de votre activité."
+    "title": "DEV4INNOVA — Studio de développement IA",
+    "description": "Experts développeurs : nous intégrons l'IA à vos processus, développons vos logiciels SaaS et formons vos équipes."
   },
   "Layout": {
     "skipToContent": "Aller au contenu principal"
   },
   "Brand": {
-    "tagline": "L'intégrateur de solutions IA",
-    "description": "Nous concevons, intégrons et faisons vivre des solutions d'intelligence artificielle au service de votre activité."
+    "tagline": "Studio de développement IA",
+    "description": "Experts développeurs : nous intégrons l'IA à vos processus, développons vos logiciels SaaS et formons vos équipes."
   },
   "Navigation": {
     "solutions": "Solutions",
@@ -63,10 +63,10 @@
     "en": "English"
   },
   "Home": {
-    "title": "L'intégrateur de solutions IA",
+    "title": "Studio de développement IA",
     "titleSignal": "IA",
     "lead": "Stratégie, intégration et accompagnement : nous transformons l'intelligence artificielle en résultats concrets pour votre organisation.",
-    "metaDescription": "DEV4INNOVA conçoit, intègre et fait vivre des solutions d'intelligence artificielle : assistants, automatisation documentaire, analyse de données et IA générative.",
+    "metaDescription": "DEV4INNOVA, studio d'experts développeurs : solutions IA et intégration, produits SaaS de gestion commerciale et documentaire, AI Academy pour former vos équipes.",
     "hero": {
       "eyebrow": "Studio d'ingénierie IA",
       "primaryCta": "Parler de votre projet",
@@ -220,38 +220,119 @@
       "quote": "Besoin d'un chiffrage ?",
       "quoteLink": "Demander un devis"
     },
-    "headline": {
-      "before": "L'intégrateur de ",
-      "accent1": "solutions IA",
-      "middle": " qui propulse votre ",
-      "accent2": "croissance",
-      "after": "."
-    },
     "studio": {
       "primaryCta": "Démarrer un projet",
       "secondaryCta": "Faire le diagnostic IA",
-      "carousel": {
-        "region": "Nos produits en démonstration",
-        "previous": "Produit précédent",
-        "next": "Produit suivant",
-        "slide": "Produit [current] sur [total]",
-        "open": "Découvrir"
+      "stack": "Construit avec notre stack"
+    },
+    "night": {
+      "hero": {
+        "eyebrow": "Studio d'experts développeurs",
+        "before": "Nous développons l'IA ",
+        "accent": "qui fait avancer",
+        "after": " votre entreprise.",
+        "lead": "Une équipe d'ingénieurs qui intègre l'IA à vos processus, développe vos logiciels SaaS et forme vos équipes.",
+        "indexLabel": "Nos trois expertises",
+        "lines": {
+          "ai-solutions": "Automatiser, intégrer, conseiller",
+          "saas": "Gestion commerciale et documentaire",
+          "academy": "Former dirigeants et équipes"
+        },
+        "scroll": "Défiler"
       },
-      "stack": "Construit avec notre stack",
-      "pillars": {
-        "eyebrow": "Nos piliers",
-        "before": "Un studio. ",
-        "accent": "Trois piliers.",
-        "lead": "De l'automatisation sur mesure aux logiciels prêts à l'emploi, jusqu'à la formation de vos équipes : une seule équipe pour toute votre transformation IA.",
-        "explore": "Explorer"
+      "manifesto": {
+        "eyebrow": "Notre métier",
+        "before": "Du premier atelier à la mise en production, ",
+        "accent": "une seule équipe d'experts",
+        "after": " conçoit, développe et fait adopter vos solutions IA."
       },
-      "academy": {
-        "eyebrow": "AI Academy",
-        "before": "Faites monter vos équipes en compétences ",
-        "accent": "IA",
+      "offer": {
+        "eyebrow": "Ce que nous faisons",
+        "before": "Trois expertises. ",
+        "accent": "Une seule équipe.",
+        "lead": "Choisissez votre point d'entrée : chaque expertise fonctionne seule ou avec les deux autres."
+      },
+      "scenes": {
+        "automation": {
+          "title": "workflow · demandes-entrantes",
+          "badge": "Illustration",
+          "agent": "Agent IA",
+          "inputs": {
+            "email": "E-mail",
+            "form": "Formulaire",
+            "document": "Document"
+          },
+          "outputs": {
+            "crm": "CRM",
+            "erp": "ERP",
+            "support": "Support"
+          },
+          "log": {
+            "received": "Nouvel e-mail : demande de devis",
+            "classified": "Agent IA : intention « devis » détectée",
+            "updated": "Fiche client mise à jour dans le CRM",
+            "answered": "Réponse envoyée, demande traitée"
+          }
+        },
+        "saas": {
+          "title": "app · gestion",
+          "badge": "Maquette",
+          "nav": {
+            "sales": "Ventes",
+            "stock": "Stocks",
+            "documents": "Documents"
+          },
+          "chart": "Activité",
+          "documents": "Documents reçus, triés par l'IA",
+          "tags": {
+            "invoice": "Facture",
+            "contract": "Contrat",
+            "order": "Bon de commande"
+          }
+        },
+        "academy": {
+          "title": "academy · parcours",
+          "badge": "Illustration",
+          "course": "IA générative au travail",
+          "modules": {
+            "models": "Comprendre les modèles",
+            "writing": "Rédiger et analyser",
+            "automation": "Automatiser ses tâches",
+            "responsible": "Usage responsable"
+          },
+          "certificate": "Certificat obtenu",
+          "verified": "Vérifiable en ligne"
+        },
+        "code": {
+          "title": "api/routes/requests.py",
+          "badge": "Extrait",
+          "checks": {
+            "lint": "Lint et typage",
+            "tests": "Tests automatisés",
+            "deploy": "Déployé en Europe"
+          }
+        }
+      },
+      "build": {
+        "eyebrow": "Ingénierie",
+        "before": "Du code pensé pour ",
+        "accent": "durer",
         "after": ".",
-        "text": "Des programmes concrets pour les dirigeants et pour toutes les équipes, et une plateforme de formation avec quiz et certificats vérifiables.",
-        "cta": "Découvrir l'Academy"
+        "lead": "Nous travaillons avec les standards d'une équipe produit : revue de code, tests automatisés, documentation et sécurité dès la conception."
+      },
+      "gallery": {
+        "eyebrow": "Réalisations",
+        "before": "Construit par ",
+        "accent": "nos équipes",
+        "after": ".",
+        "region": "Nos produits",
+        "openLabel": "Découvrir : {product}"
+      },
+      "contact": {
+        "before": "Parlons de ",
+        "accent": "votre projet",
+        "after": ".",
+        "text": "Un premier échange pour comprendre vos enjeux et vous dire, franchement, ce que l'IA peut vous apporter."
       }
     }
   },

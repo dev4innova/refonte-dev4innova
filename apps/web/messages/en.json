@@ -1,15 +1,15 @@
 {
   "Metadata": {
     "siteName": "DEV4INNOVA",
-    "title": "DEV4INNOVA — The AI solutions integrator",
-    "description": "We design, integrate and run artificial intelligence solutions that serve your business."
+    "title": "DEV4INNOVA — AI development studio",
+    "description": "Expert developers: we bring AI into your processes, build your SaaS software and train your teams."
   },
   "Layout": {
     "skipToContent": "Skip to main content"
   },
   "Brand": {
-    "tagline": "The AI solutions integrator",
-    "description": "We design, integrate and run artificial intelligence solutions that serve your business."
+    "tagline": "AI development studio",
+    "description": "Expert developers: we bring AI into your processes, build your SaaS software and train your teams."
   },
   "Navigation": {
     "solutions": "Solutions",
@@ -63,10 +63,10 @@
     "en": "English"
   },
   "Home": {
-    "title": "The AI solutions integrator",
+    "title": "AI development studio",
     "titleSignal": "AI",
     "lead": "Strategy, integration and support: we turn artificial intelligence into tangible results for your organization.",
-    "metaDescription": "DEV4INNOVA designs, integrates and runs artificial intelligence solutions: assistants, document automation, data analytics and generative AI.",
+    "metaDescription": "DEV4INNOVA, a studio of expert developers: AI solutions and integration, SaaS products for retail and document management, and an AI Academy to train your teams.",
     "hero": {
       "eyebrow": "AI engineering studio",
       "primaryCta": "Talk about your project",
@@ -220,38 +220,119 @@
       "quote": "Need an estimate?",
       "quoteLink": "Request a quote"
     },
-    "headline": {
-      "before": "The ",
-      "accent1": "AI solutions",
-      "middle": " integrator that drives your ",
-      "accent2": "growth",
-      "after": "."
-    },
     "studio": {
       "primaryCta": "Start a project",
       "secondaryCta": "Take the AI diagnostic",
-      "carousel": {
-        "region": "Our products in demo",
-        "previous": "Previous product",
-        "next": "Next product",
-        "slide": "Product [current] of [total]",
-        "open": "Discover"
+      "stack": "Built with our stack"
+    },
+    "night": {
+      "hero": {
+        "eyebrow": "A studio of expert developers",
+        "before": "We build the AI ",
+        "accent": "that moves",
+        "after": " your business forward.",
+        "lead": "A team of engineers that brings AI into your processes, builds your SaaS software and trains your people.",
+        "indexLabel": "Our three areas of expertise",
+        "lines": {
+          "ai-solutions": "Automate, integrate, advise",
+          "saas": "Retail and document management",
+          "academy": "Train leaders and teams"
+        },
+        "scroll": "Scroll"
       },
-      "stack": "Built with our stack",
-      "pillars": {
-        "eyebrow": "Our pillars",
-        "before": "One studio. ",
-        "accent": "Three pillars.",
-        "lead": "From tailor-made automation to ready-to-use software and the training of your teams: one team for your whole AI transformation.",
-        "explore": "Explore"
+      "manifesto": {
+        "eyebrow": "What we do best",
+        "before": "From the first workshop to production, ",
+        "accent": "a single team of experts",
+        "after": " designs, builds and rolls out your AI solutions."
       },
-      "academy": {
-        "eyebrow": "AI Academy",
-        "before": "Grow your teams' ",
-        "accent": "AI",
-        "after": " skills.",
-        "text": "Practical programmes for executives and for every team, and a learning platform with quizzes and verifiable certificates.",
-        "cta": "Discover the Academy"
+      "offer": {
+        "eyebrow": "What we do",
+        "before": "Three areas of expertise. ",
+        "accent": "One team.",
+        "lead": "Pick your entry point: each area works on its own or together with the other two."
+      },
+      "scenes": {
+        "automation": {
+          "title": "workflow · incoming-requests",
+          "badge": "Illustration",
+          "agent": "AI agent",
+          "inputs": {
+            "email": "Email",
+            "form": "Form",
+            "document": "Document"
+          },
+          "outputs": {
+            "crm": "CRM",
+            "erp": "ERP",
+            "support": "Support"
+          },
+          "log": {
+            "received": "New email: quote request",
+            "classified": "AI agent: “quote” intent detected",
+            "updated": "Customer record updated in the CRM",
+            "answered": "Reply sent, request handled"
+          }
+        },
+        "saas": {
+          "title": "app · operations",
+          "badge": "Mock-up",
+          "nav": {
+            "sales": "Sales",
+            "stock": "Stock",
+            "documents": "Documents"
+          },
+          "chart": "Activity",
+          "documents": "Incoming documents, sorted by AI",
+          "tags": {
+            "invoice": "Invoice",
+            "contract": "Contract",
+            "order": "Purchase order"
+          }
+        },
+        "academy": {
+          "title": "academy · learning-path",
+          "badge": "Illustration",
+          "course": "Generative AI at work",
+          "modules": {
+            "models": "Understanding models",
+            "writing": "Writing and analysis",
+            "automation": "Automating your tasks",
+            "responsible": "Responsible use"
+          },
+          "certificate": "Certificate earned",
+          "verified": "Verifiable online"
+        },
+        "code": {
+          "title": "api/routes/requests.py",
+          "badge": "Excerpt",
+          "checks": {
+            "lint": "Lint & types",
+            "tests": "Automated tests",
+            "deploy": "Deployed in Europe"
+          }
+        }
+      },
+      "build": {
+        "eyebrow": "Engineering",
+        "before": "Code built to ",
+        "accent": "last",
+        "after": ".",
+        "lead": "We work to the standards of a product team: code review, automated tests, documentation and security by design."
+      },
+      "gallery": {
+        "eyebrow": "Our work",
+        "before": "Built by ",
+        "accent": "our team",
+        "after": ".",
+        "region": "Our products",
+        "openLabel": "Discover: {product}"
+      },
+      "contact": {
+        "before": "Let's talk about ",
+        "accent": "your project",
+        "after": ".",
+        "text": "A first conversation to understand your challenges and tell you, plainly, what AI can do for you."
       }
     }
   },

@@ -28,3 +28,4 @@ Statuts : **Proposé** → **Accepté** (validé par le responsable du projet) �
 | [0018](0018-production-on-railway.md) | Production sur Railway : déploiement continu, Sentry, sauvegardes hors Railway | Proposé |
 | [0019](0019-self-reliant-platform.md) | Plateforme autonome : comptes intégrés, Railway Buckets, sans Sentry ni paiement en ligne | Proposé |
 | [0020](0020-motion-system.md) | Système de mouvement : scroll fluide Lenis et primitives maison | Proposé |
+| [0021](0021-3d-hero-and-motion-scenes.md) | Héros 3D avec three.js et scènes animées maison (sans Remotion) | Proposé |

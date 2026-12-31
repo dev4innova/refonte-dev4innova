@@ -27,7 +27,7 @@ export type FooterRoute = NavItem & {
 export type FooterShortcut = NavItem & { icon: "contact" | "diagnostic" | "quote" };
 
 export type SiteFooterProps = {
-  /** Positioning line, e.g. "L'intégrateur de solutions IA". */
+  /** Positioning line, e.g. "Studio de développement IA". */
   tagline: string;
   description?: string;
   columns: FooterColumn[];
@@ -222,7 +222,7 @@ export function SiteFooter({
           <Reveal variant="words">
             <p
               data-slot="footer-wordmark"
-              className="flex items-end gap-[0.12em] overflow-clip font-heading text-[clamp(3.5rem,1rem+12.5vw,12rem)] leading-[0.85] font-bold tracking-[-0.055em] text-inverse-foreground select-none"
+              className="flex items-end gap-[0.12em] overflow-clip font-heading whitespace-nowrap text-[clamp(2.25rem,0.2rem+12.5vw,12rem)] leading-[0.85] font-bold tracking-[-0.055em] text-inverse-foreground select-none"
             >
               <LogoMark className="mb-[0.06em] h-[0.92em] w-auto wordmark-char" style={{ "--i": 0 } as React.CSSProperties} />
               <span className="pb-[0.04em]">

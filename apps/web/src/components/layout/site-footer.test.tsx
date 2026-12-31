@@ -11,7 +11,7 @@ vi.mock("@/i18n/navigation", async () => {
 });
 
 const props: SiteFooterProps = {
-  tagline: "L'intégrateur de solutions IA",
+  tagline: "Studio de développement IA",
   description: "Description",
   navigationLabel: "Plan du site",
   columns: [
@@ -27,7 +27,7 @@ describe("SiteFooter", () => {
     render(<SiteFooter {...props} />);
 
     expect(screen.getByRole("contentinfo")).toBeInTheDocument();
-    expect(screen.getByText("L'intégrateur de solutions IA")).toBeInTheDocument();
+    expect(screen.getByText("Studio de développement IA")).toBeInTheDocument();
     const nav = screen.getByRole("navigation", { name: "Plan du site" });
     expect(within(nav).getByRole("heading", { level: 2, name: "Offre" })).toBeInTheDocument();
     expect(within(nav).getByRole("link", { name: "Contact" })).toHaveAttribute("href", "/fr/contact");

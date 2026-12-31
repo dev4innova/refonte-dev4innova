@@ -1,5 +1,6 @@
-import { ArrowRight, ArrowUpRight, GraduationCap, Lock, ScrollText, ShieldCheck } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, GraduationCap, Lock, ScrollText, ShieldCheck } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import { connection } from "next/server";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import type * as React from "react";
@@ -7,22 +8,29 @@ import { Suspense } from "react";
 
 import { ContentGrid } from "@/components/cms/content-grid";
 import { RadarChart } from "@/components/diagnostic/radar-chart";
-import { illustrationLabels } from "@/components/illustrations/labels";
-import { AcademyPath } from "@/components/illustrations/worlds";
+import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
-import { Eyebrow } from "@/components/studio/eyebrow";
-import { MethodLoop, MethodTimeline } from "@/components/studio/method-timeline";
+import { HeroCanvas } from "@/components/motion/hero-canvas";
+import { HorizontalGallery } from "@/components/motion/horizontal-gallery";
+import { Magnetic } from "@/components/motion/magnetic";
 import { RevealTitle } from "@/components/motion/reveal-title";
+import { ScrollWords } from "@/components/motion/scroll-words";
 import { Scrub } from "@/components/motion/scrub";
 import { SplitWords } from "@/components/motion/split-words";
+import { AcademyScene } from "@/components/scenes/academy-scene";
+import { AutomationScene } from "@/components/scenes/automation-scene";
+import { CodeScene } from "@/components/scenes/code-scene";
+import { PillarStage } from "@/components/scenes/pillar-stage";
+import { SaasScene } from "@/components/scenes/saas-scene";
+import { SceneClock } from "@/components/scenes/scene-clock";
+import { Eyebrow } from "@/components/studio/eyebrow";
 import { PillLink } from "@/components/studio/pill-link";
-import { ProductCarousel } from "@/components/studio/product-carousel";
 import { Reveal } from "@/components/studio/reveal";
+import { RouteCard } from "@/components/studio/route-card";
 import { SectionHeading } from "@/components/studio/section-heading";
 import { TechMarquee } from "@/components/studio/tech-marquee";
-import { RouteCard } from "@/components/studio/route-card";
 import { Button } from "@/components/ui/button";
-import { PILLARS, solutionsOf } from "@/config/offer";
+import { PILLARS, type PillarKey, solutionsOf } from "@/config/offer";
 import { pageMetadata } from "@/i18n/metadata";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
@@ -43,13 +51,13 @@ const COMMITMENTS = [
 ] as const;
 /* Products built by DEV4INNOVA, with their real screenshots (scripts/capture-products.mjs). */
 const PRODUCTS = [
-  { key: "diagnostic", link: "/diagnostic", url: "dev4innova.com/diagnostic-ia", kicker: "ai-solutions" },
-  { key: "aiTools", link: "/solutions", url: "dev4innova.com/espace-client/ia", kicker: "ai-solutions" },
-  { key: "portal", link: "/contact", url: "dev4innova.com/espace-client/portail", kicker: "saas" },
-  { key: "academy", link: "/academy", url: "dev4innova.com/academy", kicker: "academy" },
+  { key: "diagnostic", capture: "diagnostic", link: "/diagnostic", url: "dev4innova.com/diagnostic-ia", pillar: "ai-solutions" },
+  { key: "aiTools", capture: "ai-tools", link: "/solutions", url: "dev4innova.com/espace-client/ia", pillar: "ai-solutions" },
+  { key: "portal", capture: "portal", link: "/contact", url: "dev4innova.com/espace-client/portail", pillar: "saas" },
+  { key: "academy", capture: "academy", link: "/academy", url: "dev4innova.com/academy", pillar: "academy" },
 ] as const;
-const CAPTURES = { diagnostic: "diagnostic", aiTools: "ai-tools", portal: "portal", academy: "academy" } as const;
 
+const anchorOf = (pillar: PillarKey) => `offer-${pillar}`;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
@@ -57,17 +65,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata({ locale, href: "/", description: t("metaDescription") });
 }
 
-/** Corporate homepage, Creative Tech Studio redesign (doc 04): reading order = DOM order. */
+/**
+ * Corporate homepage, "night studio" art direction (doc 10): a dark page built around the
+ * three pillars, a 3D hero and motion-design scenes. Reading order = DOM order.
+ */
 export default async function Home({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, tSolutions, tMeta, tIllu] = await Promise.all([
+  const [t, tSolutions, tMeta] = await Promise.all([
     getTranslations("Home"),
     getTranslations("Solutions"),
     getTranslations("Metadata"),
-    getTranslations("Illustrations"),
   ]);
-  const illu = illustrationLabels(tIllu);
   const siteUrl = getSiteUrl();
 
   const structuredData = [
@@ -88,303 +97,461 @@ export default async function Home({ params }: Props) {
     },
   ];
 
+  const scenes: Record<PillarKey, React.ReactNode> = {
+    "ai-solutions": (
+      <AutomationScene
+        labels={{
+          title: t("night.scenes.automation.title"),
+          badge: t("night.scenes.automation.badge"),
+          agent: t("night.scenes.automation.agent"),
+          inputs: [
+            t("night.scenes.automation.inputs.email"),
+            t("night.scenes.automation.inputs.form"),
+            t("night.scenes.automation.inputs.document"),
+          ],
+          outputs: [
+            t("night.scenes.automation.outputs.crm"),
+            t("night.scenes.automation.outputs.erp"),
+            t("night.scenes.automation.outputs.support"),
+          ],
+          log: [
+            t("night.scenes.automation.log.received"),
+            t("night.scenes.automation.log.classified"),
+            t("night.scenes.automation.log.updated"),
+            t("night.scenes.automation.log.answered"),
+          ],
+        }}
+      />
+    ),
+    saas: (
+      <SaasScene
+        labels={{
+          title: t("night.scenes.saas.title"),
+          badge: t("night.scenes.saas.badge"),
+          nav: [t("night.scenes.saas.nav.sales"), t("night.scenes.saas.nav.stock"), t("night.scenes.saas.nav.documents")],
+          chart: t("night.scenes.saas.chart"),
+          documents: t("night.scenes.saas.documents"),
+          tags: [t("night.scenes.saas.tags.invoice"), t("night.scenes.saas.tags.contract"), t("night.scenes.saas.tags.order")],
+        }}
+      />
+    ),
+    academy: (
+      <AcademyScene
+        labels={{
+          title: t("night.scenes.academy.title"),
+          badge: t("night.scenes.academy.badge"),
+          course: t("night.scenes.academy.course"),
+          modules: [
+            t("night.scenes.academy.modules.models"),
+            t("night.scenes.academy.modules.writing"),
+            t("night.scenes.academy.modules.automation"),
+            t("night.scenes.academy.modules.responsible"),
+          ],
+          certificate: t("night.scenes.academy.certificate"),
+          verified: t("night.scenes.academy.verified"),
+        }}
+      />
+    ),
+  };
+
   return (
-    <>
+    <div data-header-overlay="" data-variant="inverse" className="theme-inverse relative isolate bg-inverse-deep text-inverse-foreground">
       <script
         type="application/ld+json"
         // JSON built from our own constants and messages: no user input.
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
       />
 
-      {/* 1. Hero (paper): headline with serif accents, two calls to action, the three pillars,
-          and a deck of real product screenshots. */}
-      <Section aria-labelledby="home-title" className="relative overflow-hidden pt-12 pb-16 sm:pt-16 lg:pt-20">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-40 right-[-12%] size-[42rem] rounded-full bg-primary/10 blur-3xl"
-        />
-        <div className="relative grid items-center gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16">
-          <div className="flex flex-col gap-8">
-            <h1 id="home-title" className="text-display-xl font-bold tracking-tight lg:text-[clamp(3rem,1.4rem+3.6vw,5.25rem)]">
-              <SplitWords
-                play="load"
-                segments={[
-                  { text: t("headline.before") },
-                  { text: t("headline.accent1"), accent: true },
-                  { text: t("headline.middle") },
-                  { text: t("headline.accent2"), accent: true },
-                  { text: t("headline.after") },
-                ]}
-              />
-            </h1>
-            <p className="rise max-w-xl text-body-lg text-muted-foreground [animation-delay:240ms]">{t("lead")}</p>
-            <ul aria-label={t("studio.pillars.eyebrow")} className="rise flex list-none flex-wrap gap-2 p-0 [animation-delay:320ms]">
-              {PILLARS.map((pillar) => (
-                <li key={pillar.key}>
-                  <Link
-                    href="/solutions"
-                    className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-card px-4 text-sm font-medium shadow-card transition-[transform,border-color] duration-base ease-out-soft hover:-translate-y-0.5 hover:border-foreground/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-                  >
-                    <span aria-hidden="true" className="font-mono text-xs text-primary-ink">{pillar.numeral}</span>
-                    {tSolutions(`pillars.${pillar.key}.title`)}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <div className="rise flex flex-col gap-3 sm:flex-row sm:items-center [animation-delay:400ms]">
-              <PillLink href="/contact">{t("studio.primaryCta")}</PillLink>
-              <Button asChild size="lg" variant="outline" className="rounded-full">
-                <Link href="/diagnostic">{t("studio.secondaryCta")}</Link>
-              </Button>
-            </div>
-          </div>
-          <div className="rise [animation-delay:200ms]">
-            <ProductCarousel
-              labels={{
-                region: t("studio.carousel.region"),
-                previous: t("studio.carousel.previous"),
-                next: t("studio.carousel.next"),
-                slide: t("studio.carousel.slide"),
-                demo: t("work.demo"),
-                open: t("studio.carousel.open"),
-              }}
-              slides={PRODUCTS.map(({ key, link, url, kicker }) => ({
-                key,
-                kicker: tSolutions(`pillars.${kicker}.title`),
-                title: t(`work.products.${key}.title`),
-                url,
-                href: link,
-                image: {
-                  src: `/captures/${CAPTURES[key]}-${locale}.webp`,
-                  alt: t(`work.products.${key}.alt`),
-                  width: 1600,
-                  height: 1000,
-                },
-              }))}
-            />
-          </div>
+      {/* 1. Hero: what we do in one sentence, the 3D core, and the index of the three pillars. */}
+      <section
+        aria-labelledby="home-title"
+        className="relative isolate flex min-h-[calc(100svh-var(--header-height))] flex-col overflow-hidden"
+      >
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+          <div className="hero-grid absolute inset-0" />
+          <div className="absolute top-1/2 right-[-10%] size-[46rem] -translate-y-1/2 rounded-full bg-primary/15 blur-3xl" />
+          <HeroCanvas className="absolute inset-x-[-20%] top-[38%] bottom-[-12%] w-auto opacity-45 sm:opacity-60 lg:inset-y-0 lg:right-[-8%] lg:left-auto lg:w-[64%] lg:opacity-100" />
         </div>
-      </Section>
 
-      {/* 2. Technology band: the stack we build with (from this platform's own code). */}
-      <TechMarquee label={t("studio.stack")} />
-
-      {/* 3. Three pillars: the offer, in a large red block. */}
-      <Section spacing="tight" aria-labelledby="home-pillars">
-        <Scrub data-variant="inverse" className="scrub-grow relative overflow-hidden rounded-[clamp(1.75rem,3vw,3rem)] bg-primary-ink px-6 py-12 text-primary-foreground sm:px-10 sm:py-16 lg:px-14">
-          <div aria-hidden="true" className="pointer-events-none absolute -right-24 -bottom-32 size-[28rem] rounded-full bg-black/20 blur-3xl" />
-          <div className="relative mb-12 grid gap-6 lg:grid-cols-[5fr_7fr] lg:items-end">
-            <div className="flex flex-col gap-4">
-              <p className="font-mono text-xs tracking-[0.2em] uppercase">
-                <span aria-hidden="true" className="mr-2">01</span>
-                {t("studio.pillars.eyebrow")}
-              </p>
-              <RevealTitle
-                id="home-pillars"
-                className="text-display-md font-bold sm:text-display-lg [&_.accent-serif]:text-primary-foreground"
-                segments={[{ text: t("studio.pillars.before") }, { text: t("studio.pillars.accent"), accent: true }]}
-              />
-            </div>
-            <p className="max-w-xl text-body-lg text-primary-foreground lg:justify-self-end">{t("studio.pillars.lead")}</p>
-          </div>
-          <ul className="relative grid list-none gap-4 p-0 lg:grid-cols-3">
-            {PILLARS.map((pillar, index) => (
-              <li key={pillar.key} className="flex">
-                <Reveal step={index} className="flex w-full">
-                  <article className="group/pillar flex w-full flex-col gap-5 rounded-frame border border-white/25 bg-black/15 p-6 transition-[transform,background-color] duration-base ease-out-soft hover:-translate-y-1 hover:bg-black/25 sm:p-7">
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-sm">{pillar.numeral}</span>
-                      <pillar.icon aria-hidden="true" className="size-6" strokeWidth={1.5} />
-                    </div>
-                    <div className="flex flex-col gap-2">
-                      <h3 className="font-heading text-heading-lg font-semibold">
-                        {tSolutions(`pillars.${pillar.key}.title`)}
-                      </h3>
-                      {pillar.status === "in-development" ? (
-                        <p className="w-fit rounded-full bg-white px-2.5 py-0.5 font-mono text-[11px] tracking-wide text-primary-ink uppercase">
-                          {tSolutions("inDevelopment")}
-                        </p>
-                      ) : null}
-                      <p className="text-primary-foreground">{tSolutions(`pillars.${pillar.key}.summary`)}</p>
-                    </div>
-                    <ul className="mt-auto flex list-none flex-col border-t border-white/25 p-0">
-                      {solutionsOf(pillar.key).map((solution) => (
-                        <li key={solution.slug} className="border-b border-white/25">
-                          <Link
-                            href={{ pathname: "/solutions/[slug]", params: { slug: solution.slug } }}
-                            className="group/item flex min-h-12 items-center justify-between gap-3 py-2 font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                          >
-                            {tSolutions(`items.${solution.slug}.title`)}
-                            <ArrowRight aria-hidden="true" className="size-4 shrink-0 transition-transform duration-base ease-out-soft group-hover/item:translate-x-1" />
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </article>
-                </Reveal>
-              </li>
-            ))}
-          </ul>
-        </Scrub>
-      </Section>
-
-      {/* 4. AI diagnostic preview: the only public interactive experience. */}
-      <Section spacing="tight" className="pt-0!" aria-labelledby="home-diagnostic">
-        <Reveal variant="clip">
-          <div
-            data-variant="inverse"
-            className="theme-inverse grid items-center gap-10 rounded-frame bg-inverse p-6 text-inverse-foreground sm:p-10 lg:grid-cols-[7fr_5fr] lg:p-14"
+        <Container className="flex flex-1 flex-col justify-center gap-7 py-16 sm:py-20">
+          <p className="rise inline-flex items-center gap-3 font-mono text-xs tracking-[0.2em] text-inverse-muted-foreground uppercase">
+            <span aria-hidden="true" className="relative flex size-2">
+              <span className="absolute inset-0 animate-ping rounded-full bg-primary/70 motion-reduce:animate-none" />
+              <span className="relative size-2 rounded-full bg-primary" />
+            </span>
+            {t("night.hero.eyebrow")}
+          </p>
+          <h1
+            id="home-title"
+            className="max-w-[15ch] font-heading text-[clamp(2.75rem,1.2rem+5.6vw,6.5rem)] leading-[0.98] font-bold tracking-tight"
           >
-            <div className="flex flex-col items-start gap-5">
-              <Eyebrow index="02">{t("diagnostic.eyebrow")}</Eyebrow>
-              <RevealTitle
-                id="home-diagnostic"
-                className="text-display-md font-semibold sm:text-display-lg"
-                segments={[{ text: t("diagnostic.title") }]}
-              />
-              <p className="text-body-lg text-inverse-muted-foreground">{t("diagnostic.text")}</p>
-              <ul aria-label={t("diagnostic.axesLabel")} className="flex list-none flex-wrap gap-2 p-0">
-                {AXES.map((axis) => (
-                  <li
-                    key={axis}
-                    className="rounded-full border border-inverse-border px-3 py-1 text-sm text-inverse-foreground"
-                  >
-                    {t(`diagnostic.axes.${axis}`)}
-                  </li>
-                ))}
-              </ul>
-              <Button asChild size="lg" className="mt-2">
-                <Link href="/diagnostic">
-                  {t("diagnostic.cta")}
-                  <ArrowRight aria-hidden="true" />
-                </Link>
-              </Button>
-            </div>
-            <figure className="flex flex-col items-center gap-3">
-              <RadarChart
-                axes={AXES.map((axis, index) => ({
-                  id: axis,
-                  label: t(`diagnostic.axes.${axis}`),
-                  score: EXAMPLE_SCORES[index] ?? 0,
-                }))}
-              />
-              <figcaption className="text-center text-sm text-inverse-muted-foreground">
-                {t("diagnostic.example")}
-              </figcaption>
-            </figure>
-          </div>
-        </Reveal>
-      </Section>
-
-      {/* 5. Method: four steps on a loop. */}
-      <Section rule aria-labelledby="home-method">
-        <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-16">
-          <div className="flex flex-col gap-5">
-            <Eyebrow index="03">{t("approach.eyebrow")}</Eyebrow>
-            <RevealTitle
-              id="home-method"
-              className="text-display-md font-semibold sm:text-display-lg"
-              segments={[{ text: t("approach.title") }]}
-            />
-            <p className="text-body-lg text-muted-foreground">{t("approach.lead")}</p>
-            <MethodLoop className="mt-2 hidden sm:block" />
-          </div>
-          <Reveal>
-            <MethodTimeline
-              steps={METHOD.map((key) => ({
-                key,
-                title: t(`approach.${key}.title`),
-                text: t(`approach.${key}.text`),
-                deliverable: t(`approach.${key}.deliverable`),
-              }))}
-            />
-          </Reveal>
-        </div>
-      </Section>
-
-      {/* 6. Commitments: four short, verifiable facts. */}
-      <Section spacing="tight" className="pt-0!" aria-labelledby="home-commitments">
-        <Eyebrow as="h2" id="home-commitments" index="04" className="mb-6">
-          {t("commitments.title")}
-        </Eyebrow>
-        <ul className="grid list-none gap-px border-y border-border bg-border p-0 sm:grid-cols-2 lg:grid-cols-4">
-          {COMMITMENTS.map(({ key, icon: Icon }) => (
-            <li key={key} className="flex flex-col gap-2 bg-background py-6 sm:px-6 lg:first:pl-0">
-              <Icon aria-hidden="true" className="size-6 text-foreground" strokeWidth={1.5} />
-              <h3 className="font-heading text-heading-sm font-semibold">{t(`commitments.${key}.title`)}</h3>
-              <p className="text-sm text-muted-foreground">{t(`commitments.${key}.text`)}</p>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      {/* 7. AI Academy spotlight. */}
-      <Section aria-labelledby="home-academy">
-        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
-          <div className="flex flex-col items-start gap-6">
-            <Eyebrow index="05">{t("studio.academy.eyebrow")}</Eyebrow>
-            <RevealTitle
-              id="home-academy"
-              className="text-display-md font-bold sm:text-display-lg"
+            <SplitWords
+              play="load"
+              delay={120}
               segments={[
-                { text: t("studio.academy.before") },
-                { text: t("studio.academy.accent"), accent: true },
-                { text: t("studio.academy.after") },
+                { text: t("night.hero.before") },
+                { text: t("night.hero.accent"), accent: true },
+                { text: t("night.hero.after") },
               ]}
             />
-            <p className="max-w-xl text-body-lg text-muted-foreground">{t("studio.academy.text")}</p>
-            <ul className="flex w-full list-none flex-col gap-3 p-0">
-              {solutionsOf("academy").map((solution) => (
-                <li key={solution.slug}>
-                  <Link
-                    href={{ pathname: "/solutions/[slug]", params: { slug: solution.slug } }}
-                    className="group/course flex items-center justify-between gap-4 rounded-frame border border-border bg-card p-5 shadow-card transition-[transform,border-color] duration-base ease-out-soft hover:-translate-y-0.5 hover:border-foreground/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          </h1>
+          <p className="rise max-w-xl text-body-lg text-inverse-muted-foreground [animation-delay:420ms]">
+            {t("night.hero.lead")}
+          </p>
+          <div className="rise flex flex-col gap-3 sm:flex-row sm:items-center [animation-delay:520ms]">
+            <PillLink href="/contact">{t("studio.primaryCta")}</PillLink>
+            <Button asChild size="lg" variant="outline" className="rounded-full">
+              <Link href="/diagnostic">{t("studio.secondaryCta")}</Link>
+            </Button>
+          </div>
+        </Container>
+
+        <Container className="rise pb-8 [animation-delay:640ms]">
+          <div className="flex items-end justify-between gap-6">
+            <ul aria-label={t("night.hero.indexLabel")} className="grid flex-1 list-none border-t border-white/10 p-0 sm:grid-cols-3">
+              {PILLARS.map((pillar) => (
+                <li key={pillar.key} className="border-b border-white/10 sm:border-b-0 sm:not-last:border-r">
+                  <a
+                    href={`#${anchorOf(pillar.key)}`}
+                    className="group/index relative flex items-start gap-4 py-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:px-5 sm:first:pl-0"
                   >
-                    <span className="flex flex-col gap-1">
-                      <span className="font-heading text-heading-sm font-semibold">{tSolutions(`items.${solution.slug}.title`)}</span>
-                      <span className="text-sm text-muted-foreground">{tSolutions(`items.${solution.slug}.summary`)}</span>
+                    <span aria-hidden="true" className="pt-1 font-mono text-xs text-primary-on-inverse">
+                      {pillar.numeral}
                     </span>
-                    <ArrowRight aria-hidden="true" className="size-5 shrink-0 text-primary-ink transition-transform duration-base ease-out-soft group-hover/course:translate-x-1" />
-                  </Link>
+                    <span className="flex flex-col gap-1">
+                      <span className="font-heading text-heading-sm font-semibold text-inverse-foreground">
+                        {tSolutions(`pillars.${pillar.key}.title`)}
+                      </span>
+                      <span className="text-sm text-inverse-muted-foreground">{t(`night.hero.lines.${pillar.key}`)}</span>
+                    </span>
+                    <ArrowDown
+                      aria-hidden="true"
+                      className="mt-1 ml-auto size-4 shrink-0 text-inverse-muted-foreground transition-transform duration-500 group-hover/index:translate-y-1 group-hover/index:text-primary-on-inverse"
+                    />
+                    <span aria-hidden="true" className="pillar-index-line absolute inset-x-0 -top-px h-px bg-primary" />
+                  </a>
                 </li>
               ))}
             </ul>
-            <Link
-              href="/academy"
-              className="group/cta inline-flex min-h-13 items-center gap-4 rounded-full bg-foreground py-2 pr-2 pl-6 font-medium text-background transition-transform duration-base ease-out-soft hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-            >
-              {t("studio.academy.cta")}
-              <span className="grid size-9 place-items-center rounded-full bg-primary text-primary-foreground transition-transform duration-base ease-out-soft group-hover/cta:rotate-45">
-                <ArrowUpRight aria-hidden="true" className="size-4" />
+            <span aria-hidden="true" className="hidden flex-col items-center gap-3 pb-5 lg:flex">
+              <span className="font-mono text-[10px] tracking-[0.3em] text-inverse-muted-foreground uppercase [writing-mode:vertical-rl]">
+                {t("night.hero.scroll")}
               </span>
-            </Link>
+              <span className="relative h-14 w-px overflow-hidden bg-white/15">
+                <span className="scroll-cue absolute inset-x-0 top-0 h-5 bg-primary" />
+              </span>
+            </span>
+          </div>
+        </Container>
+      </section>
+
+      {/* 2. Statement: what the studio does, lit word by word. */}
+      <section aria-labelledby="home-manifesto" className="py-section">
+        <Container className="flex flex-col gap-8">
+          <Eyebrow as="h2" id="home-manifesto" index="01">
+            {t("night.manifesto.eyebrow")}
+          </Eyebrow>
+          <ScrollWords
+            className="max-w-5xl font-heading text-[clamp(1.75rem,1rem+2.6vw,3.5rem)] leading-[1.15] font-semibold tracking-tight"
+            segments={[
+              { text: t("night.manifesto.before") },
+              { text: t("night.manifesto.accent"), accent: true },
+              { text: t("night.manifesto.after") },
+            ]}
+          />
+        </Container>
+      </section>
+
+      {/* 3. The offer: the three pillars, each text in the flow, its scene on a sticky stage. */}
+      <section id="offer" aria-labelledby="home-offer" className="relative border-t border-white/10 py-section">
+        <Container>
+          <div className="grid gap-6 lg:grid-cols-[5fr_7fr] lg:items-end">
+            <div className="flex flex-col gap-4">
+              <Eyebrow index="02">{t("night.offer.eyebrow")}</Eyebrow>
+              <RevealTitle
+                id="home-offer"
+                className="text-display-md font-bold sm:text-display-lg"
+                segments={[{ text: t("night.offer.before") }, { text: t("night.offer.accent"), accent: true }]}
+              />
+            </div>
+            <p className="max-w-xl text-body-lg text-inverse-muted-foreground lg:justify-self-end">{t("night.offer.lead")}</p>
+          </div>
+
+          <div className="mt-16 grid grid-cols-1 gap-20 lg:mt-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+            <div className="flex min-w-0 flex-col gap-20 lg:gap-0">
+              {PILLARS.map((pillar) => (
+                <article
+                  key={pillar.key}
+                  id={anchorOf(pillar.key)}
+                  data-pillar-step=""
+                  aria-labelledby={`${anchorOf(pillar.key)}-title`}
+                  className="flex scroll-mt-24 flex-col gap-6 lg:min-h-[88svh] lg:justify-center"
+                >
+                  <p aria-hidden="true" className="flex items-baseline gap-3 font-mono text-sm text-inverse-muted-foreground">
+                    <span className="accent-serif text-7xl leading-none text-primary-on-inverse">{pillar.numeral}</span>
+                    / III
+                  </p>
+                  <div className="flex flex-col gap-3">
+                    <h3 id={`${anchorOf(pillar.key)}-title`} className="font-heading text-display-md font-bold">
+                      {tSolutions(`pillars.${pillar.key}.title`)}
+                    </h3>
+                    {pillar.status === "in-development" ? (
+                      <p className="w-fit rounded-full border border-primary/50 bg-primary/15 px-2.5 py-0.5 font-mono text-[11px] tracking-wide text-inverse-foreground uppercase">
+                        {tSolutions("inDevelopment")}
+                      </p>
+                    ) : null}
+                    <p className="max-w-lg text-body-lg text-inverse-muted-foreground">{tSolutions(`pillars.${pillar.key}.summary`)}</p>
+                  </div>
+                  <ul className="flex list-none flex-col border-t border-white/10 p-0">
+                    {solutionsOf(pillar.key).map((solution) => (
+                      <li key={solution.slug} className="border-b border-white/10">
+                        <Link
+                          href={{ pathname: "/solutions/[slug]", params: { slug: solution.slug } }}
+                          className="group/item flex min-h-14 items-center justify-between gap-3 py-3 font-medium text-inverse-foreground transition-colors duration-300 hover:text-primary-on-inverse focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                        >
+                          <span className="flex items-center gap-3">
+                            <solution.icon aria-hidden="true" className="size-5 text-inverse-muted-foreground" strokeWidth={1.5} />
+                            {tSolutions(`items.${solution.slug}.title`)}
+                          </span>
+                          <ArrowRight
+                            aria-hidden="true"
+                            className="size-4 shrink-0 transition-transform duration-500 ease-out-soft group-hover/item:translate-x-1"
+                          />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="lg:hidden">
+                    <SceneClock>{scenes[pillar.key]}</SceneClock>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <div className="hidden lg:block">
+              <div className="sticky top-[calc(var(--header-height)+2rem)] flex h-[calc(100svh-var(--header-height)-4rem)] flex-col justify-center">
+                <PillarStage scenes={PILLARS.map((pillar) => scenes[pillar.key])} markers={PILLARS.map((pillar) => pillar.numeral)} />
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* 4. Engineering: how we build, the code scene and four verifiable commitments. */}
+      <section aria-labelledby="home-build" className="relative border-t border-white/10 py-section">
+        <Container className="grid grid-cols-1 items-center gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-20">
+          <div className="flex flex-col gap-6">
+            <Eyebrow index="03">{t("night.build.eyebrow")}</Eyebrow>
+            <RevealTitle
+              id="home-build"
+              className="text-display-md font-bold sm:text-display-lg"
+              segments={[
+                { text: t("night.build.before") },
+                { text: t("night.build.accent"), accent: true },
+                { text: t("night.build.after") },
+              ]}
+            />
+            <p className="max-w-xl text-body-lg text-inverse-muted-foreground">{t("night.build.lead")}</p>
+            <ul className="mt-2 grid list-none gap-x-8 gap-y-6 p-0 sm:grid-cols-2">
+              {COMMITMENTS.map(({ key, icon: Icon }, index) => (
+                <li key={key}>
+                  <Reveal step={index} className="flex flex-col gap-2 border-t border-white/10 pt-4">
+                    <Icon aria-hidden="true" className="size-5 text-primary-on-inverse" strokeWidth={1.5} />
+                    <h3 className="font-heading text-heading-sm font-semibold">{t(`commitments.${key}.title`)}</h3>
+                    <p className="text-sm text-inverse-muted-foreground">{t(`commitments.${key}.text`)}</p>
+                  </Reveal>
+                </li>
+              ))}
+            </ul>
           </div>
           <Reveal variant="clip">
-            <div data-variant="inverse" className="relative rounded-[clamp(1.75rem,3vw,3rem)] bg-inverse p-6 sm:p-10">
-              <AcademyPath labels={illu.academy} />
+            <SceneClock loop={9}>
+              <CodeScene
+                labels={{
+                  title: t("night.scenes.code.title"),
+                  badge: t("night.scenes.code.badge"),
+                  checks: [
+                    t("night.scenes.code.checks.lint"),
+                    t("night.scenes.code.checks.tests"),
+                    t("night.scenes.code.checks.deploy"),
+                  ],
+                }}
+              />
+            </SceneClock>
+          </Reveal>
+        </Container>
+      </section>
+
+      {/* 5. Technology band: the stack we build with (from this platform's own code). */}
+      <TechMarquee label={t("studio.stack")} />
+
+      {/* 6. Our work: real products of this platform, travelling horizontally. */}
+      <section aria-labelledby="home-work" className="py-section lg:py-0">
+        <HorizontalGallery
+          label={t("night.gallery.region")}
+          intro={
+            <Container className="grid gap-6 lg:grid-cols-[5fr_7fr] lg:items-end">
+              <div className="flex flex-col gap-4">
+                <Eyebrow index="04">{t("night.gallery.eyebrow")}</Eyebrow>
+                <RevealTitle
+                  id="home-work"
+                  className="text-display-md font-bold sm:text-display-lg"
+                  segments={[
+                    { text: t("night.gallery.before") },
+                    { text: t("night.gallery.accent"), accent: true },
+                    { text: t("night.gallery.after") },
+                  ]}
+                />
+              </div>
+              <p className="max-w-xl text-inverse-muted-foreground lg:justify-self-end">{t("work.lead")}</p>
+            </Container>
+          }
+        >
+          {PRODUCTS.map((product) => (
+            <article
+              key={product.key}
+              data-gallery-item=""
+              aria-labelledby={`work-${product.key}`}
+              className="group/work flex w-[84vw] shrink-0 snap-start flex-col gap-5 sm:w-[62vw] lg:w-[min(46vw,46rem)]"
+            >
+              <div className="overflow-hidden rounded-[1.25rem] border border-white/10 bg-inverse-elevated">
+                <div className="flex items-center gap-3 border-b border-white/10 px-4 py-2.5">
+                  <span aria-hidden="true" className="flex gap-1.5">
+                    <span className="size-2.5 rounded-full bg-primary" />
+                    <span className="size-2.5 rounded-full bg-inverse-border" />
+                    <span className="size-2.5 rounded-full bg-inverse-border" />
+                  </span>
+                  <span className="truncate font-mono text-[11px] text-inverse-muted-foreground">{product.url}</span>
+                </div>
+                <div className="aspect-[16/10] overflow-hidden">
+                  <Image
+                    src={`/captures/${product.capture}-${locale}.webp`}
+                    alt={t(`work.products.${product.key}.alt`)}
+                    width={1600}
+                    height={1000}
+                    sizes="(min-width: 1024px) 46vw, 84vw"
+                    className="size-full object-cover object-top transition-transform duration-[1400ms] ease-[var(--ease-expo-out)] group-hover/work:scale-[1.03]"
+                  />
+                </div>
+              </div>
+              <div className="flex items-start justify-between gap-6">
+                <div className="flex flex-col gap-1.5">
+                  <p className="font-mono text-[11px] tracking-[0.18em] text-primary-on-inverse uppercase">
+                    {tSolutions(`pillars.${product.pillar}.title`)}
+                  </p>
+                  <h3 id={`work-${product.key}`} className="font-heading text-heading-lg font-semibold">
+                    {t(`work.products.${product.key}.title`)}
+                  </h3>
+                  <p className="max-w-md text-sm text-inverse-muted-foreground">{t(`work.products.${product.key}.text`)}</p>
+                  <p className="font-mono text-[11px] text-inverse-muted-foreground">{t("work.demo")}</p>
+                </div>
+                <Link
+                  href={product.link}
+                  aria-label={t("night.gallery.openLabel", { product: t(`work.products.${product.key}.title`) })}
+                  className="grid size-12 shrink-0 place-items-center rounded-full border border-white/15 transition-[background-color,border-color,transform] duration-500 hover:rotate-45 hover:border-primary hover:bg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                >
+                  <ArrowUpRight aria-hidden="true" className="size-5" />
+                </Link>
+              </div>
+            </article>
+          ))}
+        </HorizontalGallery>
+      </section>
+
+      {/* 7. Method: four steps, a line drawn by the scroll. */}
+      <section aria-labelledby="home-method" className="border-t border-white/10 py-section">
+        <Container>
+          <div className="grid gap-6 lg:grid-cols-[5fr_7fr] lg:items-end">
+            <div className="flex flex-col gap-4">
+              <Eyebrow index="05">{t("approach.eyebrow")}</Eyebrow>
+              <RevealTitle id="home-method" className="text-display-md font-bold sm:text-display-lg" segments={[{ text: t("approach.title") }]} />
+            </div>
+            <p className="max-w-xl text-inverse-muted-foreground lg:justify-self-end">{t("approach.lead")}</p>
+          </div>
+          <Scrub end={0.4} className="relative mt-16">
+            <span aria-hidden="true" className="absolute inset-x-0 top-5 hidden h-px bg-inverse-border lg:block">
+              <span className="method-line absolute inset-0 origin-left bg-primary" />
+            </span>
+            <ol className="relative grid list-none gap-10 p-0 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+              {METHOD.map((key, index) => (
+                <li key={key}>
+                  <Reveal step={index} className="flex flex-col gap-3">
+                    <span
+                      aria-hidden="true"
+                      className="grid size-10 place-items-center rounded-full border border-white/15 bg-inverse-deep font-mono text-xs text-primary-on-inverse"
+                    >
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <h3 className="mt-2 font-heading text-heading-md font-semibold">{t(`approach.${key}.title`)}</h3>
+                    <p className="text-sm text-inverse-muted-foreground">{t(`approach.${key}.text`)}</p>
+                    <p className="font-mono text-[11px] text-inverse-muted-foreground">{t(`approach.${key}.deliverable`)}</p>
+                  </Reveal>
+                </li>
+              ))}
+            </ol>
+          </Scrub>
+        </Container>
+      </section>
+
+      {/* 8. AI diagnostic: the public interactive experience. */}
+      <section aria-labelledby="home-diagnostic" className="pb-section">
+        <Container>
+          <Reveal variant="clip">
+            <div className="relative grid items-center gap-10 overflow-hidden rounded-[clamp(1.5rem,3vw,2.5rem)] border border-white/10 bg-inverse-elevated p-6 sm:p-10 lg:grid-cols-[7fr_5fr] lg:p-14">
+              <div aria-hidden="true" className="pointer-events-none absolute -top-24 -left-24 size-80 rounded-full bg-primary/20 blur-3xl" />
+              <div className="relative flex flex-col items-start gap-5">
+                <Eyebrow index="06">{t("diagnostic.eyebrow")}</Eyebrow>
+                <RevealTitle id="home-diagnostic" className="text-display-md font-semibold sm:text-display-lg" segments={[{ text: t("diagnostic.title") }]} />
+                <p className="text-body-lg text-inverse-muted-foreground">{t("diagnostic.text")}</p>
+                <ul aria-label={t("diagnostic.axesLabel")} className="flex list-none flex-wrap gap-2 p-0">
+                  {AXES.map((axis) => (
+                    <li key={axis} className="rounded-full border border-white/15 px-3 py-1 text-sm text-inverse-foreground">
+                      {t(`diagnostic.axes.${axis}`)}
+                    </li>
+                  ))}
+                </ul>
+                <Button asChild size="lg" className="mt-2 rounded-full">
+                  <Link href="/diagnostic">
+                    {t("diagnostic.cta")}
+                    <ArrowRight aria-hidden="true" />
+                  </Link>
+                </Button>
+              </div>
+              <figure className="relative flex flex-col items-center gap-3">
+                <RadarChart
+                  axes={AXES.map((axis, index) => ({
+                    id: axis,
+                    label: t(`diagnostic.axes.${axis}`),
+                    score: EXAMPLE_SCORES[index] ?? 0,
+                  }))}
+                />
+                <figcaption className="text-center text-sm text-inverse-muted-foreground">{t("diagnostic.example")}</figcaption>
+              </figure>
             </div>
           </Reveal>
-        </div>
-      </Section>
+        </Container>
+      </section>
 
       <Suspense fallback={null}>
         <LatestInsights locale={locale} />
       </Suspense>
 
-      {/* 8. Contact: two routes (the footer does not repeat them on this page). */}
-      <Section variant="inverse" data-contact-panel="" aria-labelledby="home-contact">
-        <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-16">
-          <div className="flex flex-col gap-5">
-            <Eyebrow index="06">{t("contact.eyebrow")}</Eyebrow>
+      {/* 9. Contact: a large closing call (the footer does not repeat its routes on this page). */}
+      <section data-contact-panel="" aria-labelledby="home-contact" className="relative overflow-hidden border-t border-white/10 py-section">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-40 -bottom-40 size-[36rem] rounded-full bg-primary/15 blur-3xl" />
+        <Container className="relative grid gap-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+          <div className="flex flex-col gap-6">
+            <Eyebrow index="07">{t("contact.eyebrow")}</Eyebrow>
             <RevealTitle
               id="home-contact"
-              className="text-display-md font-semibold sm:text-display-lg"
-              segments={[{ text: t("contact.title") }]}
+              className="font-heading text-[clamp(2.75rem,1.2rem+5vw,6rem)] leading-[1] font-bold tracking-tight"
+              segments={[
+                { text: t("night.contact.before") },
+                { text: t("night.contact.accent"), accent: true },
+                { text: t("night.contact.after") },
+              ]}
             />
-            <p className="text-body-lg text-inverse-muted-foreground">{t("contact.text")}</p>
-          </div>
-          <div className="flex flex-col gap-5">
-            <div className="grid gap-bento sm:grid-cols-2">
+            <p className="max-w-xl text-body-lg text-inverse-muted-foreground">{t("night.contact.text")}</p>
+            <div className="grid max-w-3xl gap-bento sm:grid-cols-2">
               <ContactRoute routeKey="contact" href="/contact" />
               <ContactRoute routeKey="diagnostic" href="/diagnostic" />
             </div>
@@ -398,19 +565,24 @@ export default async function Home({ params }: Props) {
               </Button>
             </p>
           </div>
-        </div>
-      </Section>
-    </>
+          <Magnetic strength={0.35} className="justify-self-start lg:justify-self-end">
+            <Link
+              href="/contact"
+              className="group/start relative grid size-40 place-items-center rounded-full bg-primary text-center font-heading text-lg font-semibold text-primary-foreground transition-transform duration-500 ease-[var(--ease-expo-out)] hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-on-inverse sm:size-52"
+            >
+              <span className="flex flex-col items-center gap-2 px-6">
+                <ArrowUpRight aria-hidden="true" className="size-6 transition-transform duration-500 ease-[var(--ease-expo-out)] group-hover/start:rotate-45" />
+                {t("studio.primaryCta")}
+              </span>
+            </Link>
+          </Magnetic>
+        </Container>
+      </section>
+    </div>
   );
 }
 
-async function ContactRoute({
-  routeKey,
-  href,
-}: {
-  routeKey: "contact" | "diagnostic";
-  href: "/contact" | "/diagnostic";
-}) {
+async function ContactRoute({ routeKey, href }: { routeKey: "contact" | "diagnostic"; href: "/contact" | "/diagnostic" }) {
   const t = await getTranslations("Footer");
   return (
     <RouteCard
@@ -427,12 +599,9 @@ async function LatestInsights({ locale }: { locale: Locale }) {
   await connection();
   const articles = await getContentList("article", locale);
   if (articles.length < 2) return null;
-  const [t, format] = await Promise.all([
-    getTranslations({ locale, namespace: "Home" }),
-    getFormatter({ locale }),
-  ]);
+  const [t, format] = await Promise.all([getTranslations({ locale, namespace: "Home" }), getFormatter({ locale })]);
   return (
-    <Section aria-labelledby="home-insights" rule>
+    <Section aria-labelledby="home-insights" rule className="bg-transparent">
       <SectionHeading
         id="home-insights"
         eyebrow={t("insights.eyebrow")}
@@ -452,9 +621,7 @@ async function LatestInsights({ locale }: { locale: Locale }) {
           title: item.title,
           summary: item.summary,
           cover: item.cover,
-          meta: item.published_at
-            ? format.dateTime(new Date(item.published_at), { dateStyle: "long" })
-            : undefined,
+          meta: item.published_at ? format.dateTime(new Date(item.published_at), { dateStyle: "long" }) : undefined,
           href: { pathname: "/insights/[slug]", params: { slug: item.slug } },
         }))}
       />
