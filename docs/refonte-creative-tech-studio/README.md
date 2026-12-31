@@ -13,6 +13,8 @@ développement (phase D) attend votre validation.
 | [06 — Architecture technique](06-architecture-technique.md) | Arborescence, animations, accessibilité, budget de performance, SEO, tests |
 | [07 — Plan d'implémentation](07-plan-implementation.md) | 8 lots, environ 11,5 jours, points de validation |
 | [08 — Critères de recette](08-criteres-recette.md) | Critères vérifiables : fonctionnel, WCAG 2.2 AA, responsive, performance, SEO |
+| [09 — Studio de développeurs](09-studio-developpeurs.md) | Offre en trois piliers, page d'accueil studio, footer et système de mouvement (ADR-0020) |
+| [10 — Studio de nuit](10-studio-nuit.md) | Page d'accueil sombre : message sur les trois piliers, héros 3D, scènes animées, galerie horizontale (ADR-0021) |
 
 ## Prototype visuel
 

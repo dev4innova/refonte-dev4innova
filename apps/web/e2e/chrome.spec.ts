@@ -79,7 +79,7 @@ test("a page ending with a call to action does not repeat the footer routes", as
 
 test("the homepage ends with its contact panel, not repeated in the footer", async ({ page }) => {
   await page.goto("/fr");
-  const panel = page.getByRole("region", { name: "Un projet d'intelligence artificielle ?" });
+  const panel = page.getByRole("region", { name: "Parlons de votre projet." });
   await expect(panel.getByRole("link", { name: "Parler de votre projet" })).toBeVisible();
   await expect(panel.getByRole("link", { name: "Demander un devis" })).toHaveAttribute("href", "/fr/devis");
   await expect(page.getByRole("contentinfo").getByRole("heading", { name: "Un projet, une question ?" })).toBeHidden();

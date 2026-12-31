@@ -601,3 +601,299 @@ html.lenis body {
     }
   }
 }
+
+/* ==== Night studio homepage (doc 10, ADR-0021) ========================================== */
+
+/* 3D hero: the canvas fades in on its first frame (HeroCanvas sets data-ready). */
+.hero-canvas {
+  opacity: 0;
+  transition: opacity 1.6s var(--ease-expo-out);
+}
+
+.hero-canvas[data-ready] {
+  opacity: 1;
+}
+
+/* Track of a horizontal gallery, aligned on the site container. */
+.gallery-track {
+  padding-inline: max(var(--layout-gutter), calc((100vw - var(--layout-max-width)) / 2 + var(--layout-gutter)));
+}
+
+/* Statement lit word by word: --scrub (0 to 1) runs over the words; each one goes from steel
+ * to ivory, both readable on graphite (5.57:1 and more). Without --scrub: all lit. */
+.scroll-words .sw {
+  --lit: clamp(0, calc(var(--scrub, 1) * var(--n) * 1.25 - var(--i)), 1);
+  color: color-mix(in oklab, var(--inverse-foreground) calc(var(--lit) * 100%), var(--inverse-muted-foreground));
+}
+
+.scroll-words .sw.accent-serif {
+  color: color-mix(in oklab, var(--primary-on-inverse) calc(var(--lit) * 100%), var(--inverse-muted-foreground));
+}
+
+/* Hero scroll cue: a dash running down a line. */
+.scroll-cue {
+  animation: scroll-cue 2.4s var(--ease-expo-in-out) infinite;
+}
+
+@keyframes scroll-cue {
+  0% {
+    transform: translate3d(0, -100%, 0);
+  }
+  60%,
+  100% {
+    transform: translate3d(0, 250%, 0);
+  }
+}
+
+/* Offer stage: the current scene comes forward, the others step back (only transform and
+ * opacity; hidden scenes are also out of the accessibility tree via SceneFrame). */
+.stage-scene {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 2.5rem, 0) scale(0.96);
+  transition:
+    opacity 0.6s var(--ease-expo-out),
+    transform 1s var(--ease-expo-out),
+    visibility 0s linear 0.6s;
+}
+
+.stage-scene[data-current] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0.15s, 0.15s, 0s;
+}
+
+/* Motion-design scenes (SceneClock): cues hidden until their time, then animated in. Only
+ * once the clock runs ([data-clock]): without JavaScript or under reduced motion every cue
+ * shows its final state. */
+.scene svg [data-at],
+.scene svg [data-fx] {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+[data-clock] [data-at] {
+  transition:
+    opacity 0.5s var(--ease-expo-out),
+    transform 0.8s var(--ease-expo-out),
+    clip-path var(--dur, 0.9s) steps(32, end),
+    stroke-dashoffset var(--dur, 1.1s) var(--ease-expo-out);
+}
+
+[data-clock] [data-at]:not([data-on]) {
+  opacity: 0;
+  transform: translate3d(0, 0.5rem, 0);
+  transition-duration: 0.35s;
+}
+
+[data-clock] [data-fx="grow-x"]:not([data-on]) {
+  opacity: 1;
+  transform: scaleX(0);
+}
+
+[data-clock] [data-fx="grow-y"]:not([data-on]) {
+  opacity: 1;
+  transform: scaleY(0);
+}
+
+[data-clock] [data-fx="pop"]:not([data-on]) {
+  transform: scale(0.6);
+}
+
+[data-clock] [data-fx="type"]:not([data-on]) {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 100% 0 0);
+}
+
+[data-clock] [data-fx="type"][data-on] {
+  clip-path: inset(0 0 0 0);
+}
+
+[data-fx="draw"] {
+  stroke-dasharray: 1;
+}
+
+[data-clock] [data-fx="draw"]:not([data-on]) {
+  opacity: 1;
+  transform: none;
+  stroke-dashoffset: 1;
+}
+
+[data-clock] [data-fx="draw"][data-on] {
+  stroke-dashoffset: 0;
+}
+
+/* Scene drawing roles (SVG), colors from the tokens. */
+.scene-wire {
+  stroke: var(--inverse-border);
+  stroke-width: 1.5;
+}
+
+.scene-packet {
+  stroke: var(--primary-on-inverse);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 7 100;
+  stroke-dashoffset: 7;
+  opacity: 0;
+}
+
+[data-playing] .scene-packet {
+  animation: scene-packet 4.5s var(--ease-expo-in-out) var(--d, 0s) infinite;
+}
+
+@keyframes scene-packet {
+  0% {
+    stroke-dashoffset: 7;
+    opacity: 1;
+  }
+  45% {
+    stroke-dashoffset: -100;
+    opacity: 1;
+  }
+  46%,
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+}
+
+.scene-node {
+  fill: var(--inverse-deep);
+  stroke: var(--inverse-border);
+}
+
+.scene-dot {
+  fill: var(--primary-on-inverse);
+}
+
+.scene-core {
+  fill: var(--primary);
+}
+
+.scene-ring {
+  stroke: var(--primary-on-inverse);
+  stroke-width: 1.2;
+  opacity: 0;
+}
+
+[data-playing] .scene-pulse {
+  animation: scene-pulse 2.4s var(--ease-expo-out) infinite;
+}
+
+@keyframes scene-pulse {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.75);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
+.scene-label {
+  fill: var(--inverse-foreground);
+  font-family: var(--font-family-mono);
+  font-size: 11px;
+}
+
+.scene-label-strong {
+  fill: var(--primary-foreground);
+  font-weight: 600;
+}
+
+.scene-check {
+  stroke: var(--primary-on-inverse);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.scene-track {
+  stroke: var(--inverse-border);
+  stroke-width: 8;
+}
+
+.scene-progress {
+  stroke: var(--primary);
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+
+.scene-scan {
+  background: linear-gradient(to bottom, transparent, color-mix(in oklab, var(--primary) 22%, transparent), transparent);
+  opacity: 0;
+}
+
+[data-playing] .scene-scan {
+  animation: scene-scan 3s var(--ease-expo-in-out) 2.8s infinite;
+}
+
+@keyframes scene-scan {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -100%, 0);
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 900%, 0);
+  }
+}
+
+[data-playing] .scene-caret {
+  animation: illu-blink 1s steps(1, end) infinite;
+}
+
+/* Pillar index of the hero: a red line draws under the hovered pillar. */
+.pillar-index-line {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s var(--ease-expo-out);
+}
+
+.group\/index:hover .pillar-index-line,
+.group\/index:focus-visible .pillar-index-line {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-canvas {
+    transition: none;
+  }
+
+  .scroll-cue,
+  [data-playing] .scene-packet,
+  [data-playing] .scene-pulse,
+  [data-playing] .scene-scan,
+  [data-playing] .scene-caret {
+    animation: none;
+  }
+
+  .stage-scene,
+  .pillar-index-line {
+    transition: none;
+  }
+}
+
+/* Hero backdrop: a fine engineering grid fading out from the centre. */
+.hero-grid {
+  background-image:
+    linear-gradient(to right, var(--hairline-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--hairline-color) 1px, transparent 1px);
+  background-size: 4.5rem 4.5rem;
+  mask-image: radial-gradient(ellipse 70% 60% at 60% 45%, #000 20%, transparent 75%);
+}
+
+/* Method: the line between the steps is drawn by the scroll (--scrub, 1 without it). */
+.method-line {
+  transform: scaleX(var(--scrub, 1));
+}
