@@ -85,3 +85,31 @@ bouclent tant qu'elles sont visibles, sans bouton pause, conformément à la dé
 | Performance | three.js est chargé après l'interactivité ; rendu suspendu hors écran et onglet masqué ; moins de points sur mobile et sur les appareils modestes |
 
 ![Mobile, 390 px](captures/nuit/mobile-390.webp)
+
+## 6. Pages intérieures (31/12/2026)
+
+La direction s'étend à tout le site public :
+- Solutions et fiches offre ;
+- Services, Portfolio, Innovation Lab, Insights, À propos ;
+- Academy : catalogue, cours, vérification de certificat ;
+- Contact, Devis, Diagnostic IA et ses résultats ;
+- pages légales et page 404.
+
+L'espace client, le back-office et l'authentification gardent leur thème : ce sont des écrans de
+travail denses, déjà traités à part (connexion et inscription en deux colonnes sombres).
+
+- **Un seul point d'application** : les pages publiques sont regroupées dans le groupe de routes
+  `app/[locale]/(marketing)`, sans effet sur les URL. Son `layout.tsx` les enveloppe dans
+  `NightPage` (`components/layout/night-page.tsx`). Une nouvelle page publique est sombre sans
+  rien ajouter. La page 404, hors du groupe, utilise directement `NightPage`.
+- **Jetons** : `.theme-night` (`src/styles/tokens.css`) reprend la portée sombre et l'ajuste
+  pour une page entière :
+  - fond graphite le plus profond, surfaces un cran plus claires ;
+  - teinte « glacier » remplacée par du graphite ;
+  - couleurs d'état éclaircies : erreur `red-300`, succès `green-300`, avertissement `amber-300`.
+
+  Les contrastes sont vérifiés par `tokens.test.ts`, bloc « night scope ».
+- **En-têtes de page** (`PageHeader`) : la grille d'ingénieur et le halo rouge du héros, un
+  point « en direct » devant le surtitre, l'illustration dans un bloc sombre cerné.
+
+![Solutions, 1 280 px](captures/nuit/solutions-1280.webp)

@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 
-import { type DiagnosticError, unlockDiagnostic } from "@/app/[locale]/diagnostic/actions";
+import { type DiagnosticError, unlockDiagnostic } from "@/app/[locale]/(marketing)/diagnostic/actions";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { FormField } from "@/components/ui/form-field";

@@ -155,7 +155,7 @@ export default async function Home({ params }: Props) {
   };
 
   return (
-    <div data-header-overlay="" data-variant="inverse" className="theme-inverse relative isolate bg-inverse-deep text-inverse-foreground">
+    <>
       <script
         type="application/ld+json"
         // JSON built from our own constants and messages: no user input.
@@ -578,7 +578,7 @@ export default async function Home({ params }: Props) {
           </Magnetic>
         </Container>
       </section>
-    </div>
+    </>
   );
 }
 
