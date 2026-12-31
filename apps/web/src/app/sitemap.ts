@@ -17,12 +17,8 @@ type Entry = { href: (locale: Locale) => Href; priority: number; lastModified?: 
 const STATIC_PAGES: Entry[] = [
   ["/", 1],
   ["/solutions", 0.9],
-  ["/services", 0.9],
   ["/about", 0.7],
-  ["/innovation-lab", 0.7],
-  ["/academy", 0.7],
-  ["/portfolio", 0.6],
-  ["/insights", 0.6],
+  ["/academy", 0.8],
   ["/contact", 0.8],
   ["/quote", 0.7],
   ["/diagnostic", 0.8],

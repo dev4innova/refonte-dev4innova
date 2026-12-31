@@ -15,6 +15,7 @@ développement (phase D) attend votre validation.
 | [08 — Critères de recette](08-criteres-recette.md) | Critères vérifiables : fonctionnel, WCAG 2.2 AA, responsive, performance, SEO |
 | [09 — Studio de développeurs](09-studio-developpeurs.md) | Offre en trois piliers, page d'accueil studio, footer et système de mouvement (ADR-0020) |
 | [10 — Studio de nuit](10-studio-nuit.md) | Page d'accueil sombre : message sur les trois piliers, héros 3D, scènes animées, galerie horizontale (ADR-0021) |
+| [11 — Studio clair](11-studio-clair.md) | Site public clair par défaut avec bouton sombre, nouvelle typographie, surfaces dégradées, navigation recentrée sur les trois piliers (ADR-0022) |
 
 ## Prototype visuel
 

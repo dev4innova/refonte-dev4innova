@@ -29,3 +29,4 @@ Statuts : **Proposé** → **Accepté** (validé par le responsable du projet) �
 | [0019](0019-self-reliant-platform.md) | Plateforme autonome : comptes intégrés, Railway Buckets, sans Sentry ni paiement en ligne | Proposé |
 | [0020](0020-motion-system.md) | Système de mouvement : scroll fluide Lenis et primitives maison | Proposé |
 | [0021](0021-3d-hero-and-motion-scenes.md) | Héros 3D avec three.js et scènes animées maison (sans Remotion) | Proposé |
+| [0022](0022-light-default-theme-switch.md) | Site public clair par défaut, thème sombre au choix du visiteur | Proposé |

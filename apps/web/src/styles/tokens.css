@@ -28,6 +28,7 @@
 
   --d4i-white: #ffffff;
   --d4i-ivory: #f7f7f5; /* light background */
+  --d4i-steel-50: #f5f5f7; /* quiet surface: alternate sections, wells */
   --d4i-steel-100: #ececef;
   --d4i-steel-200: #e2e3e7; /* hairlines, muted surfaces */
   --d4i-steel-300: #c4c6ce;
@@ -45,7 +46,7 @@
   --d4i-amber-300: #f2bd4b; /* warning on graphite */
 
   /* ---- Semantic colors (light theme, shadcn naming) --------------------- */
-  --background: var(--d4i-ivory);
+  --background: var(--d4i-white);
   --foreground: var(--d4i-graphite-900);
   --card: var(--d4i-white);
   --card-foreground: var(--d4i-graphite-900);
@@ -59,7 +60,7 @@
   --secondary: var(--d4i-graphite-900);
   --secondary-hover: var(--d4i-graphite-700);
   --secondary-foreground: var(--d4i-white);
-  --muted: var(--d4i-steel-200);
+  --muted: var(--d4i-steel-50);
   --muted-foreground: var(--d4i-steel-600);
   --accent: var(--d4i-red-50);
   --accent-foreground: var(--d4i-red-700);
@@ -72,8 +73,8 @@
   --ring: var(--d4i-red-600);
 
   /* Cool tint (Solutions, Academy): text stays graphite. */
-  --tint: var(--d4i-glacier-100);
-  --tint-subtle: var(--d4i-glacier-50);
+  --tint: var(--d4i-glacier-50);
+  --tint-subtle: var(--d4i-steel-50);
   --tint-foreground: var(--d4i-graphite-900);
 
   /* Dark sections (hero, footer): graphite surface inside the light theme. */
@@ -86,10 +87,9 @@
   --primary-on-inverse: var(--d4i-red-400);
 
   /* ---- Typography ------------------------------------------------------- */
-  /* --font-inter and --font-space-grotesk are injected by next/font (src/lib/fonts.ts). */
+  /* --font-inter and --font-geist are injected by next/font (src/lib/fonts.ts). */
   --font-family-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-family-heading: var(--font-space-grotesk), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-family-serif: var(--font-instrument-serif), Georgia, ui-serif, serif;
+  --font-family-heading: var(--font-geist), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-family-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* ---- Layout spacing (fluid) ------------------------------------------- */
@@ -98,16 +98,16 @@
   --layout-section-y-tight: clamp(3rem, 2rem + 4vw, 6rem);
   --layout-max-width: 80rem;
   --layout-bento-gap: clamp(0.75rem, 0.5rem + 1vw, 1.25rem);
-  --header-height: 4rem;
+  --header-height: 4.5rem; /* floating header: 3.5rem bar + 1rem margin */
 
   /* ---- Radii, lines and shadows ----------------------------------------- */
   --radius: 0.75rem;
   --radius-frame-size: 1.25rem; /* Bento cells, product frames */
   --hairline-color: rgb(139 141 152 / 0.22); /* steel 22 %: grid lines, separators */
   --shadow-color: 240 6% 8%;
-  --elevation-1: 0 1px 2px hsl(var(--shadow-color) / 0.06), 0 1px 3px hsl(var(--shadow-color) / 0.08);
-  --elevation-2: 0 4px 8px -2px hsl(var(--shadow-color) / 0.08), 0 12px 24px -6px hsl(var(--shadow-color) / 0.12);
-  --elevation-frame: 0 24px 60px -24px hsl(var(--shadow-color) / 0.35);
+  --elevation-1: 0 1px 2px hsl(var(--shadow-color) / 0.04), 0 2px 6px -1px hsl(var(--shadow-color) / 0.06);
+  --elevation-2: 0 2px 4px -1px hsl(var(--shadow-color) / 0.04), 0 18px 40px -12px hsl(var(--shadow-color) / 0.14);
+  --elevation-frame: 0 40px 80px -32px hsl(var(--shadow-color) / 0.28), 0 12px 24px -12px hsl(var(--shadow-color) / 0.12);
 
   /* ---- Motion ----------------------------------------------------------- */
   --motion-duration-fast: 150ms;
@@ -155,12 +155,14 @@
  */
 /* Header of a dark-hero page: graphite, nearly opaque, so that it stays graphite over the
  * ivory page background (it sits above the hero, not over it). */
-body:has([data-header-overlay]) [data-slot="site-header"] {
+body:has([data-header-overlay]) [data-slot="header-bar"] {
   background-color: rgb(20 20 23 / 0.94);
 }
 
 .theme-inverse,
-.theme-night,
+:root[data-theme="dark"] .theme-site,
+:root[data-theme="dark"] body:has([data-slot="site-page"]) [data-slot="site-header"],
+:root[data-theme="dark"] body:has([data-slot="site-page"]) [data-slot="site-footer"],
 body:has([data-header-overlay]) [data-slot="site-header"] {
   --background: var(--d4i-graphite-900);
   --foreground: var(--d4i-ivory);
@@ -193,15 +195,17 @@ body:has([data-header-overlay]) [data-slot="site-header"] {
 }
 
 /*
- * Night pages (public site, doc 10, NightPage): the dark scope above, on the deepest graphite,
- * with elevated surfaces one step lighter and status colors light enough for graphite.
- * Contrast ratios are checked by src/styles/tokens.test.ts.
+ * Dark theme of the public site (doc 11): chosen by the visitor (ThemeToggle sets
+ * <html data-theme="dark">) and applied inside SitePage only. The dark scope above, on the
+ * deepest graphite, with elevated surfaces one step lighter and status colors light enough for
+ * graphite. Contrast ratios are checked by src/styles/tokens.test.ts.
  */
-.theme-night {
+:root[data-theme="dark"] body:has([data-slot="site-page"]) [data-slot="site-footer"],
+:root[data-theme="dark"] .theme-site {
   --background: var(--d4i-graphite-950);
   --card: var(--d4i-graphite-900);
   --popover: var(--d4i-graphite-800);
-  --muted: var(--d4i-graphite-800);
+  --muted: var(--d4i-graphite-900);
   --accent: var(--d4i-graphite-800);
   --destructive: var(--d4i-red-300);
   --destructive-foreground: var(--d4i-graphite-950);

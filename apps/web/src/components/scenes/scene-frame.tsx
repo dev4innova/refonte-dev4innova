@@ -23,7 +23,7 @@ export function SceneFrame({ title, badge, className, children }: SceneFrameProp
       aria-hidden="true"
       data-slot="scene"
       className={cn(
-        "scene relative flex w-full min-w-0 flex-col overflow-hidden rounded-[1.25rem] border border-white/10 bg-inverse-elevated/80 shadow-2xl backdrop-blur",
+        "scene relative flex w-full min-w-0 flex-col overflow-hidden rounded-[1.25rem] border border-white/10 bg-inverse-elevated shadow-frame",
         className,
       )}
     >

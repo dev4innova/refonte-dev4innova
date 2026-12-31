@@ -15,7 +15,6 @@
     "solutions": "Solutions",
     "services": "Services",
     "portfolio": "Portfolio",
-    "innovationLab": "Innovation Lab",
     "academy": "Academy",
     "insights": "Insights",
     "about": "À propos",
@@ -34,7 +33,6 @@
   "Footer": {
     "landmark": "Plan du site",
     "offer": "Offre",
-    "innovation": "Innovation",
     "company": "Entreprise",
     "legalNotice": "Mentions légales",
     "privacy": "Confidentialité",
@@ -696,51 +694,6 @@
     },
     "ctaTitle": "Travaillons ensemble",
     "ctaText": "Présentez-nous votre projet : nous vous répondons avec une première analyse."
-  },
-  "InnovationLab": {
-    "metaTitle": "Innovation Lab",
-    "metaDescription": "L'Innovation Lab DEV4INNOVA explore les technologies d'IA émergentes et les transforme en prototypes concrets.",
-    "eyebrow": "Innovation Lab",
-    "title": "Explorer aujourd'hui l'IA de demain",
-    "titleAccent": "l'IA de demain",
-    "lead": "Notre laboratoire teste les technologies émergentes et les confronte à des cas d'usage réels, pour vous permettre d'innover sans prendre de risques inutiles.",
-    "explore": {
-      "title": "Ce que nous explorons",
-      "agents": {
-        "title": "Agents autonomes",
-        "text": "Des IA capables de planifier et d'enchaîner des actions dans vos outils, sous contrôle humain."
-      },
-      "multimodal": {
-        "title": "IA multimodale",
-        "text": "Comprendre et produire à la fois du texte, des images, de l'audio et des documents."
-      },
-      "sovereign": {
-        "title": "Modèles maîtrisés",
-        "text": "Des modèles hébergés en Europe ou dans votre infrastructure pour les données sensibles."
-      }
-    },
-    "program": {
-      "title": "Un programme de prototypage",
-      "lead": "En quelques semaines, passez d'une idée à un prototype testé par vos utilisateurs.",
-      "frame": {
-        "title": "Cadrage",
-        "text": "Nous définissons ensemble la question à résoudre et les critères de succès."
-      },
-      "build": {
-        "title": "Prototype",
-        "text": "Nous construisons une première version fonctionnelle avec vos données."
-      },
-      "test": {
-        "title": "Test",
-        "text": "Vos utilisateurs l'éprouvent ; nous mesurons les résultats."
-      },
-      "decide": {
-        "title": "Décision",
-        "text": "Vous disposez des éléments pour décider d'industrialiser, d'ajuster ou d'arrêter."
-      }
-    },
-    "ctaTitle": "Une idée à tester ?",
-    "ctaText": "Proposez-nous votre sujet d'exploration."
   },
   "AcademyPage": {
     "metaTitle": "Academy",
@@ -2650,5 +2603,8 @@
       "academy": "FORMATIONS",
       "ai": "OUTILS IA"
     }
+  },
+  "Theme": {
+    "dark": "Thème sombre"
   }
 }

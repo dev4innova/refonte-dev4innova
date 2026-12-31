@@ -32,12 +32,16 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // The five former solutions became offerings of the three pillars (20/12/2026): keep their
   // links and search ranking with permanent redirects.
+  // The Innovation Lab left the offer (31/12/2026, doc 11): its address leads to the solutions.
   async redirects() {
-    return Object.entries(LEGACY_SOLUTION_REDIRECTS).map(([from, to]) => ({
-      source: `/:locale(fr|en)/solutions/${from}`,
-      destination: `/:locale/solutions/${to}`,
-      permanent: true,
-    }));
+    return [
+      ...Object.entries(LEGACY_SOLUTION_REDIRECTS).map(([from, to]) => ({
+        source: `/:locale(fr|en)/solutions/${from}`,
+        destination: `/:locale/solutions/${to}`,
+        permanent: true,
+      })),
+      { source: "/:locale(fr|en)/innovation-lab", destination: "/:locale/solutions", permanent: true },
+    ];
   },
   async headers() {
     return [{ source: "/:path*", headers: SECURITY_HEADERS }];

@@ -15,7 +15,6 @@
     "solutions": "Solutions",
     "services": "Services",
     "portfolio": "Portfolio",
-    "innovationLab": "Innovation Lab",
     "academy": "Academy",
     "insights": "Insights",
     "about": "About",
@@ -34,7 +33,6 @@
   "Footer": {
     "landmark": "Site map",
     "offer": "Offer",
-    "innovation": "Innovation",
     "company": "Company",
     "legalNotice": "Legal notice",
     "privacy": "Privacy",
@@ -696,51 +694,6 @@
     },
     "ctaTitle": "Let's work together",
     "ctaText": "Tell us about your project: we will reply with an initial analysis."
-  },
-  "InnovationLab": {
-    "metaTitle": "Innovation Lab",
-    "metaDescription": "The DEV4INNOVA Innovation Lab explores emerging AI technologies and turns them into concrete prototypes.",
-    "eyebrow": "Innovation Lab",
-    "title": "Exploring tomorrow's AI today",
-    "titleAccent": "tomorrow's AI",
-    "lead": "Our lab tests emerging technologies against real use cases, so you can innovate without taking unnecessary risks.",
-    "explore": {
-      "title": "What we explore",
-      "agents": {
-        "title": "Autonomous agents",
-        "text": "AI that plans and chains actions in your tools, under human control."
-      },
-      "multimodal": {
-        "title": "Multimodal AI",
-        "text": "Understanding and producing text, images, audio and documents together."
-      },
-      "sovereign": {
-        "title": "Controlled models",
-        "text": "Models hosted in Europe or in your own infrastructure for sensitive data."
-      }
-    },
-    "program": {
-      "title": "A prototyping program",
-      "lead": "In a few weeks, go from an idea to a prototype tested by your users.",
-      "frame": {
-        "title": "Framing",
-        "text": "Together we define the question to answer and the success criteria."
-      },
-      "build": {
-        "title": "Prototype",
-        "text": "We build a first working version with your data."
-      },
-      "test": {
-        "title": "Test",
-        "text": "Your users try it; we measure the results."
-      },
-      "decide": {
-        "title": "Decision",
-        "text": "You have what you need to industrialize, adjust or stop."
-      }
-    },
-    "ctaTitle": "An idea to test?",
-    "ctaText": "Suggest a topic for us to explore."
   },
   "AcademyPage": {
     "metaTitle": "Academy",
@@ -2650,5 +2603,8 @@
       "academy": "COURSES",
       "ai": "AI TOOLS"
     }
+  },
+  "Theme": {
+    "dark": "Dark theme"
   }
 }

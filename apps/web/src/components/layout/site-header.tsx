@@ -19,53 +19,85 @@ export type SiteHeaderProps = {
   localeSwitcher?: React.ReactNode;
   /** Link to the client area (TASK-044), shown as an icon button. */
   account?: NavItem;
+  /** Slot for the light / dark switch (public pages only, doc 11). */
+  themeToggle?: React.ReactNode;
 };
 
 /**
- * Sticky site header: logo, main navigation, call to action, burger menu below xl (1280 px:
- * the full French navigation does not fit next to the actions at 1024 px).
- * Translucent ivory by default; translucent graphite on pages whose hero is marked
- * `data-header-overlay` (CSS only, see the dark scope in src/styles/tokens.css).
+ * Sticky floating header (doc 11): a translucent rounded bar with the logo, the main navigation,
+ * the actions and a burger menu below xl. Light by default; graphite in the dark theme and on
+ * pages marked `data-header-overlay` (CSS only, see the dark scope in src/styles/tokens.css).
  */
-export function SiteHeader({ items, labels, cta, localeSwitcher, account }: SiteHeaderProps) {
+export function SiteHeader({
+  items,
+  labels,
+  cta,
+  localeSwitcher,
+  account,
+  themeToggle,
+}: SiteHeaderProps) {
   return (
-    <header
-      data-slot="site-header"
-      className="sticky top-0 z-40 border-b border-border/80 bg-background/85 backdrop-blur-md supports-[backdrop-filter]:bg-background/70"
-    >
-      <Container className="flex h-header items-center justify-between gap-2 sm:gap-4">
-        <Link
-          href="/"
-          aria-label={labels.home}
-          className="rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+    <header data-slot="site-header" className="sticky top-0 z-40 h-header pt-3">
+      <Container>
+        <div
+          data-slot="header-bar"
+          className="relative flex h-14 items-center justify-between gap-2 overflow-hidden rounded-full border border-border/80 bg-background/80 pr-2 pl-4 shadow-card backdrop-blur-xl supports-[backdrop-filter]:bg-background/65 sm:gap-4 sm:pl-5"
         >
-          <Logo responsive />
-        </Link>
+          <Link
+            href="/"
+            aria-label={labels.home}
+            className="rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+          >
+            <Logo responsive />
+          </Link>
 
-        <nav aria-label={labels.navigation} className="hidden xl:block">
-          <Suspense fallback={<NavLinksList items={items} pathname={null} />}>
-            <NavLinks items={items} />
-          </Suspense>
-        </nav>
+          <nav aria-label={labels.navigation} className="hidden xl:block">
+            <Suspense fallback={<NavLinksList items={items} pathname={null} />}>
+              <NavLinks items={items} />
+            </Suspense>
+          </nav>
 
-        <div className="flex items-center gap-2">
-          {localeSwitcher}
-          {account ? (
-            <Button asChild variant="ghost" size="icon" className="hidden sm:inline-flex">
-              <Link href={account.href} aria-label={account.label} title={account.label}>
-                <UserRound aria-hidden="true" className="size-5" />
-              </Link>
-            </Button>
-          ) : null}
-          {cta ? (
-            <Button asChild size="sm" className="hidden sm:inline-flex">
-              <Link href={cta.href}>{cta.label}</Link>
-            </Button>
-          ) : null}
-          <MobileNav items={items} labels={labels} cta={cta} account={account} />
+          <div className="flex items-center gap-1 sm:gap-2">
+            {themeToggle}
+            {localeSwitcher}
+            {account ? (
+              <Button
+                asChild
+                variant="ghost"
+                size="icon"
+                className="hidden sm:inline-flex"
+              >
+                <Link
+                  href={account.href}
+                  aria-label={account.label}
+                  title={account.label}
+                >
+                  <UserRound aria-hidden="true" className="size-5" />
+                </Link>
+              </Button>
+            ) : null}
+            {cta ? (
+              <Button
+                asChild
+                size="sm"
+                className="hidden rounded-full sm:inline-flex"
+              >
+                <Link href={cta.href}>{cta.label}</Link>
+              </Button>
+            ) : null}
+            <MobileNav
+              items={items}
+              labels={labels}
+              cta={cta}
+              account={account}
+            />
+          </div>
+          <span
+            aria-hidden="true"
+            className="scroll-progress absolute inset-x-6 bottom-0 h-px bg-primary"
+          />
         </div>
       </Container>
-      <span aria-hidden="true" className="scroll-progress absolute inset-x-0 -bottom-px h-0.5 bg-primary" />
     </header>
   );
 }

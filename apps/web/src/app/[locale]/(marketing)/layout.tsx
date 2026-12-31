@@ -1,6 +1,12 @@
-import { NightPage } from "@/components/layout/night-page";
+import { SitePage } from "@/components/layout/site-page";
+import { Spotlight } from "@/components/motion/spotlight";
 
-/** Public site (homepage and marketing pages): the dark "night studio" scope (doc 10). */
+/** Public site (homepage and marketing pages): light by default, dark on demand (doc 11). */
 export default function MarketingLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <NightPage>{children}</NightPage>;
+  return (
+    <SitePage>
+      {children}
+      <Spotlight />
+    </SitePage>
+  );
 }

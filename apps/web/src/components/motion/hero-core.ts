@@ -14,7 +14,11 @@ export type CoreOptions = {
   colors: { signal: string; light: string; steel: string };
   /** Fewer points on small screens and slow devices. */
   quality: "high" | "low";
+  /** Page theme: additive light on dark, ink-like points on light. */
+  mode: CoreMode;
 };
+
+export type CoreMode = "dark" | "light";
 
 export type CoreHandle = {
   /** Draw one frame at `time` (seconds). */
@@ -24,6 +28,8 @@ export type CoreHandle = {
   pointer: (x: number, y: number) => void;
   /** 0 = hero fully visible, 1 = hero scrolled out. */
   scroll: (progress: number) => void;
+  /** Switch theme without rebuilding the scene. */
+  theme: (mode: CoreMode, colors: CoreOptions["colors"]) => void;
   dispose: () => void;
 };
 
@@ -101,11 +107,12 @@ void main(){
 const HALO_FRAGMENT = /* glsl */ `
 uniform vec3 uSignal;
 uniform float uScroll;
+uniform float uRim;
 varying vec3 vNormal;
 varying vec3 vView;
 void main(){
   float rim = pow(1. - abs(dot(vNormal, vView)), 3.2);
-  gl_FragColor = vec4(uSignal, rim * .4 * (1. - uScroll));
+  gl_FragColor = vec4(uSignal, rim * uRim * (1. - uScroll));
 }`;
 
 /** Points evenly spread on a unit sphere (Fibonacci lattice). */
@@ -140,7 +147,9 @@ const ORBITS = [
   { rx: 2.95, rz: 2.7, tiltX: 1.72, tiltZ: 0.92, speed: 0.22, color: "steel" },
 ] as const;
 
-export function createCore({ canvas, colors, quality }: CoreOptions): CoreHandle {
+export function createCore({ canvas, colors, quality, mode }: CoreOptions): CoreHandle {
+  const blendingOf = (m: CoreMode) => (m === "dark" ? THREE.AdditiveBlending : THREE.NormalBlending);
+  const blending = blendingOf(mode);
   const renderer = new THREE.WebGLRenderer({
     canvas,
     antialias: quality === "high",
@@ -159,6 +168,9 @@ export function createCore({ canvas, colors, quality }: CoreOptions): CoreHandle
   const light = new THREE.Color(colors.light);
   const steel = new THREE.Color(colors.steel);
   const palette = { signal, light, steel };
+  /* Materials whose blending and colors follow the theme. */
+  const blended: THREE.Material[] = [];
+  const tinted: { material: { color: THREE.Color }; key: keyof typeof palette }[] = [];
 
   const group = new THREE.Group();
   scene.add(group);
@@ -187,22 +199,24 @@ export function createCore({ canvas, colors, quality }: CoreOptions): CoreHandle
     fragmentShader: CORE_FRAGMENT,
     transparent: true,
     depthWrite: false,
-    blending: THREE.AdditiveBlending,
+    blending,
   });
   group.add(new THREE.Points(coreGeometry, coreMaterial));
+  blended.push(coreMaterial);
 
   /* Halo: a rim-lit sphere behind the points. */
   const haloGeometry = new THREE.SphereGeometry(1.85, 64, 64);
-  const haloUniforms = { uSignal: { value: signal }, uScroll: { value: 0 } };
+  const haloUniforms = { uSignal: { value: signal }, uScroll: { value: 0 }, uRim: { value: mode === "dark" ? 0.4 : 0.1 } };
   const haloMaterial = new THREE.ShaderMaterial({
     uniforms: haloUniforms,
     vertexShader: HALO_VERTEX,
     fragmentShader: HALO_FRAGMENT,
     transparent: true,
     depthWrite: false,
-    blending: THREE.AdditiveBlending,
+    blending,
   });
   group.add(new THREE.Mesh(haloGeometry, haloMaterial));
+  blended.push(haloMaterial);
 
   /* Orbits and satellites. */
   const disposables: { dispose: () => void }[] = [coreGeometry, coreMaterial, haloGeometry, haloMaterial];
@@ -232,12 +246,18 @@ export function createCore({ canvas, colors, quality }: CoreOptions): CoreHandle
       transparent: true,
       opacity: 0.16,
       depthWrite: false,
-      blending: THREE.AdditiveBlending,
+      blending,
     });
     const glow = new THREE.Mesh(glowGeometry, glowMaterial);
     dot.add(glow);
 
     disposables.push(lineGeometry, lineMaterial, dotGeometry, dotMaterial, glowGeometry, glowMaterial);
+    blended.push(glowMaterial);
+    tinted.push(
+      { material: lineMaterial, key: orbit.color },
+      { material: dotMaterial, key: orbit.color },
+      { material: glowMaterial, key: orbit.color },
+    );
     return { orbit, dot, lineMaterial, baseOpacity: lineMaterial.opacity };
   });
 
@@ -263,6 +283,7 @@ export function createCore({ canvas, colors, quality }: CoreOptions): CoreHandle
   });
   const dustPoints = new THREE.Points(dustGeometry, dustMaterial);
   scene.add(dustPoints);
+  tinted.push({ material: dustMaterial, key: "steel" });
   disposables.push(dustGeometry, dustMaterial);
 
   const target = { x: 0, y: 0 };
@@ -310,6 +331,17 @@ export function createCore({ canvas, colors, quality }: CoreOptions): CoreHandle
     },
     scroll(progress) {
       scrollProgress = progress;
+    },
+    theme(nextMode, nextColors) {
+      signal.set(nextColors.signal);
+      light.set(nextColors.light);
+      steel.set(nextColors.steel);
+      for (const { material, key } of tinted) material.color.copy(palette[key]);
+      for (const material of blended) {
+        material.blending = blendingOf(nextMode);
+        material.needsUpdate = true;
+      }
+      haloUniforms.uRim.value = nextMode === "dark" ? 0.4 : 0.1;
     },
     dispose() {
       for (const item of disposables) item.dispose();

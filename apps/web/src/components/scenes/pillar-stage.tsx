@@ -62,10 +62,10 @@ export function PillarStage({ scenes, markers, className }: PillarStageProps) {
       <ol aria-hidden="true" className="mt-6 flex list-none items-center gap-3 p-0 font-mono text-xs">
         {markers.map((marker, index) => (
           <li key={marker} className="flex flex-1 items-center gap-3">
-            <span className={index === active ? "text-inverse-foreground" : "text-inverse-muted-foreground"}>
+            <span className={index === active ? "text-foreground" : "text-muted-foreground"}>
               {marker}
             </span>
-            <span className="relative h-px flex-1 overflow-hidden bg-inverse-border">
+            <span className="relative h-px flex-1 overflow-hidden bg-border">
               <span
                 className={cn(
                   "absolute inset-0 origin-left bg-primary transition-transform duration-700 ease-out-soft",

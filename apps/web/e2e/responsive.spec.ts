@@ -9,7 +9,6 @@ const PAGES = [
   "/fr/services",
   "/en/services/run-and-improve",
   "/fr/a-propos",
-  "/fr/innovation-lab",
   "/fr/academy",
   "/fr/portfolio",
   "/en/insights",

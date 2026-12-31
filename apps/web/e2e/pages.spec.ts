@@ -11,7 +11,6 @@ const PAGES: { fr: string; en: string }[] = [
   { fr: "/fr/services", en: "/en/services" },
   { fr: "/fr/services/ai-strategy", en: "/en/services/ai-strategy" },
   { fr: "/fr/a-propos", en: "/en/about" },
-  { fr: "/fr/innovation-lab", en: "/en/innovation-lab" },
   { fr: "/fr/academy", en: "/en/academy" },
   { fr: "/fr/portfolio", en: "/en/portfolio" },
   { fr: "/fr/insights", en: "/en/insights" },
@@ -97,9 +96,12 @@ test("every page has an Open Graph image of 1200 × 630", async ({ page, request
   }
 });
 
+/* Out of the navigation and the sitemap since doc 11: reachable for CMS content only. */
+const CMS_ONLY = ["/fr/services", "/fr/portfolio", "/fr/insights"];
+
 test("sitemap lists every public page in both languages", async ({ request }) => {
   const xml = await (await request.get("/sitemap.xml")).text();
-  for (const { fr, en } of PAGES) {
+  for (const { fr, en } of PAGES.filter(({ fr }) => !CMS_ONLY.includes(fr))) {
     expect(xml, fr).toContain(`${fr}</loc>`);
     expect(xml, en).toContain(`${en}</loc>`);
   }

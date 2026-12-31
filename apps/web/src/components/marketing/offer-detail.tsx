@@ -63,10 +63,8 @@ export function OfferDetail(props: OfferDetailProps) {
           </Reveal>
           <Reveal step={1} className="lg:sticky lg:top-28">
             <div
-              data-variant="inverse"
-              className="relative isolate flex flex-col gap-10 overflow-hidden rounded-[clamp(1.25rem,2vw,2rem)] bg-inverse p-6 text-inverse-foreground sm:p-10"
+              className="stage-backdrop flex flex-col gap-10 p-6 shadow-card sm:p-10"
             >
-              <div aria-hidden="true" className="pattern-blueprint absolute inset-0 -z-10 opacity-30" />
               {props.lists.map((list) => (
                 <CheckList key={list.title} title={list.title} items={list.items} />
               ))}

@@ -10,6 +10,7 @@ import { LocaleSwitcher, LocaleSwitcherView } from "@/components/layout/locale-s
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { THEME_SCRIPT, ThemeToggle } from "@/components/theme/theme-toggle";
 import { ctaNavigation, footerNavigation, legalNavigation, mainNavigation } from "@/config/navigation";
 import { routing } from "@/i18n/routing";
 import { fontVariables } from "@/lib/fonts";
@@ -43,18 +44,24 @@ export default async function LocaleLayout({ children, params }: Props) {
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
 
-  const [tNav, tFooter, tBrand, tLayout, tLocale] = await Promise.all([
+  const [tNav, tFooter, tBrand, tLayout, tLocale, tTheme] = await Promise.all([
     getTranslations("Navigation"),
     getTranslations("Footer"),
     getTranslations("Brand"),
     getTranslations("Layout"),
     getTranslations("LocaleSwitcher"),
+    getTranslations("Theme"),
   ]);
 
   const localeOptions = routing.locales.map((l) => ({ locale: l, name: tLocale(l) }));
 
   return (
-    <html lang={locale} className={fontVariables}>
+    // data-theme is set before paint by THEME_SCRIPT (visitor's stored choice).
+    <html lang={locale} className={fontVariables} suppressHydrationWarning>
+      <head>
+        {/* Our own constant: no user input. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="flex min-h-dvh flex-col">
         {/* Client components receive translated strings as props: no messages are sent to the browser. */}
         <NextIntlClientProvider messages={null}>
@@ -68,6 +75,7 @@ export default async function LocaleLayout({ children, params }: Props) {
             items={mainNavigation.map(({ href, labelKey }) => ({ href, label: tNav(labelKey) }))}
             cta={{ href: ctaNavigation.href, label: tNav(ctaNavigation.labelKey) }}
             account={{ href: "/account", label: tNav("account") }}
+            themeToggle={<ThemeToggle label={tTheme("dark")} />}
             labels={{
               navigation: tNav("landmark"),
               openMenu: tNav("openMenu"),

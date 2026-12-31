@@ -35,11 +35,8 @@ export function AsidePanel({
   return (
     <aside
       aria-labelledby={id}
-      data-variant="inverse"
-      className="relative isolate flex flex-col gap-6 overflow-hidden rounded-[clamp(1.25rem,2vw,2rem)] bg-inverse p-8 text-inverse-foreground lg:sticky lg:top-28"
+      className="stage-backdrop flex flex-col gap-6 p-8 shadow-card lg:sticky lg:top-28"
     >
-      <div aria-hidden="true" className="pattern-blueprint absolute inset-0 -z-10 opacity-30" />
-      <div aria-hidden="true" className="absolute -top-24 -right-24 -z-10 size-64 rounded-full bg-primary/30 blur-3xl" />
       <h2 id={id} className="text-heading-lg font-semibold">
         {title}
       </h2>
@@ -52,7 +49,7 @@ export function AsidePanel({
 export function AsideSteps({ steps }: { steps: { key: string; text: string }[] }) {
   return (
     <ol className="relative flex flex-col gap-5">
-      <span aria-hidden="true" className="absolute top-4 bottom-4 left-4 border-l border-dashed border-inverse-border" />
+      <span aria-hidden="true" className="absolute top-4 bottom-4 left-4 border-l border-dashed border-border" />
       {steps.map((step, index) => (
         <li key={step.key} className="relative flex items-start gap-4">
           <span

@@ -57,12 +57,12 @@ const SHORTCUT_ICONS: Record<FooterShortcut["icon"], LucideIcon> = {
 };
 
 const linkClasses =
-  "rounded-sm text-inverse-muted-foreground transition-colors duration-fast ease-standard hover:text-inverse-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-on-inverse";
+  "rounded-sm text-muted-foreground transition-colors duration-fast ease-standard hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
 /** Round outline button that fills with red from the bottom on hover. */
 const roundClasses = cn(
-  "group/round relative isolate grid size-12 place-items-center overflow-hidden rounded-full border border-inverse-border text-inverse-foreground md:size-14",
-  "transition-colors duration-500 hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-on-inverse",
+  "group/round relative isolate grid size-12 place-items-center overflow-hidden rounded-full border border-border text-foreground md:size-14",
+  "transition-colors duration-500 hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
   "before:absolute before:inset-0 before:-z-10 before:translate-y-full before:rounded-full before:bg-primary-ink before:transition-transform before:duration-500 before:ease-[var(--ease-expo-out)] hover:before:translate-y-0",
 );
 
@@ -93,18 +93,17 @@ export function SiteFooter({
   return (
     <footer
       data-slot="site-footer"
-      data-variant="inverse"
-      className="grain-animated relative isolate overflow-hidden border-t border-inverse-border bg-inverse-deep text-inverse-foreground"
+      className="grain-animated relative isolate overflow-hidden border-t border-border bg-muted text-foreground"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-64 left-1/2 -z-10 size-[44rem] -translate-x-1/2 rounded-full bg-primary/15 blur-3xl"
+        className="pointer-events-none absolute -top-64 left-1/2 -z-10 size-[44rem] -translate-x-1/2 rounded-full bg-primary/10 blur-3xl"
       />
       <Scrub mode="reveal" measure="parent" className="footer-curtain">
         {routes.length > 0 ? (
           // Hidden on pages that already end with the same two routes (CtaBand, homepage).
           <Container data-slot="footer-routes" className="pt-16 md:pt-24">
-            <div className="grid gap-12 border-b border-inverse-border pb-14 md:pb-20 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+            <div className="grid gap-12 border-b border-border pb-14 md:pb-20 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
               <div className="flex flex-col gap-10">
                 {routesTitle ? (
                   <RevealTitle
@@ -118,7 +117,7 @@ export function SiteFooter({
                       <Reveal step={index} className="flex w-full">
                         <div
                           data-slot="route-card"
-                          className="group/route relative flex w-full flex-col gap-2 border-t border-inverse-border py-6 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-primary-on-inverse"
+                          className="group/route relative flex w-full flex-col gap-2 border-t border-border py-6 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-ring"
                         >
                           <h3 className="flex items-center justify-between gap-4 font-heading text-heading-lg font-semibold">
                             <Link href={route.href} className="after:absolute after:inset-0 focus-visible:outline-none">
@@ -126,13 +125,13 @@ export function SiteFooter({
                             </Link>
                             <span
                               aria-hidden="true"
-                              className="grid size-10 shrink-0 place-items-center rounded-full border border-inverse-border transition-[transform,background-color,border-color] duration-500 ease-[var(--ease-expo-out)] group-hover/route:rotate-45 group-hover/route:border-primary group-hover/route:bg-primary-ink"
+                              className="grid size-10 shrink-0 place-items-center rounded-full border border-border transition-[transform,background-color,border-color] duration-500 ease-[var(--ease-expo-out)] group-hover/route:rotate-45 group-hover/route:border-primary group-hover/route:bg-primary-ink"
                             >
                               <ArrowUpRight className="size-4" />
                             </span>
                           </h3>
-                          <p className="max-w-md text-sm text-inverse-muted-foreground">{route.text}</p>
-                          <span aria-hidden="true" className="font-mono text-xs tracking-wide text-primary-on-inverse uppercase">
+                          <p className="max-w-md text-sm text-muted-foreground">{route.text}</p>
+                          <span aria-hidden="true" className="font-mono text-xs tracking-wide text-primary-ink uppercase">
                             {route.action}
                           </span>
                         </div>
@@ -146,7 +145,7 @@ export function SiteFooter({
                   <Link
                     href={start.href}
                     data-slot="footer-start"
-                    className="group/start relative grid size-40 place-items-center rounded-full bg-primary-ink text-center font-heading text-lg font-semibold text-primary-foreground transition-transform duration-500 ease-[var(--ease-expo-out)] hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-on-inverse sm:size-48"
+                    className="group/start relative grid size-40 place-items-center rounded-full bg-primary-ink text-center font-heading text-lg font-semibold text-primary-foreground transition-transform duration-500 ease-[var(--ease-expo-out)] hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:size-48"
                   >
                     <span className="flex flex-col items-center gap-2 px-6">
                       <ArrowUpRight
@@ -180,7 +179,7 @@ export function SiteFooter({
               {backToTop ? (
                 <a
                   href="#main-content"
-                  className="group/round inline-flex items-center gap-4 font-mono text-xs tracking-wide text-inverse-muted-foreground uppercase transition-colors hover:text-inverse-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-on-inverse"
+                  className="group/round inline-flex items-center gap-4 font-mono text-xs tracking-wide text-muted-foreground uppercase transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
                 >
                   {backToTop}
                   <span aria-hidden="true" className={roundClasses}>
@@ -193,14 +192,14 @@ export function SiteFooter({
 
           <div className="grid gap-12 md:grid-cols-[minmax(0,1.2fr)_minmax(0,2fr)]">
             <div className="flex max-w-sm flex-col gap-4">
-              <p className="font-heading text-heading-sm font-medium text-inverse-foreground">{tagline}</p>
-              {description ? <p className="text-sm text-inverse-muted-foreground">{description}</p> : null}
+              <p className="font-heading text-heading-sm font-medium text-foreground">{tagline}</p>
+              {description ? <p className="text-sm text-muted-foreground">{description}</p> : null}
             </div>
 
             <nav aria-label={navigationLabel} className="grid grid-cols-2 gap-8 sm:grid-cols-3">
               {columns.map((column) => (
                 <div key={column.title} className="flex flex-col gap-4">
-                  <h2 className="font-mono text-eyebrow font-medium text-inverse-muted-foreground uppercase">
+                  <h2 className="font-mono text-eyebrow font-medium text-muted-foreground uppercase">
                     {column.title}
                   </h2>
                   <ul className="flex flex-col gap-3 text-sm">
@@ -222,14 +221,14 @@ export function SiteFooter({
           <Reveal variant="words">
             <p
               data-slot="footer-wordmark"
-              className="flex items-end gap-[0.12em] overflow-clip font-heading whitespace-nowrap text-[clamp(2.25rem,0.2rem+12.5vw,12rem)] leading-[0.85] font-bold tracking-[-0.055em] text-inverse-foreground select-none"
+              className="flex items-end gap-[0.12em] overflow-clip font-heading whitespace-nowrap text-[clamp(2.25rem,0.2rem+12.5vw,12rem)] leading-[0.85] font-bold tracking-[-0.055em] text-foreground select-none"
             >
               <LogoMark className="mb-[0.06em] h-[0.92em] w-auto wordmark-char" style={{ "--i": 0 } as React.CSSProperties} />
               <span className="pb-[0.04em]">
                 {[...WORDMARK].map((char, index) => (
                   <span
                     key={index}
-                    className={cn("wordmark-char", char === "4" && "text-primary-on-inverse")}
+                    className={cn("wordmark-char", char === "4" && "text-primary-ink")}
                     style={{ "--i": index + 1 } as React.CSSProperties}
                   >
                     {char}
@@ -240,8 +239,8 @@ export function SiteFooter({
           </Reveal>
         </Container>
 
-        <div className="mt-8 border-t border-inverse-border">
-          <Container className="flex flex-col gap-4 py-6 font-mono text-xs tracking-wide text-inverse-muted-foreground uppercase lg:flex-row lg:items-center lg:justify-between">
+        <div className="mt-8 border-t border-border">
+          <Container className="flex flex-col gap-4 py-6 font-mono text-xs tracking-wide text-muted-foreground uppercase lg:flex-row lg:items-center lg:justify-between">
             <p>{copyright}</p>
             {colophon ? <p className="normal-case tracking-normal">{colophon}</p> : null}
             <ul className="flex flex-wrap gap-x-6 gap-y-2">
