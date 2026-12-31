@@ -21,6 +21,8 @@ function block(selector: RegExp): Map<string, string> {
 /* Light theme (:root) and the dark scope (.theme-inverse, header over a dark hero). */
 const light = block(/:root\s*\{/);
 const dark = new Map([...light, ...block(/\.theme-inverse,[^{]*\{/)]);
+/* Night pages (public site): the dark scope, then .theme-night on top. */
+const night = new Map([...dark, ...block(/\.theme-night\s*\{/)]);
 let declarations = light;
 
 function resolve(token: string): string {
@@ -135,6 +137,52 @@ describe("design tokens", () => {
     it.each([
       ["--ring", "--background"],
       ["--input", "--background"],
+      ["--primary", "--background"],
+    ])("UI element %s on %s meets 3:1", (fg, bg) => {
+      expect(contrast(fg, bg)).toBeGreaterThanOrEqual(UI);
+    });
+  });
+
+  describe("night scope (.theme-night, public site)", () => {
+    beforeAll(() => {
+      declarations = night;
+    });
+    afterAll(() => {
+      declarations = light;
+    });
+
+    it("sits on the deepest graphite", () => {
+      expect(resolve("--background")).toBe("#0e0e10");
+    });
+
+    it.each([
+      ["--foreground", "--background"],
+      ["--foreground", "--card"],
+      ["--foreground", "--popover"],
+      ["--muted-foreground", "--background"],
+      ["--muted-foreground", "--card"],
+      ["--muted-foreground", "--muted"],
+      ["--muted-foreground", "--tint"],
+      ["--primary-ink", "--background"],
+      ["--primary-ink", "--card"],
+      ["--accent-foreground", "--accent"],
+      ["--destructive", "--background"],
+      ["--destructive", "--card"],
+      ["--destructive-foreground", "--destructive"],
+      ["--success", "--card"],
+      ["--warning", "--card"],
+      ["--tint-foreground", "--tint"],
+      ["--tint-foreground", "--tint-subtle"],
+      ["--secondary-foreground", "--secondary"],
+      ["--primary-foreground", "--primary"],
+    ])("text %s on %s meets AA (4.5:1)", (fg, bg) => {
+      expect(contrast(fg, bg)).toBeGreaterThanOrEqual(TEXT);
+    });
+
+    it.each([
+      ["--ring", "--background"],
+      ["--input", "--background"],
+      ["--input", "--card"],
       ["--primary", "--background"],
     ])("UI element %s on %s meets 3:1", (fg, bg) => {
       expect(contrast(fg, bg)).toBeGreaterThanOrEqual(UI);

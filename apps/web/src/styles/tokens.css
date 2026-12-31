@@ -40,7 +40,9 @@
   --d4i-glacier-50: #eef2fa;
   --d4i-glacier-100: #dce5f4; /* cool tint: "data and technology" surfaces */
   --d4i-green-700: #1f7a4d; /* success (5.32:1 on white) */
+  --d4i-green-300: #5fd39a; /* success on graphite */
   --d4i-amber-800: #8a5a00; /* warning (5.93:1 on white) */
+  --d4i-amber-300: #f2bd4b; /* warning on graphite */
 
   /* ---- Semantic colors (light theme, shadcn naming) --------------------- */
   --background: var(--d4i-ivory);
@@ -158,6 +160,7 @@ body:has([data-header-overlay]) [data-slot="site-header"] {
 }
 
 .theme-inverse,
+.theme-night,
 body:has([data-header-overlay]) [data-slot="site-header"] {
   --background: var(--d4i-graphite-900);
   --foreground: var(--d4i-ivory);
@@ -187,4 +190,25 @@ body:has([data-header-overlay]) [data-slot="site-header"] {
   --illu-signal: var(--d4i-red-400);
   --hairline-color: rgb(139 141 152 / 0.2);
   color-scheme: dark;
+}
+
+/*
+ * Night pages (public site, doc 10, NightPage): the dark scope above, on the deepest graphite,
+ * with elevated surfaces one step lighter and status colors light enough for graphite.
+ * Contrast ratios are checked by src/styles/tokens.test.ts.
+ */
+.theme-night {
+  --background: var(--d4i-graphite-950);
+  --card: var(--d4i-graphite-900);
+  --popover: var(--d4i-graphite-800);
+  --muted: var(--d4i-graphite-800);
+  --accent: var(--d4i-graphite-800);
+  --destructive: var(--d4i-red-300);
+  --destructive-foreground: var(--d4i-graphite-950);
+  --success: var(--d4i-green-300);
+  --warning: var(--d4i-amber-300);
+  --tint: var(--d4i-graphite-900);
+  --tint-subtle: var(--d4i-graphite-900);
+  --tint-foreground: var(--d4i-ivory);
+  --shadow-color: 0 0% 0%;
 }

@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState, useTransition } from "react";
 
-import { submitDiagnostic } from "@/app/[locale]/diagnostic/actions";
+import { submitDiagnostic } from "@/app/[locale]/(marketing)/diagnostic/actions";
 import { Button } from "@/components/ui/button";
 import { NativeSelect } from "@/components/ui/native-select";
 import { useRouter } from "@/i18n/navigation";
